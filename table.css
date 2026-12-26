@@ -1546,19 +1546,9 @@ body:not(.playable) #frame{visibility:hidden}
 .switchIn .mjFan{animation:mjReveal .28s ease-out}
 @keyframes mjArrival{from{opacity:.35;transform:skewX(-10deg) translateX(-23px)}}
 @keyframes mjReveal{from{transform:skewX(10deg) rotateY(70deg)}}
-.account.mjAbout{--edge:var(--yellow);padding-inline:15px;color:#f8fffd;background:linear-gradient(120deg,#0b2c2aff 65%,#174039fa 65% 70%,#0e332df7 70%)}
-.mjMark{display:flex;transform:rotate(-10deg);margin-right:16px}
 .mjSymbol{display:inline-block;width:19px;height:27px;flex:none;filter:drop-shadow(0 1px 1px #10272945)}
 .gameTab .mjSymbol{transform:skewX(9deg);margin-right:11px}
-.mjMark .mjSymbol{width:36px;height:50px}
-.mjTotals{min-width:0;flex:1;white-space:nowrap}
-.mjTotals b,.mjTotals small{display:block;overflow:hidden;text-overflow:ellipsis}
-.mjTotals b{font-size:19px;letter-spacing:1px}
-.mjTotals strong{color:var(--yellow);font-size:23px;margin-left:4px;font-variant-numeric:tabular-nums}
 
-.mjAbout small{display:block;color:#c4dad5;font-size:15px;margin-top:3px}
-.mjAbout em{font-style:normal;margin-left:auto;font-size:17px}
-.mjAbout>.ico{width:17px;margin-left:5px;color:#ffeb3a}
 .mjBox{width:550px}
 .mjCatalogue{width:800px}
 .mjGallery{padding:12px 25px 16px;background:linear-gradient(130deg,#ebf1ed,#f9fcf9)}
@@ -1608,7 +1598,10 @@ body:not(.playable) #frame{visibility:hidden}
 .mjSeat2 .mjPortrait,.mjSeat0 .mjPortrait{width:57px;height:57px;z-index:1}
 .mjSeat0 .mjPortrait{width:65px;height:65px;bottom:9px;background:linear-gradient(135deg,#fff793,#ffe236 62%,#98802b)}
 .mjSeat2 .mjName,.mjSeat0 .mjName{height:41px;min-width:117px;padding:0 20px 0 15px;margin-left:-5px;clip-path:polygon(0 0,100% 0,100% 75%,93% 100%,0 100%)}
-.mjSeat0 .mjName{height:45px;border-bottom-color:var(--yellow)}
+.mjSeat0 .mjName{height:59px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:26px 24px;gap:0 9px;padding:4px 15px;min-width:136px;border-bottom-color:var(--yellow)}
+.mjSeatTitle{grid-column:1/-1;pointer-events:auto;justify-content:flex-start;height:25px}
+.mjSeatTitle .rankname{color:var(--metal);font-size:14px}
+.mjSeatTitle .rankname em{font-size:11px;padding:1px 4px;margin-right:5px}
 .mjRack{position:absolute;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 4px 3px #001d1bb0);width:max-content;gap:1.4px;pointer-events:none}
 .mjRack1,.mjRack3{top:42%}
 .mjRack1{left:20%;transform:translate(-50%,-50%) rotate(90deg)}
@@ -1657,7 +1650,7 @@ body:not(.playable) #frame{visibility:hidden}
 .tight .mjSubmit{min-width:104px}
 .tight .mjCue{font-size:16px}
 .tight .mjTool .ico{width:18px}
-@media(hover:hover){.gameTab:not(.selected):hover{background:#e7f2ed}.mjIcon:hover,.mjTool:hover,.mjAbout:hover{color:var(--yellow);filter:brightness(1.14)}.mjPiece:hover:not(.raised,:disabled){transform:translateY(-5px)}.mjDisplay:hover{filter:brightness(1.22)}}
+@media(hover:hover){.gameTab:not(.selected):hover{background:#e7f2ed}.mjIcon:hover,.mjTool:hover{color:var(--yellow);filter:brightness(1.14)}.mjPiece:hover:not(.raised,:disabled){transform:translateY(-5px)}.mjDisplay:hover{filter:brightness(1.22)}}
 @media(prefers-reduced-motion:reduce){.switchIn,.switchIn .mjFan{animation:none}.mjPiece{transition:none}}
 /* Live table */
 .mjTableTitle small{font-size:16px;color:#edd292;white-space:nowrap}
@@ -1788,7 +1781,17 @@ body:not(.playable) #frame{visibility:hidden}
 .mjPoints.gain{color:#087057}
 .mjPoints.loss{color:#ad402b}
 .mjPoints.even{color:#627975}
-.mjFinish .mjRevealRow{padding:0 18px;gap:10px}
+.mjFinish .mjRevealRow{height:67px;padding:0 18px;gap:10px}
+.mjFinish .mjRecap{height:53px}
+.mjRankSummary{display:flex;width:100%;min-height:54px;padding:4px 22px;gap:12px;background:#132b2d;color:#fff;justify-content:flex-start}
+.mjRankSummary .crest{width:46px;height:43px;flex:none}
+.mjRankSummary .rankname{font-size:18px}
+.mjProgress{display:flex;align-items:center;gap:14px;font-size:18px;padding-left:22px;margin-left:12px;border-left:1px solid #87a29f}
+.mjProgress b,.mjPrize .ico{color:var(--yellow)}
+.mjPrize{margin-left:auto;display:flex;align-items:center;gap:8px;color:#d6e6e1;font-size:16px}
+.mjRankSummary.gained{background:linear-gradient(108deg,#12282d 40%,#634310)}
+.mjRankSummary.gained .mjPrize{color:#ffeb5a}
+.mjRankSummary:hover .mjPrize,.mjSeatTitle:hover .rankname{color:var(--yellow)}
 .mjFinish .mjOwner{width:102px;flex:none}
 .mjFinish .mjShow{gap:7px}
 .mjFinish .mjShow i{width:29px;height:42px}
