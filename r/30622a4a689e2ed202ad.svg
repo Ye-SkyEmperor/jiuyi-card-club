@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" fill="#b4ce9a">
+<defs>
+ <path id="leaf" d="M0 0Q14-7 33-4Q75 0 108-38Q89-6 60 2C35 10 22-7 0 0Z"/>
+ <g id="sprig">
+  <path d="M0 0Q31-28 101-21Q35-24 0 2Z"/>
+  <use href="#leaf" transform="translate(18 -10) rotate(-51) scale(.93 1)"/>
+  <use href="#leaf" transform="translate(34 -16) rotate(-8) scale(1.05 .85)"/>
+  <use href="#leaf" transform="translate(48 -19) rotate(52) scale(.74 1.34)"/>
+  <use href="#leaf" transform="translate(85 -21) rotate(32) scale(.7 .92)"/>
+  <use href="#leaf" transform="translate(62 -22) rotate(7) scale(.92 1.1)"/>
+ </g>
+ <g id="pole"><path d="M0 0h15Q12 48 15 93H0Q2 47 0 0ZM-1-4H16L17-1H-3ZM-1 97H17V99H-1Z"/></g>
+</defs>
+<g transform="rotate(-28 -15 70)">
+ <use href="#pole" x="-50" y="0"/><use href="#pole" x="-50" y="101"/>
+ <use href="#pole" x="-50" y="202"/><use href="#pole" x="-50" y="303"/>
+ <use href="#pole" x="-50" y="404"/><use href="#pole" x="-50" y="505"/>
+</g>
+<path fill="none" stroke="#b4ce9a" stroke-width="3" d="M14 174Q90 136 148 76M114 321Q144 283 178 252M150 387Q214 365 241 319"/>
+<use href="#sprig" transform="translate(82 137) rotate(-22)"/>
+<use href="#sprig" transform="translate(115 106) rotate(24) scale(.83)"/>
+<use href="#sprig" transform="translate(80 138) rotate(69) scale(.84)"/>
+<use href="#sprig" transform="translate(31 188) rotate(-19) scale(-.8 .8)"/>
+<use href="#sprig" transform="translate(111 322) rotate(35) scale(1.08)"/>
+<use href="#sprig" transform="translate(53 456) rotate(-17) scale(.74)"/>
+<use href="#sprig" transform="translate(208 354) rotate(-26) scale(.94)"/>
+<use href="#sprig" transform="translate(50 235) rotate(-18) scale(-.83 1)"/>
+</svg>

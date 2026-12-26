@@ -1,5 +1,5 @@
 'use strict';
-const SiteInfo={"cache":"liuqi-card-club-3dc5b546e28ccb","files":["club.svg","disclaimer.html","fonts.txt","index.html","r/05870d18f15d50e270e3.webp","r/05a2860db67a9a1085da.webp","r/05cc4550c758b74f70cb.webp","r/06630c908fda9babe3e6.webp","r/06d9dd9eaeefba6ed18f.webp","r/075120317c1c5b25ae6e.webp","r/0b3040678b8c5ba147aa.webp","r/0d9d87beb26bed0e6eac.webp","r/119b79ba53eb1e48018f.webp","r/129254dd04daf7d2b2b4.webp","r/133804c038cd05c598b3.webp","r/15d33d07e797d6a62f9d.webp","r/17c4697109b912830123.webp","r/185bfddbb924f6006147.webp","r/1a814e62aee35337e810.webp","r/1b70345ee97160f1b0cc.webp","r/1b73ec354be808a71248.webp","r/1e376695c2fc7328e6e0.webp","r/1f6515936f3363c1f404.webp","r/2037ae03beedde29046c.webp","r/24b231d3150b7e9d6efa.webp","r/2530fe01e1798b35c289.webp","r/26fe0f20240aaf4c663e.webp","r/273683d363139349d6e0.webp","r/285ee1f8e812eb6f07b7.webp","r/28c93f1fd094af09e6b1.webp","r/2ab89f629eaf0bd379bd.webp","r/2aeb87cd774fc3ca6680.webp","r/2afcc5cbb8c122ecf7bf.webp","r/2c94482bf6a8c8624caa.webp","r/2e5a8ec6140243342e39.webp","r/2f08878540c9ff232812.mp3","r/338f75092dc53d9aafc8.woff2","r/34b07758f64c8c2eacaf.bin","r/3623639a84d2391bc79b.webp","r/386b908c26422d7fb0e4.webp","r/3a1c110a6480ba5b8e20.webp","r/3ac84f5f425538904deb.webp","r/3b22abf615922df01f0c.webp","r/3c4ee7954f0529159c3b.webp","r/3ccbc829ffa871bbbedc.woff2","r/3dc372d2cc9ddebb42aa.woff2","r/3f0a34b15cc3053f991d.webp","r/41ce30eaa3b8a1c54524.webp","r/42aaa24d3b64a5d68f14.svg","r/453751fc9ac954f0cfc2.webp","r/4e0ca76500ac266dca77.webp","r/4e66cc6fe7475054a384.webp","r/517fb6e701d60de5f0ca.webp","r/5508ef1b49a0191140db.webp","r/57f15971904867d2a29d.webp","r/58971a12e3377b7c0a24.webp","r/60b609b2eea5099cffbb.webp","r/6386e2f1fe24a447c49b.webp","r/68e96e5b3c519f365329.webp","r/6a6f8334e6f9b2b1ec2c.webp","r/6bd9487060f3f6ecc622.webp","r/70472b5c46687ae085ee.webp","r/70c73d083f5ca527bbaf.webp","r/7342da453b363cb3ccb7.webp","r/75b79ae5e3594d8f0430.webp","r/76160a69cfb4221c839c.bin","r/7673e2ebd8a007b773c7.webp","r/7917ab6b1bdc0ef3c032.webp","r/79594fe256d3f6fbfa9f.webp","r/7cfb43094b050b7a2171.webp","r/7edb63bedf5df608f8ad.ogg","r/7f982df69b91d0deb6f4.webp","r/80d58c69a9a055bcd3d1.webp","r/88238afeab45a9a50c22.webp","r/88702f26b1f27e51181b.webp","r/8c73250fbbb8c1b7a670.webp","r/8d90bf4ee8df02b5444e.webp","r/8f8529223a6feb4a46df.webp","r/91ffb590adfae094223e.webp","r/94b44ade8c4120fd2cb3.webp","r/965474212c7f7ed1660e.bin","r/97786f3ce91be5de7bba.webp","r/9baa3f4ca1d702614e0e.webp","r/9cb0e3d0524dfaa0841d.webp","r/9d64b51f42364aec9001.webp","r/9e3e88b33e4da8037ec2.webp","r/a0327bcb24a1be30d7a3.webp","r/a2478e08b4b789c265e9.webp","r/a5c05d57cf4674703014.webp","r/a5c3d0bfff210c71e5d9.webp","r/a82f29294c6d349e8be1.webp","r/a9275af8b9d11b8d4925.webp","r/aafe06b59303ea701c26.webp","r/aba862a57e3c8cef3736.webp","r/ae0ba93c02f2219e0b7b.webp","r/af12734f4372a25d87dc.webp","r/b21cb34c8f207cafc14a.woff2","r/b39bf21350fe762adc5c.webp","r/b57923bff599074acaa1.webp","r/b761ba2170aeb7a1fa4a.webp","r/b7de47852920bcb141ae.webp","r/bc93c0b6c734f2d3b5f4.webp","r/c195df8792928dffabb1.webp","r/c2cb894f34599d757f64.webp","r/c40d192794a7023ec77a.svg","r/c7298c4155d1844f4523.webp","r/c808d39f0a4fc571a5c0.webp","r/c85ed08d4116f5444a0c.webp","r/ccabac2443fa57a7d17f.webp","r/ce7300834b2bd5102ca1.webp","r/d3ceb827550f07da97c1.bin","r/d421ff6ea8f2f053ebf4.webp","r/d4cfd01251c03794e413.webp","r/d5287086865d9de549bf.webp","r/d613d927d7c41b5d31a0.webp","r/d7028ccaa65f4ce2cac3.webp","r/d85182a99e8bfdb65881.webp","r/d9deeed74275a7c0aea0.webp","r/dd5613d962381f52b1d0.webp","r/e2255e10fecebc7bdc0e.webp","r/e5b3b921ede4c089c0c7.mp3","r/e8dbbc03b682b34efc1e.webp","r/e8f07adf10d498d4550d.webp","r/ea211c569c4f6e61c7ad.webp","r/ed8944d25868a5c9c4a9.webp","r/edcc1ddf3170d3a3baf6.webp","r/f16025df1ce195cdf090.webp","r/f50b6e286edaff625516.webp","r/f5cded0287307c90a544.webp","r/f76bef3f95d340166ba1.webp","r/f896a1e7a8ff7d4b600a.webp","r/fc7a11ea066fac2a9d37.woff2","r/ff260911c81ed9b21e48.webp","table.css","table.js"],"media":{"cut0.webp":"r/2afcc5cbb8c122ecf7bf.webp","cut1.webp":"r/0d9d87beb26bed0e6eac.webp","cut10.webp":"r/3623639a84d2391bc79b.webp","cut11.webp":"r/d5287086865d9de549bf.webp","cut12.webp":"r/f76bef3f95d340166ba1.webp","cut13.webp":"r/57f15971904867d2a29d.webp","cut14.webp":"r/94b44ade8c4120fd2cb3.webp","cut15.webp":"r/68e96e5b3c519f365329.webp","cut16.webp":"r/1b73ec354be808a71248.webp","cut17.webp":"r/7342da453b363cb3ccb7.webp","cut18.webp":"r/88238afeab45a9a50c22.webp","cut19.webp":"r/ae0ba93c02f2219e0b7b.webp","cut2.webp":"r/f50b6e286edaff625516.webp","cut20.webp":"r/ccabac2443fa57a7d17f.webp","cut21.webp":"r/6a6f8334e6f9b2b1ec2c.webp","cut22.webp":"r/a82f29294c6d349e8be1.webp","cut23.webp":"r/80d58c69a9a055bcd3d1.webp","cut24.webp":"r/91ffb590adfae094223e.webp","cut25.webp":"r/9cb0e3d0524dfaa0841d.webp","cut26.webp":"r/d85182a99e8bfdb65881.webp","cut27.webp":"r/d7028ccaa65f4ce2cac3.webp","cut28.webp":"r/05a2860db67a9a1085da.webp","cut29.webp":"r/17c4697109b912830123.webp","cut3.webp":"r/26fe0f20240aaf4c663e.webp","cut30.webp":"r/3ac84f5f425538904deb.webp","cut31.webp":"r/119b79ba53eb1e48018f.webp","cut32.webp":"r/c85ed08d4116f5444a0c.webp","cut33.webp":"r/af12734f4372a25d87dc.webp","cut34.webp":"r/75b79ae5e3594d8f0430.webp","cut35.webp":"r/2037ae03beedde29046c.webp","cut36.webp":"r/f896a1e7a8ff7d4b600a.webp","cut4.webp":"r/7f982df69b91d0deb6f4.webp","cut5.webp":"r/3b22abf615922df01f0c.webp","cut6.webp":"r/075120317c1c5b25ae6e.webp","cut7.webp":"r/b761ba2170aeb7a1fa4a.webp","cut8.webp":"r/3c4ee7954f0529159c3b.webp","cut9.webp":"r/129254dd04daf7d2b2b4.webp","face0.webp":"r/05870d18f15d50e270e3.webp","face1.webp":"r/7673e2ebd8a007b773c7.webp","face10.webp":"r/4e66cc6fe7475054a384.webp","face11.webp":"r/70c73d083f5ca527bbaf.webp","face12.webp":"r/2ab89f629eaf0bd379bd.webp","face13.webp":"r/3a1c110a6480ba5b8e20.webp","face14.webp":"r/60b609b2eea5099cffbb.webp","face15.webp":"r/1b70345ee97160f1b0cc.webp","face16.webp":"r/24b231d3150b7e9d6efa.webp","face17.webp":"r/f5cded0287307c90a544.webp","face18.webp":"r/2c94482bf6a8c8624caa.webp","face19.webp":"r/bc93c0b6c734f2d3b5f4.webp","face2.webp":"r/06630c908fda9babe3e6.webp","face20.webp":"r/c7298c4155d1844f4523.webp","face21.webp":"r/0b3040678b8c5ba147aa.webp","face22.webp":"r/7cfb43094b050b7a2171.webp","face23.webp":"r/b7de47852920bcb141ae.webp","face24.webp":"r/a0327bcb24a1be30d7a3.webp","face25.webp":"r/b57923bff599074acaa1.webp","face26.webp":"r/58971a12e3377b7c0a24.webp","face27.webp":"r/a9275af8b9d11b8d4925.webp","face28.webp":"r/ea211c569c4f6e61c7ad.webp","face29.webp":"r/517fb6e701d60de5f0ca.webp","face3.webp":"r/15d33d07e797d6a62f9d.webp","face30.webp":"r/453751fc9ac954f0cfc2.webp","face31.webp":"r/aafe06b59303ea701c26.webp","face32.webp":"r/6bd9487060f3f6ecc622.webp","face33.webp":"r/2aeb87cd774fc3ca6680.webp","face34.webp":"r/06d9dd9eaeefba6ed18f.webp","face35.webp":"r/f16025df1ce195cdf090.webp","face36.webp":"r/97786f3ce91be5de7bba.webp","face4.webp":"r/1e376695c2fc7328e6e0.webp","face5.webp":"r/386b908c26422d7fb0e4.webp","face6.webp":"r/ff260911c81ed9b21e48.webp","face7.webp":"r/8f8529223a6feb4a46df.webp","face8.webp":"r/4e0ca76500ac266dca77.webp","face9.webp":"r/3f0a34b15cc3053f991d.webp","op0.webp":"r/79594fe256d3f6fbfa9f.webp","op1.webp":"r/ce7300834b2bd5102ca1.webp","op10.webp":"r/1f6515936f3363c1f404.webp","op11.webp":"r/8d90bf4ee8df02b5444e.webp","op12.webp":"r/2530fe01e1798b35c289.webp","op13.webp":"r/1a814e62aee35337e810.webp","op14.webp":"r/70472b5c46687ae085ee.webp","op15.webp":"r/185bfddbb924f6006147.webp","op16.webp":"r/28c93f1fd094af09e6b1.webp","op17.webp":"r/dd5613d962381f52b1d0.webp","op18.webp":"r/9d64b51f42364aec9001.webp","op19.webp":"r/b39bf21350fe762adc5c.webp","op2.webp":"r/9baa3f4ca1d702614e0e.webp","op20.webp":"r/d421ff6ea8f2f053ebf4.webp","op21.webp":"r/edcc1ddf3170d3a3baf6.webp","op22.webp":"r/aba862a57e3c8cef3736.webp","op23.webp":"r/41ce30eaa3b8a1c54524.webp","op24.webp":"r/d4cfd01251c03794e413.webp","op25.webp":"r/e2255e10fecebc7bdc0e.webp","op26.webp":"r/273683d363139349d6e0.webp","op27.webp":"r/285ee1f8e812eb6f07b7.webp","op28.webp":"r/8c73250fbbb8c1b7a670.webp","op29.webp":"r/c808d39f0a4fc571a5c0.webp","op3.webp":"r/a5c3d0bfff210c71e5d9.webp","op30.webp":"r/a2478e08b4b789c265e9.webp","op31.webp":"r/d613d927d7c41b5d31a0.webp","op32.webp":"r/5508ef1b49a0191140db.webp","op33.webp":"r/05cc4550c758b74f70cb.webp","op34.webp":"r/c195df8792928dffabb1.webp","op35.webp":"r/9e3e88b33e4da8037ec2.webp","op36.webp":"r/2e5a8ec6140243342e39.webp","op4.webp":"r/a5c05d57cf4674703014.webp","op5.webp":"r/e8dbbc03b682b34efc1e.webp","op6.webp":"r/88702f26b1f27e51181b.webp","op7.webp":"r/c2cb894f34599d757f64.webp","op8.webp":"r/6386e2f1fe24a447c49b.webp","op9.webp":"r/133804c038cd05c598b3.webp","seat0.webp":"r/ed8944d25868a5c9c4a9.webp","seat1.webp":"r/e8f07adf10d498d4550d.webp","seat2.webp":"r/d9deeed74275a7c0aea0.webp","port.ogg":"r/7edb63bedf5df608f8ad.ogg","port.mp3":"r/e5b3b921ede4c089c0c7.mp3","foley.mp3":"r/2f08878540c9ff232812.mp3"},"speech":{"voice_00_bomb.ogg":["r/76160a69cfb4221c839c.bin",0,26221],"voice_00_rocket.ogg":["r/76160a69cfb4221c839c.bin",26221,35322],"voice_01_bomb.ogg":["r/76160a69cfb4221c839c.bin",61543,15315],"voice_01_rocket.ogg":["r/76160a69cfb4221c839c.bin",76858,28047],"voice_02_bomb.ogg":["r/76160a69cfb4221c839c.bin",104905,25707],"voice_02_rocket.ogg":["r/76160a69cfb4221c839c.bin",130612,45169],"voice_03_bomb.ogg":["r/76160a69cfb4221c839c.bin",175781,22616],"voice_03_rocket.ogg":["r/76160a69cfb4221c839c.bin",198397,39539],"voice_04_bomb.ogg":["r/76160a69cfb4221c839c.bin",237936,30839],"voice_04_rocket.ogg":["r/76160a69cfb4221c839c.bin",268775,28349],"voice_05_bomb.ogg":["r/76160a69cfb4221c839c.bin",297124,11920],"voice_05_rocket.ogg":["r/76160a69cfb4221c839c.bin",309044,39543],"voice_06_bomb.ogg":["r/76160a69cfb4221c839c.bin",348587,18013],"voice_06_rocket.ogg":["r/76160a69cfb4221c839c.bin",366600,33186],"voice_07_bomb.ogg":["r/76160a69cfb4221c839c.bin",399786,18180],"voice_07_rocket.ogg":["r/76160a69cfb4221c839c.bin",417966,27065],"voice_08_bomb.ogg":["r/76160a69cfb4221c839c.bin",445031,20175],"voice_08_rocket.ogg":["r/76160a69cfb4221c839c.bin",465206,22273],"voice_09_bomb.ogg":["r/76160a69cfb4221c839c.bin",487479,28771],"voice_09_rocket.ogg":["r/76160a69cfb4221c839c.bin",516250,42634],"voice_10_bomb.ogg":["r/76160a69cfb4221c839c.bin",558884,20699],"voice_10_rocket.ogg":["r/76160a69cfb4221c839c.bin",579583,52921],"voice_11_bomb.ogg":["r/76160a69cfb4221c839c.bin",632504,17998],"voice_11_rocket.ogg":["r/76160a69cfb4221c839c.bin",650502,37330],"voice_12_bomb.ogg":["r/76160a69cfb4221c839c.bin",687832,16989],"voice_12_rocket.ogg":["r/76160a69cfb4221c839c.bin",704821,49048],"voice_13_bomb.ogg":["r/76160a69cfb4221c839c.bin",753869,28066],"voice_13_rocket.ogg":["r/76160a69cfb4221c839c.bin",781935,40364],"voice_14_bomb.ogg":["r/76160a69cfb4221c839c.bin",822299,22810],"voice_14_rocket.ogg":["r/76160a69cfb4221c839c.bin",845109,35230],"voice_15_bomb.ogg":["r/76160a69cfb4221c839c.bin",880339,25509],"voice_15_rocket.ogg":["r/76160a69cfb4221c839c.bin",905848,31891],"voice_16_bomb.ogg":["r/76160a69cfb4221c839c.bin",937739,19281],"voice_16_rocket.ogg":["r/76160a69cfb4221c839c.bin",957020,33723],"voice_17_bomb.ogg":["r/76160a69cfb4221c839c.bin",990743,17258],"voice_17_rocket.ogg":["r/76160a69cfb4221c839c.bin",1008001,28780],"voice_18_bomb.ogg":["r/76160a69cfb4221c839c.bin",1036781,16962],"voice_18_rocket.ogg":["r/76160a69cfb4221c839c.bin",1053743,23679],"voice_19_bomb.ogg":["r/76160a69cfb4221c839c.bin",1077422,26152],"voice_19_rocket.ogg":["r/76160a69cfb4221c839c.bin",1103574,36948],"voice_20_bomb.ogg":["r/76160a69cfb4221c839c.bin",1140522,26294],"voice_20_rocket.ogg":["r/76160a69cfb4221c839c.bin",1166816,43870],"voice_21_bomb.ogg":["r/76160a69cfb4221c839c.bin",1210686,23682],"voice_21_rocket.ogg":["r/76160a69cfb4221c839c.bin",1234368,27772],"voice_22_bomb.ogg":["r/76160a69cfb4221c839c.bin",1262140,31354],"voice_22_rocket.ogg":["r/76160a69cfb4221c839c.bin",1293494,38083],"voice_23_bomb.ogg":["r/76160a69cfb4221c839c.bin",1331577,24249],"voice_23_rocket.ogg":["r/76160a69cfb4221c839c.bin",1355826,29955],"voice_24_bomb.ogg":["r/76160a69cfb4221c839c.bin",1385781,16977],"voice_24_rocket.ogg":["r/76160a69cfb4221c839c.bin",1402758,22606],"voice_25_bomb.ogg":["r/76160a69cfb4221c839c.bin",1425364,34402],"voice_25_rocket.ogg":["r/76160a69cfb4221c839c.bin",1459766,19903],"voice_26_bomb.ogg":["r/76160a69cfb4221c839c.bin",1479669,16139],"voice_26_rocket.ogg":["r/76160a69cfb4221c839c.bin",1495808,20288],"voice_27_bomb.ogg":["r/76160a69cfb4221c839c.bin",1516096,20720],"voice_27_rocket.ogg":["r/76160a69cfb4221c839c.bin",1536816,24053],"voice_28_bomb.ogg":["r/76160a69cfb4221c839c.bin",1560869,32830],"voice_28_rocket.ogg":["r/76160a69cfb4221c839c.bin",1593699,44215],"voice_29_bomb.ogg":["r/76160a69cfb4221c839c.bin",1637914,19668],"voice_29_rocket.ogg":["r/76160a69cfb4221c839c.bin",1657582,26353],"voice_30_bomb.ogg":["r/76160a69cfb4221c839c.bin",1683935,14919],"voice_30_rocket.ogg":["r/76160a69cfb4221c839c.bin",1698854,27188],"voice_31_bomb.ogg":["r/76160a69cfb4221c839c.bin",1726042,24894],"voice_31_rocket.ogg":["r/76160a69cfb4221c839c.bin",1750936,36376],"voice_32_bomb.ogg":["r/76160a69cfb4221c839c.bin",1787312,20117],"voice_32_rocket.ogg":["r/76160a69cfb4221c839c.bin",1807429,29846],"voice_33_bomb.ogg":["r/76160a69cfb4221c839c.bin",1837275,20630],"voice_33_rocket.ogg":["r/76160a69cfb4221c839c.bin",1857905,33403],"voice_34_bomb.ogg":["r/76160a69cfb4221c839c.bin",1891308,15559],"voice_34_rocket.ogg":["r/76160a69cfb4221c839c.bin",1906867,22642],"voice_35_bomb.ogg":["r/76160a69cfb4221c839c.bin",1929509,31052],"voice_35_rocket.ogg":["r/76160a69cfb4221c839c.bin",1960561,41178],"voice_36_bomb.ogg":["r/76160a69cfb4221c839c.bin",2001739,20990],"voice_36_rocket.ogg":["r/76160a69cfb4221c839c.bin",2022729,29587],"voice_00_finish.ogg":["r/d3ceb827550f07da97c1.bin",0,25477],"voice_01_finish.ogg":["r/d3ceb827550f07da97c1.bin",25477,24295],"voice_02_finish.ogg":["r/d3ceb827550f07da97c1.bin",49772,32121],"voice_03_finish.ogg":["r/d3ceb827550f07da97c1.bin",81893,29039],"voice_04_finish.ogg":["r/d3ceb827550f07da97c1.bin",110932,23101],"voice_05_finish.ogg":["r/d3ceb827550f07da97c1.bin",134033,12370],"voice_06_finish.ogg":["r/d3ceb827550f07da97c1.bin",146403,21138],"voice_07_finish.ogg":["r/d3ceb827550f07da97c1.bin",167541,24108],"voice_08_finish.ogg":["r/d3ceb827550f07da97c1.bin",191649,13939],"voice_09_finish.ogg":["r/d3ceb827550f07da97c1.bin",205588,29076],"voice_10_finish.ogg":["r/d3ceb827550f07da97c1.bin",234664,36052],"voice_11_finish.ogg":["r/d3ceb827550f07da97c1.bin",270716,13806],"voice_12_finish.ogg":["r/d3ceb827550f07da97c1.bin",284522,35289],"voice_13_finish.ogg":["r/d3ceb827550f07da97c1.bin",319811,35984],"voice_14_finish.ogg":["r/d3ceb827550f07da97c1.bin",355795,21670],"voice_15_finish.ogg":["r/d3ceb827550f07da97c1.bin",377465,31596],"voice_16_finish.ogg":["r/d3ceb827550f07da97c1.bin",409061,15451],"voice_17_finish.ogg":["r/d3ceb827550f07da97c1.bin",424512,15347],"voice_18_finish.ogg":["r/d3ceb827550f07da97c1.bin",439859,17067],"voice_19_finish.ogg":["r/d3ceb827550f07da97c1.bin",456926,21669],"voice_20_finish.ogg":["r/d3ceb827550f07da97c1.bin",478595,12360],"voice_21_finish.ogg":["r/d3ceb827550f07da97c1.bin",490955,13955],"voice_22_finish.ogg":["r/d3ceb827550f07da97c1.bin",504910,31582],"voice_23_finish.ogg":["r/d3ceb827550f07da97c1.bin",536492,19962],"voice_24_finish.ogg":["r/d3ceb827550f07da97c1.bin",556454,20131],"voice_25_finish.ogg":["r/d3ceb827550f07da97c1.bin",576585,21583],"voice_26_finish.ogg":["r/d3ceb827550f07da97c1.bin",598168,13315],"voice_27_finish.ogg":["r/d3ceb827550f07da97c1.bin",611483,12989],"voice_28_finish.ogg":["r/d3ceb827550f07da97c1.bin",624472,39447],"voice_29_finish.ogg":["r/d3ceb827550f07da97c1.bin",663919,25269],"voice_30_finish.ogg":["r/d3ceb827550f07da97c1.bin",689188,19652],"voice_31_finish.ogg":["r/d3ceb827550f07da97c1.bin",708840,16828],"voice_32_finish.ogg":["r/d3ceb827550f07da97c1.bin",725668,20059],"voice_33_finish.ogg":["r/d3ceb827550f07da97c1.bin",745727,24285],"voice_34_finish.ogg":["r/d3ceb827550f07da97c1.bin",770012,13307],"voice_35_finish.ogg":["r/d3ceb827550f07da97c1.bin",783319,30442],"voice_36_finish.ogg":["r/d3ceb827550f07da97c1.bin",813761,25760],"voice_00_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",0,17517],"voice_00_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",17517,27597],"voice_01_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",45114,10797],"voice_01_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",55911,20541],"voice_02_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",76452,19197],"voice_02_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",95649,37005],"voice_03_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",132654,13485],"voice_03_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",146139,29949],"voice_04_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",176088,22557],"voice_04_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",198645,19869],"voice_05_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",218514,6765],"voice_05_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",225279,28941],"voice_06_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",254220,12141],"voice_06_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",266361,24573],"voice_07_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",290934,14157],"voice_07_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",305091,25581],"voice_08_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",330672,14493],"voice_08_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",345165,14493],"voice_09_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",359658,19533],"voice_09_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",379191,32301],"voice_10_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",411492,13149],"voice_10_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",424641,52797],"voice_11_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",477438,11133],"voice_11_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",488571,29613],"voice_12_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",518184,11805],"voice_12_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",529989,37005],"voice_13_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",566994,20205],"voice_13_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",587199,29277],"voice_14_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",616476,18861],"voice_14_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",635337,28941],"voice_15_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",664278,19533],"voice_15_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",683811,21885],"voice_16_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",705696,15501],"voice_16_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",721197,27933],"voice_17_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",749130,11805],"voice_17_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",760935,21885],"voice_18_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",782820,11469],"voice_18_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",794289,17517],"voice_19_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",811806,19533],"voice_19_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",831339,29277],"voice_20_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",860616,20877],"voice_20_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",881493,34989],"voice_21_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",916482,17181],"voice_21_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",933663,19869],"voice_22_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",953532,33309],"voice_22_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",986841,32637],"voice_23_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1019478,16173],"voice_23_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1035651,19869],"voice_24_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1055520,15501],"voice_24_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1071021,23229],"voice_25_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1094250,27597],"voice_25_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1121847,15837],"voice_26_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1137684,9117],"voice_26_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1146801,13821],"voice_27_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1160622,12813],"voice_27_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1173435,15837],"voice_28_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1189272,23565],"voice_28_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1212837,45405],"voice_29_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1258242,14157],"voice_29_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1272399,17517],"voice_30_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1289916,9117],"voice_30_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1299033,25581],"voice_31_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1324614,18861],"voice_31_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1343475,30285],"voice_32_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1373760,13485],"voice_32_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1387245,20877],"voice_33_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1408122,12813],"voice_33_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1420935,26589],"voice_34_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1447524,10125],"voice_34_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1457649,20541],"voice_35_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1478190,20877],"voice_35_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1499067,30957],"voice_36_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1530024,15165],"voice_36_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1545189,26253],"voice_00_finish.mp3":["r/965474212c7f7ed1660e.bin",0,32276],"voice_01_finish.mp3":["r/965474212c7f7ed1660e.bin",32276,28436],"voice_02_finish.mp3":["r/965474212c7f7ed1660e.bin",60712,43796],"voice_03_finish.mp3":["r/965474212c7f7ed1660e.bin",104508,84500],"voice_04_finish.mp3":["r/965474212c7f7ed1660e.bin",189008,25748],"voice_05_finish.mp3":["r/965474212c7f7ed1660e.bin",214756,11924],"voice_06_finish.mp3":["r/965474212c7f7ed1660e.bin",226680,27668],"voice_07_finish.mp3":["r/965474212c7f7ed1660e.bin",254348,32660],"voice_08_finish.mp3":["r/965474212c7f7ed1660e.bin",287008,14228],"voice_09_finish.mp3":["r/965474212c7f7ed1660e.bin",301236,92180],"voice_10_finish.mp3":["r/965474212c7f7ed1660e.bin",393416,157460],"voice_11_finish.mp3":["r/965474212c7f7ed1660e.bin",550876,32660],"voice_12_finish.mp3":["r/965474212c7f7ed1660e.bin",583536,140180],"voice_13_finish.mp3":["r/965474212c7f7ed1660e.bin",723716,116180],"voice_14_finish.mp3":["r/965474212c7f7ed1660e.bin",839896,88340],"voice_15_finish.mp3":["r/965474212c7f7ed1660e.bin",928236,96980],"voice_16_finish.mp3":["r/965474212c7f7ed1660e.bin",1025216,17300],"voice_17_finish.mp3":["r/965474212c7f7ed1660e.bin",1042516,21524],"voice_18_finish.mp3":["r/965474212c7f7ed1660e.bin",1064040,17684],"voice_19_finish.mp3":["r/965474212c7f7ed1660e.bin",1081724,29588],"voice_20_finish.mp3":["r/965474212c7f7ed1660e.bin",1111312,13076],"voice_21_finish.mp3":["r/965474212c7f7ed1660e.bin",1124388,15380],"voice_22_finish.mp3":["r/965474212c7f7ed1660e.bin",1139768,42644],"voice_23_finish.mp3":["r/965474212c7f7ed1660e.bin",1182412,36500],"voice_24_finish.mp3":["r/965474212c7f7ed1660e.bin",1218912,27284],"voice_25_finish.mp3":["r/965474212c7f7ed1660e.bin",1246196,28436],"voice_26_finish.mp3":["r/965474212c7f7ed1660e.bin",1274632,13076],"voice_27_finish.mp3":["r/965474212c7f7ed1660e.bin",1287708,12692],"voice_28_finish.mp3":["r/965474212c7f7ed1660e.bin",1300400,52628],"voice_29_finish.mp3":["r/965474212c7f7ed1660e.bin",1353028,38420],"voice_30_finish.mp3":["r/965474212c7f7ed1660e.bin",1391448,33812],"voice_31_finish.mp3":["r/965474212c7f7ed1660e.bin",1425260,18836],"voice_32_finish.mp3":["r/965474212c7f7ed1660e.bin",1444096,22292],"voice_33_finish.mp3":["r/965474212c7f7ed1660e.bin",1466388,33428],"voice_34_finish.mp3":["r/965474212c7f7ed1660e.bin",1499816,11924],"voice_35_finish.mp3":["r/965474212c7f7ed1660e.bin",1511740,37268],"voice_36_finish.mp3":["r/965474212c7f7ed1660e.bin",1549008,32660]},"mb":48};
+const SiteInfo={"cache":"liuqi-card-club-bd65f9221c0a26","files":["club.svg","disclaimer.html","fonts.txt","index.html","r/05870d18f15d50e270e3.webp","r/05a2860db67a9a1085da.webp","r/05cc4550c758b74f70cb.webp","r/06630c908fda9babe3e6.webp","r/06d9dd9eaeefba6ed18f.webp","r/075120317c1c5b25ae6e.webp","r/0b3040678b8c5ba147aa.webp","r/0d9d87beb26bed0e6eac.webp","r/119b79ba53eb1e48018f.webp","r/129254dd04daf7d2b2b4.webp","r/133804c038cd05c598b3.webp","r/15d33d07e797d6a62f9d.webp","r/17c4697109b912830123.webp","r/185bfddbb924f6006147.webp","r/1a814e62aee35337e810.webp","r/1b70345ee97160f1b0cc.webp","r/1b73ec354be808a71248.webp","r/1e376695c2fc7328e6e0.webp","r/1f6515936f3363c1f404.webp","r/2037ae03beedde29046c.webp","r/24b231d3150b7e9d6efa.webp","r/2530fe01e1798b35c289.webp","r/26fe0f20240aaf4c663e.webp","r/273683d363139349d6e0.webp","r/285ee1f8e812eb6f07b7.webp","r/28c93f1fd094af09e6b1.webp","r/2ab89f629eaf0bd379bd.webp","r/2aeb87cd774fc3ca6680.webp","r/2afcc5cbb8c122ecf7bf.webp","r/2c94482bf6a8c8624caa.webp","r/2e5a8ec6140243342e39.webp","r/2f08878540c9ff232812.mp3","r/30622a4a689e2ed202ad.svg","r/338f75092dc53d9aafc8.woff2","r/34b07758f64c8c2eacaf.bin","r/3623639a84d2391bc79b.webp","r/386b908c26422d7fb0e4.webp","r/3a1c110a6480ba5b8e20.webp","r/3ac84f5f425538904deb.webp","r/3b22abf615922df01f0c.webp","r/3c4ee7954f0529159c3b.webp","r/3ccbc829ffa871bbbedc.woff2","r/3dc372d2cc9ddebb42aa.woff2","r/3f0a34b15cc3053f991d.webp","r/41ce30eaa3b8a1c54524.webp","r/42aaa24d3b64a5d68f14.svg","r/453751fc9ac954f0cfc2.webp","r/4e0ca76500ac266dca77.webp","r/4e66cc6fe7475054a384.webp","r/517fb6e701d60de5f0ca.webp","r/5508ef1b49a0191140db.webp","r/57f15971904867d2a29d.webp","r/58971a12e3377b7c0a24.webp","r/60b609b2eea5099cffbb.webp","r/6386e2f1fe24a447c49b.webp","r/68e96e5b3c519f365329.webp","r/6a6f8334e6f9b2b1ec2c.webp","r/6bd9487060f3f6ecc622.webp","r/70472b5c46687ae085ee.webp","r/70c73d083f5ca527bbaf.webp","r/7342da453b363cb3ccb7.webp","r/75b79ae5e3594d8f0430.webp","r/76160a69cfb4221c839c.bin","r/7673e2ebd8a007b773c7.webp","r/7917ab6b1bdc0ef3c032.webp","r/79594fe256d3f6fbfa9f.webp","r/7cfb43094b050b7a2171.webp","r/7edb63bedf5df608f8ad.ogg","r/7f982df69b91d0deb6f4.webp","r/80d58c69a9a055bcd3d1.webp","r/88238afeab45a9a50c22.webp","r/88702f26b1f27e51181b.webp","r/8c73250fbbb8c1b7a670.webp","r/8d90bf4ee8df02b5444e.webp","r/8f8529223a6feb4a46df.webp","r/91ffb590adfae094223e.webp","r/94b44ade8c4120fd2cb3.webp","r/965474212c7f7ed1660e.bin","r/97786f3ce91be5de7bba.webp","r/9baa3f4ca1d702614e0e.webp","r/9cb0e3d0524dfaa0841d.webp","r/9d64b51f42364aec9001.webp","r/9e3e88b33e4da8037ec2.webp","r/a0327bcb24a1be30d7a3.webp","r/a2478e08b4b789c265e9.webp","r/a5c05d57cf4674703014.webp","r/a5c3d0bfff210c71e5d9.webp","r/a82f29294c6d349e8be1.webp","r/a9275af8b9d11b8d4925.webp","r/aafe06b59303ea701c26.webp","r/aba862a57e3c8cef3736.webp","r/ae0ba93c02f2219e0b7b.webp","r/af12734f4372a25d87dc.webp","r/b21cb34c8f207cafc14a.woff2","r/b39bf21350fe762adc5c.webp","r/b57923bff599074acaa1.webp","r/b761ba2170aeb7a1fa4a.webp","r/b7de47852920bcb141ae.webp","r/bc93c0b6c734f2d3b5f4.webp","r/c195df8792928dffabb1.webp","r/c2cb894f34599d757f64.webp","r/c40d192794a7023ec77a.svg","r/c7298c4155d1844f4523.webp","r/c808d39f0a4fc571a5c0.webp","r/c85ed08d4116f5444a0c.webp","r/ccabac2443fa57a7d17f.webp","r/ce7300834b2bd5102ca1.webp","r/d3ceb827550f07da97c1.bin","r/d421ff6ea8f2f053ebf4.webp","r/d4cfd01251c03794e413.webp","r/d5287086865d9de549bf.webp","r/d613d927d7c41b5d31a0.webp","r/d7028ccaa65f4ce2cac3.webp","r/d85182a99e8bfdb65881.webp","r/d9deeed74275a7c0aea0.webp","r/dd5613d962381f52b1d0.webp","r/e2255e10fecebc7bdc0e.webp","r/e5b3b921ede4c089c0c7.mp3","r/e8dbbc03b682b34efc1e.webp","r/e8f07adf10d498d4550d.webp","r/ea211c569c4f6e61c7ad.webp","r/ed8944d25868a5c9c4a9.webp","r/edcc1ddf3170d3a3baf6.webp","r/f16025df1ce195cdf090.webp","r/f50b6e286edaff625516.webp","r/f5cded0287307c90a544.webp","r/f76bef3f95d340166ba1.webp","r/f896a1e7a8ff7d4b600a.webp","r/fc7a11ea066fac2a9d37.woff2","r/ff260911c81ed9b21e48.webp","table.css","table.js"],"media":{"cut0.webp":"r/2afcc5cbb8c122ecf7bf.webp","cut1.webp":"r/0d9d87beb26bed0e6eac.webp","cut10.webp":"r/3623639a84d2391bc79b.webp","cut11.webp":"r/d5287086865d9de549bf.webp","cut12.webp":"r/f76bef3f95d340166ba1.webp","cut13.webp":"r/57f15971904867d2a29d.webp","cut14.webp":"r/94b44ade8c4120fd2cb3.webp","cut15.webp":"r/68e96e5b3c519f365329.webp","cut16.webp":"r/1b73ec354be808a71248.webp","cut17.webp":"r/7342da453b363cb3ccb7.webp","cut18.webp":"r/88238afeab45a9a50c22.webp","cut19.webp":"r/ae0ba93c02f2219e0b7b.webp","cut2.webp":"r/f50b6e286edaff625516.webp","cut20.webp":"r/ccabac2443fa57a7d17f.webp","cut21.webp":"r/6a6f8334e6f9b2b1ec2c.webp","cut22.webp":"r/a82f29294c6d349e8be1.webp","cut23.webp":"r/80d58c69a9a055bcd3d1.webp","cut24.webp":"r/91ffb590adfae094223e.webp","cut25.webp":"r/9cb0e3d0524dfaa0841d.webp","cut26.webp":"r/d85182a99e8bfdb65881.webp","cut27.webp":"r/d7028ccaa65f4ce2cac3.webp","cut28.webp":"r/05a2860db67a9a1085da.webp","cut29.webp":"r/17c4697109b912830123.webp","cut3.webp":"r/26fe0f20240aaf4c663e.webp","cut30.webp":"r/3ac84f5f425538904deb.webp","cut31.webp":"r/119b79ba53eb1e48018f.webp","cut32.webp":"r/c85ed08d4116f5444a0c.webp","cut33.webp":"r/af12734f4372a25d87dc.webp","cut34.webp":"r/75b79ae5e3594d8f0430.webp","cut35.webp":"r/2037ae03beedde29046c.webp","cut36.webp":"r/f896a1e7a8ff7d4b600a.webp","cut4.webp":"r/7f982df69b91d0deb6f4.webp","cut5.webp":"r/3b22abf615922df01f0c.webp","cut6.webp":"r/075120317c1c5b25ae6e.webp","cut7.webp":"r/b761ba2170aeb7a1fa4a.webp","cut8.webp":"r/3c4ee7954f0529159c3b.webp","cut9.webp":"r/129254dd04daf7d2b2b4.webp","face0.webp":"r/05870d18f15d50e270e3.webp","face1.webp":"r/7673e2ebd8a007b773c7.webp","face10.webp":"r/4e66cc6fe7475054a384.webp","face11.webp":"r/70c73d083f5ca527bbaf.webp","face12.webp":"r/2ab89f629eaf0bd379bd.webp","face13.webp":"r/3a1c110a6480ba5b8e20.webp","face14.webp":"r/60b609b2eea5099cffbb.webp","face15.webp":"r/1b70345ee97160f1b0cc.webp","face16.webp":"r/24b231d3150b7e9d6efa.webp","face17.webp":"r/f5cded0287307c90a544.webp","face18.webp":"r/2c94482bf6a8c8624caa.webp","face19.webp":"r/bc93c0b6c734f2d3b5f4.webp","face2.webp":"r/06630c908fda9babe3e6.webp","face20.webp":"r/c7298c4155d1844f4523.webp","face21.webp":"r/0b3040678b8c5ba147aa.webp","face22.webp":"r/7cfb43094b050b7a2171.webp","face23.webp":"r/b7de47852920bcb141ae.webp","face24.webp":"r/a0327bcb24a1be30d7a3.webp","face25.webp":"r/b57923bff599074acaa1.webp","face26.webp":"r/58971a12e3377b7c0a24.webp","face27.webp":"r/a9275af8b9d11b8d4925.webp","face28.webp":"r/ea211c569c4f6e61c7ad.webp","face29.webp":"r/517fb6e701d60de5f0ca.webp","face3.webp":"r/15d33d07e797d6a62f9d.webp","face30.webp":"r/453751fc9ac954f0cfc2.webp","face31.webp":"r/aafe06b59303ea701c26.webp","face32.webp":"r/6bd9487060f3f6ecc622.webp","face33.webp":"r/2aeb87cd774fc3ca6680.webp","face34.webp":"r/06d9dd9eaeefba6ed18f.webp","face35.webp":"r/f16025df1ce195cdf090.webp","face36.webp":"r/97786f3ce91be5de7bba.webp","face4.webp":"r/1e376695c2fc7328e6e0.webp","face5.webp":"r/386b908c26422d7fb0e4.webp","face6.webp":"r/ff260911c81ed9b21e48.webp","face7.webp":"r/8f8529223a6feb4a46df.webp","face8.webp":"r/4e0ca76500ac266dca77.webp","face9.webp":"r/3f0a34b15cc3053f991d.webp","op0.webp":"r/79594fe256d3f6fbfa9f.webp","op1.webp":"r/ce7300834b2bd5102ca1.webp","op10.webp":"r/1f6515936f3363c1f404.webp","op11.webp":"r/8d90bf4ee8df02b5444e.webp","op12.webp":"r/2530fe01e1798b35c289.webp","op13.webp":"r/1a814e62aee35337e810.webp","op14.webp":"r/70472b5c46687ae085ee.webp","op15.webp":"r/185bfddbb924f6006147.webp","op16.webp":"r/28c93f1fd094af09e6b1.webp","op17.webp":"r/dd5613d962381f52b1d0.webp","op18.webp":"r/9d64b51f42364aec9001.webp","op19.webp":"r/b39bf21350fe762adc5c.webp","op2.webp":"r/9baa3f4ca1d702614e0e.webp","op20.webp":"r/d421ff6ea8f2f053ebf4.webp","op21.webp":"r/edcc1ddf3170d3a3baf6.webp","op22.webp":"r/aba862a57e3c8cef3736.webp","op23.webp":"r/41ce30eaa3b8a1c54524.webp","op24.webp":"r/d4cfd01251c03794e413.webp","op25.webp":"r/e2255e10fecebc7bdc0e.webp","op26.webp":"r/273683d363139349d6e0.webp","op27.webp":"r/285ee1f8e812eb6f07b7.webp","op28.webp":"r/8c73250fbbb8c1b7a670.webp","op29.webp":"r/c808d39f0a4fc571a5c0.webp","op3.webp":"r/a5c3d0bfff210c71e5d9.webp","op30.webp":"r/a2478e08b4b789c265e9.webp","op31.webp":"r/d613d927d7c41b5d31a0.webp","op32.webp":"r/5508ef1b49a0191140db.webp","op33.webp":"r/05cc4550c758b74f70cb.webp","op34.webp":"r/c195df8792928dffabb1.webp","op35.webp":"r/9e3e88b33e4da8037ec2.webp","op36.webp":"r/2e5a8ec6140243342e39.webp","op4.webp":"r/a5c05d57cf4674703014.webp","op5.webp":"r/e8dbbc03b682b34efc1e.webp","op6.webp":"r/88702f26b1f27e51181b.webp","op7.webp":"r/c2cb894f34599d757f64.webp","op8.webp":"r/6386e2f1fe24a447c49b.webp","op9.webp":"r/133804c038cd05c598b3.webp","seat0.webp":"r/ed8944d25868a5c9c4a9.webp","seat1.webp":"r/e8f07adf10d498d4550d.webp","seat2.webp":"r/d9deeed74275a7c0aea0.webp","port.ogg":"r/7edb63bedf5df608f8ad.ogg","port.mp3":"r/e5b3b921ede4c089c0c7.mp3","foley.mp3":"r/2f08878540c9ff232812.mp3"},"speech":{"voice_00_bomb.ogg":["r/76160a69cfb4221c839c.bin",0,26221],"voice_00_rocket.ogg":["r/76160a69cfb4221c839c.bin",26221,35322],"voice_01_bomb.ogg":["r/76160a69cfb4221c839c.bin",61543,15315],"voice_01_rocket.ogg":["r/76160a69cfb4221c839c.bin",76858,28047],"voice_02_bomb.ogg":["r/76160a69cfb4221c839c.bin",104905,25707],"voice_02_rocket.ogg":["r/76160a69cfb4221c839c.bin",130612,45169],"voice_03_bomb.ogg":["r/76160a69cfb4221c839c.bin",175781,22616],"voice_03_rocket.ogg":["r/76160a69cfb4221c839c.bin",198397,39539],"voice_04_bomb.ogg":["r/76160a69cfb4221c839c.bin",237936,30839],"voice_04_rocket.ogg":["r/76160a69cfb4221c839c.bin",268775,28349],"voice_05_bomb.ogg":["r/76160a69cfb4221c839c.bin",297124,11920],"voice_05_rocket.ogg":["r/76160a69cfb4221c839c.bin",309044,39543],"voice_06_bomb.ogg":["r/76160a69cfb4221c839c.bin",348587,18013],"voice_06_rocket.ogg":["r/76160a69cfb4221c839c.bin",366600,33186],"voice_07_bomb.ogg":["r/76160a69cfb4221c839c.bin",399786,18180],"voice_07_rocket.ogg":["r/76160a69cfb4221c839c.bin",417966,27065],"voice_08_bomb.ogg":["r/76160a69cfb4221c839c.bin",445031,20175],"voice_08_rocket.ogg":["r/76160a69cfb4221c839c.bin",465206,22273],"voice_09_bomb.ogg":["r/76160a69cfb4221c839c.bin",487479,28771],"voice_09_rocket.ogg":["r/76160a69cfb4221c839c.bin",516250,42634],"voice_10_bomb.ogg":["r/76160a69cfb4221c839c.bin",558884,20699],"voice_10_rocket.ogg":["r/76160a69cfb4221c839c.bin",579583,52921],"voice_11_bomb.ogg":["r/76160a69cfb4221c839c.bin",632504,17998],"voice_11_rocket.ogg":["r/76160a69cfb4221c839c.bin",650502,37330],"voice_12_bomb.ogg":["r/76160a69cfb4221c839c.bin",687832,16989],"voice_12_rocket.ogg":["r/76160a69cfb4221c839c.bin",704821,49048],"voice_13_bomb.ogg":["r/76160a69cfb4221c839c.bin",753869,28066],"voice_13_rocket.ogg":["r/76160a69cfb4221c839c.bin",781935,40364],"voice_14_bomb.ogg":["r/76160a69cfb4221c839c.bin",822299,22810],"voice_14_rocket.ogg":["r/76160a69cfb4221c839c.bin",845109,35230],"voice_15_bomb.ogg":["r/76160a69cfb4221c839c.bin",880339,25509],"voice_15_rocket.ogg":["r/76160a69cfb4221c839c.bin",905848,31891],"voice_16_bomb.ogg":["r/76160a69cfb4221c839c.bin",937739,19281],"voice_16_rocket.ogg":["r/76160a69cfb4221c839c.bin",957020,33723],"voice_17_bomb.ogg":["r/76160a69cfb4221c839c.bin",990743,17258],"voice_17_rocket.ogg":["r/76160a69cfb4221c839c.bin",1008001,28780],"voice_18_bomb.ogg":["r/76160a69cfb4221c839c.bin",1036781,16962],"voice_18_rocket.ogg":["r/76160a69cfb4221c839c.bin",1053743,23679],"voice_19_bomb.ogg":["r/76160a69cfb4221c839c.bin",1077422,26152],"voice_19_rocket.ogg":["r/76160a69cfb4221c839c.bin",1103574,36948],"voice_20_bomb.ogg":["r/76160a69cfb4221c839c.bin",1140522,26294],"voice_20_rocket.ogg":["r/76160a69cfb4221c839c.bin",1166816,43870],"voice_21_bomb.ogg":["r/76160a69cfb4221c839c.bin",1210686,23682],"voice_21_rocket.ogg":["r/76160a69cfb4221c839c.bin",1234368,27772],"voice_22_bomb.ogg":["r/76160a69cfb4221c839c.bin",1262140,31354],"voice_22_rocket.ogg":["r/76160a69cfb4221c839c.bin",1293494,38083],"voice_23_bomb.ogg":["r/76160a69cfb4221c839c.bin",1331577,24249],"voice_23_rocket.ogg":["r/76160a69cfb4221c839c.bin",1355826,29955],"voice_24_bomb.ogg":["r/76160a69cfb4221c839c.bin",1385781,16977],"voice_24_rocket.ogg":["r/76160a69cfb4221c839c.bin",1402758,22606],"voice_25_bomb.ogg":["r/76160a69cfb4221c839c.bin",1425364,34402],"voice_25_rocket.ogg":["r/76160a69cfb4221c839c.bin",1459766,19903],"voice_26_bomb.ogg":["r/76160a69cfb4221c839c.bin",1479669,16139],"voice_26_rocket.ogg":["r/76160a69cfb4221c839c.bin",1495808,20288],"voice_27_bomb.ogg":["r/76160a69cfb4221c839c.bin",1516096,20720],"voice_27_rocket.ogg":["r/76160a69cfb4221c839c.bin",1536816,24053],"voice_28_bomb.ogg":["r/76160a69cfb4221c839c.bin",1560869,32830],"voice_28_rocket.ogg":["r/76160a69cfb4221c839c.bin",1593699,44215],"voice_29_bomb.ogg":["r/76160a69cfb4221c839c.bin",1637914,19668],"voice_29_rocket.ogg":["r/76160a69cfb4221c839c.bin",1657582,26353],"voice_30_bomb.ogg":["r/76160a69cfb4221c839c.bin",1683935,14919],"voice_30_rocket.ogg":["r/76160a69cfb4221c839c.bin",1698854,27188],"voice_31_bomb.ogg":["r/76160a69cfb4221c839c.bin",1726042,24894],"voice_31_rocket.ogg":["r/76160a69cfb4221c839c.bin",1750936,36376],"voice_32_bomb.ogg":["r/76160a69cfb4221c839c.bin",1787312,20117],"voice_32_rocket.ogg":["r/76160a69cfb4221c839c.bin",1807429,29846],"voice_33_bomb.ogg":["r/76160a69cfb4221c839c.bin",1837275,20630],"voice_33_rocket.ogg":["r/76160a69cfb4221c839c.bin",1857905,33403],"voice_34_bomb.ogg":["r/76160a69cfb4221c839c.bin",1891308,15559],"voice_34_rocket.ogg":["r/76160a69cfb4221c839c.bin",1906867,22642],"voice_35_bomb.ogg":["r/76160a69cfb4221c839c.bin",1929509,31052],"voice_35_rocket.ogg":["r/76160a69cfb4221c839c.bin",1960561,41178],"voice_36_bomb.ogg":["r/76160a69cfb4221c839c.bin",2001739,20990],"voice_36_rocket.ogg":["r/76160a69cfb4221c839c.bin",2022729,29587],"voice_00_finish.ogg":["r/d3ceb827550f07da97c1.bin",0,25477],"voice_01_finish.ogg":["r/d3ceb827550f07da97c1.bin",25477,24295],"voice_02_finish.ogg":["r/d3ceb827550f07da97c1.bin",49772,32121],"voice_03_finish.ogg":["r/d3ceb827550f07da97c1.bin",81893,29039],"voice_04_finish.ogg":["r/d3ceb827550f07da97c1.bin",110932,23101],"voice_05_finish.ogg":["r/d3ceb827550f07da97c1.bin",134033,12370],"voice_06_finish.ogg":["r/d3ceb827550f07da97c1.bin",146403,21138],"voice_07_finish.ogg":["r/d3ceb827550f07da97c1.bin",167541,24108],"voice_08_finish.ogg":["r/d3ceb827550f07da97c1.bin",191649,13939],"voice_09_finish.ogg":["r/d3ceb827550f07da97c1.bin",205588,29076],"voice_10_finish.ogg":["r/d3ceb827550f07da97c1.bin",234664,36052],"voice_11_finish.ogg":["r/d3ceb827550f07da97c1.bin",270716,13806],"voice_12_finish.ogg":["r/d3ceb827550f07da97c1.bin",284522,35289],"voice_13_finish.ogg":["r/d3ceb827550f07da97c1.bin",319811,35984],"voice_14_finish.ogg":["r/d3ceb827550f07da97c1.bin",355795,21670],"voice_15_finish.ogg":["r/d3ceb827550f07da97c1.bin",377465,31596],"voice_16_finish.ogg":["r/d3ceb827550f07da97c1.bin",409061,15451],"voice_17_finish.ogg":["r/d3ceb827550f07da97c1.bin",424512,15347],"voice_18_finish.ogg":["r/d3ceb827550f07da97c1.bin",439859,17067],"voice_19_finish.ogg":["r/d3ceb827550f07da97c1.bin",456926,21669],"voice_20_finish.ogg":["r/d3ceb827550f07da97c1.bin",478595,12360],"voice_21_finish.ogg":["r/d3ceb827550f07da97c1.bin",490955,13955],"voice_22_finish.ogg":["r/d3ceb827550f07da97c1.bin",504910,31582],"voice_23_finish.ogg":["r/d3ceb827550f07da97c1.bin",536492,19962],"voice_24_finish.ogg":["r/d3ceb827550f07da97c1.bin",556454,20131],"voice_25_finish.ogg":["r/d3ceb827550f07da97c1.bin",576585,21583],"voice_26_finish.ogg":["r/d3ceb827550f07da97c1.bin",598168,13315],"voice_27_finish.ogg":["r/d3ceb827550f07da97c1.bin",611483,12989],"voice_28_finish.ogg":["r/d3ceb827550f07da97c1.bin",624472,39447],"voice_29_finish.ogg":["r/d3ceb827550f07da97c1.bin",663919,25269],"voice_30_finish.ogg":["r/d3ceb827550f07da97c1.bin",689188,19652],"voice_31_finish.ogg":["r/d3ceb827550f07da97c1.bin",708840,16828],"voice_32_finish.ogg":["r/d3ceb827550f07da97c1.bin",725668,20059],"voice_33_finish.ogg":["r/d3ceb827550f07da97c1.bin",745727,24285],"voice_34_finish.ogg":["r/d3ceb827550f07da97c1.bin",770012,13307],"voice_35_finish.ogg":["r/d3ceb827550f07da97c1.bin",783319,30442],"voice_36_finish.ogg":["r/d3ceb827550f07da97c1.bin",813761,25760],"voice_00_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",0,17517],"voice_00_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",17517,27597],"voice_01_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",45114,10797],"voice_01_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",55911,20541],"voice_02_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",76452,19197],"voice_02_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",95649,37005],"voice_03_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",132654,13485],"voice_03_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",146139,29949],"voice_04_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",176088,22557],"voice_04_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",198645,19869],"voice_05_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",218514,6765],"voice_05_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",225279,28941],"voice_06_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",254220,12141],"voice_06_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",266361,24573],"voice_07_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",290934,14157],"voice_07_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",305091,25581],"voice_08_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",330672,14493],"voice_08_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",345165,14493],"voice_09_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",359658,19533],"voice_09_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",379191,32301],"voice_10_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",411492,13149],"voice_10_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",424641,52797],"voice_11_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",477438,11133],"voice_11_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",488571,29613],"voice_12_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",518184,11805],"voice_12_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",529989,37005],"voice_13_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",566994,20205],"voice_13_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",587199,29277],"voice_14_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",616476,18861],"voice_14_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",635337,28941],"voice_15_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",664278,19533],"voice_15_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",683811,21885],"voice_16_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",705696,15501],"voice_16_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",721197,27933],"voice_17_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",749130,11805],"voice_17_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",760935,21885],"voice_18_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",782820,11469],"voice_18_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",794289,17517],"voice_19_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",811806,19533],"voice_19_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",831339,29277],"voice_20_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",860616,20877],"voice_20_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",881493,34989],"voice_21_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",916482,17181],"voice_21_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",933663,19869],"voice_22_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",953532,33309],"voice_22_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",986841,32637],"voice_23_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1019478,16173],"voice_23_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1035651,19869],"voice_24_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1055520,15501],"voice_24_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1071021,23229],"voice_25_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1094250,27597],"voice_25_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1121847,15837],"voice_26_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1137684,9117],"voice_26_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1146801,13821],"voice_27_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1160622,12813],"voice_27_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1173435,15837],"voice_28_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1189272,23565],"voice_28_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1212837,45405],"voice_29_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1258242,14157],"voice_29_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1272399,17517],"voice_30_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1289916,9117],"voice_30_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1299033,25581],"voice_31_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1324614,18861],"voice_31_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1343475,30285],"voice_32_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1373760,13485],"voice_32_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1387245,20877],"voice_33_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1408122,12813],"voice_33_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1420935,26589],"voice_34_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1447524,10125],"voice_34_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1457649,20541],"voice_35_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1478190,20877],"voice_35_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1499067,30957],"voice_36_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1530024,15165],"voice_36_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1545189,26253],"voice_00_finish.mp3":["r/965474212c7f7ed1660e.bin",0,32276],"voice_01_finish.mp3":["r/965474212c7f7ed1660e.bin",32276,28436],"voice_02_finish.mp3":["r/965474212c7f7ed1660e.bin",60712,43796],"voice_03_finish.mp3":["r/965474212c7f7ed1660e.bin",104508,84500],"voice_04_finish.mp3":["r/965474212c7f7ed1660e.bin",189008,25748],"voice_05_finish.mp3":["r/965474212c7f7ed1660e.bin",214756,11924],"voice_06_finish.mp3":["r/965474212c7f7ed1660e.bin",226680,27668],"voice_07_finish.mp3":["r/965474212c7f7ed1660e.bin",254348,32660],"voice_08_finish.mp3":["r/965474212c7f7ed1660e.bin",287008,14228],"voice_09_finish.mp3":["r/965474212c7f7ed1660e.bin",301236,92180],"voice_10_finish.mp3":["r/965474212c7f7ed1660e.bin",393416,157460],"voice_11_finish.mp3":["r/965474212c7f7ed1660e.bin",550876,32660],"voice_12_finish.mp3":["r/965474212c7f7ed1660e.bin",583536,140180],"voice_13_finish.mp3":["r/965474212c7f7ed1660e.bin",723716,116180],"voice_14_finish.mp3":["r/965474212c7f7ed1660e.bin",839896,88340],"voice_15_finish.mp3":["r/965474212c7f7ed1660e.bin",928236,96980],"voice_16_finish.mp3":["r/965474212c7f7ed1660e.bin",1025216,17300],"voice_17_finish.mp3":["r/965474212c7f7ed1660e.bin",1042516,21524],"voice_18_finish.mp3":["r/965474212c7f7ed1660e.bin",1064040,17684],"voice_19_finish.mp3":["r/965474212c7f7ed1660e.bin",1081724,29588],"voice_20_finish.mp3":["r/965474212c7f7ed1660e.bin",1111312,13076],"voice_21_finish.mp3":["r/965474212c7f7ed1660e.bin",1124388,15380],"voice_22_finish.mp3":["r/965474212c7f7ed1660e.bin",1139768,42644],"voice_23_finish.mp3":["r/965474212c7f7ed1660e.bin",1182412,36500],"voice_24_finish.mp3":["r/965474212c7f7ed1660e.bin",1218912,27284],"voice_25_finish.mp3":["r/965474212c7f7ed1660e.bin",1246196,28436],"voice_26_finish.mp3":["r/965474212c7f7ed1660e.bin",1274632,13076],"voice_27_finish.mp3":["r/965474212c7f7ed1660e.bin",1287708,12692],"voice_28_finish.mp3":["r/965474212c7f7ed1660e.bin",1300400,52628],"voice_29_finish.mp3":["r/965474212c7f7ed1660e.bin",1353028,38420],"voice_30_finish.mp3":["r/965474212c7f7ed1660e.bin",1391448,33812],"voice_31_finish.mp3":["r/965474212c7f7ed1660e.bin",1425260,18836],"voice_32_finish.mp3":["r/965474212c7f7ed1660e.bin",1444096,22292],"voice_33_finish.mp3":["r/965474212c7f7ed1660e.bin",1466388,33428],"voice_34_finish.mp3":["r/965474212c7f7ed1660e.bin",1499816,11924],"voice_35_finish.mp3":["r/965474212c7f7ed1660e.bin",1511740,37268],"voice_36_finish.mp3":["r/965474212c7f7ed1660e.bin",1549008,32660]},"mb":49};
 'use strict';
 const WebAssets=(()=>{
  const assets=SiteInfo.media;
@@ -1287,12 +1287,16 @@ const units=Array.from(groups.values());
 function exists(id){return Number.isInteger(id)&&id>=0&&id<roles.length}
 function same(a,b){return exists(a)&&exists(b)&&roles[a].unit===roles[b].unit}
 function member(choices,id){return choices.findIndex(x=>same(x,id))}
-function valid(ids){return Array.isArray(ids)&&ids.length===3&&ids.every((v,i)=>exists(v)&&member(ids,v)===i)}
-function clean(choices){
- const pending=[0,null,null];
+function valid(ids,size=3){
+ if((size!==3&&size!==4)||!Array.isArray(ids)||ids.length!==size)return false;
+ for(let i=0;i<size;i++)if(!exists(ids[i])||member(ids,ids[i])!==i)return false;
+ return true;
+}
+function clean(choices,size=3){
+ const pending=size===4?[0,null,null,null]:[0,null,null];
  if(!Array.isArray(choices))return pending;
  if(exists(choices[0]))pending[0]=choices[0];
- for(let p=1;p<3;p++){
+ for(let p=1;p<pending.length;p++){
    if(exists(choices[p])&&member(pending,choices[p])<0)pending[p]=choices[p];
  }
  return pending;
@@ -1303,9 +1307,10 @@ function load(db){
  if(db.rosterVersion!==VERSION){ids[1]=ids[2]=null}
  return ids;
 }
-function select(choices,seat,id){
- if(![0,1,2].includes(seat)||!(exists(id)||(seat>0&&id===null)))return null;
- const next=clean(choices),i=member(next,id);
+function select(choices,seat,id,size=3){
+ if(!Number.isInteger(seat)||seat<0||seat>=size||!(exists(id)||(seat>0&&id===null)))return null;
+ const next=clean(choices,size),i=member(next,id);
+ if(next.length!==size)return null;
  if(i!==-1&&i!==seat){
    if(seat!==0)return null;
    next[i]=null;
@@ -1317,12 +1322,12 @@ function afterDeal(choices,keepOpponents){
  const selected=clean(choices);
  return keepOpponents===true?selected:[selected[0],null,null];
 }
-function resolve(choices,rand=Math.random){
- const ids=clean(choices);
- // Reserve both manual choices before rolling either seat. Draw a unit first
+function resolve(choices,rand=Math.random,size=3){
+ const ids=clean(choices,size);
+ // Reserve all manual choices before rolling random seats. Draw a unit first
  // so the two Endministrator outfits together have one operator's weight.
  const pool=units.filter(list=>member(ids,list[0])===-1);
- for(let p=1;p<3;p++)if(ids[p]===null){
+ for(let p=1;p<ids.length;p++)if(ids[p]===null){
    const variants=pool.splice(Math.floor(rand()*pool.length),1)[0];
    ids[p]=variants.length===1?variants[0]:variants[Math.floor(rand()*variants.length)];
  }
@@ -1370,8 +1375,885 @@ function extend(stats){
  stats.history=Array.isArray(stats.history)?stats.history.filter(h=>h&&valid(h.seats)):[];
 }
 function victories(stats){return units.reduce((n,ids)=>n+Number(ids.some(i=>stats.wins[i]>0)),0)}
-return {VERSION,all,exists,same,valid,member,load,select,resolve,afterDeal,recent,quick,played,loadPlayed,PLAYED_MAX,extend,victories,unitCount:units.length};
+return {VERSION,all,exists,same,valid,clean,member,load,select,resolve,afterDeal,recent,quick,played,loadPlayed,PLAYED_MAX,extend,victories,unitCount:units.length};
 });;
+'use strict';
+// Each transfer debits exactly one player and credits exactly one other.
+// The base comes from the judge. It already prices the winner's whites,
+// ordinary kongs and self-draw, or the single highest special pattern.
+const MJScore=(()=>{
+ const seats=[0,1,2,3],zeros=()=>[0,0,0,0];
+ function assets(hand,melds){
+  const gold=hand.filter(t=>t===27).length;
+  let open=0,added=0,closed=0,goldKong=0;
+  for(const m of melds){
+   if(!['gang','bu','an'].includes(m.kind))continue;
+   if(m.tiles[0]===27)goldKong++;
+   else if(m.kind==='an')closed++;
+   else if(m.kind==='bu')added++;
+   else open++;
+  }
+  const ordinary=open+added+2*closed;
+  return {gold,open,added,closed,goldKong,ordinary,value:gold+ordinary+6*goldKong};
+ }
+ function settle(s){
+  if(!s?.result)return null;
+  const {who,name}=s.result,{dealer,streak}=s;
+  const before=s.opening?.slice()||zeros(),info=seats.map(p=>assets(s.hands[p],s.melds[p]));
+  const bill={who,name,dealer,streak,base:0,rate:0,extra:0,hu:zeros(),bonus:zeros(),mutual:zeros(),
+    transfers:[],info,before,net:zeros(),after:before.slice()};
+  if(who===null)return bill;
+  const winner=s.breakdown.best;
+  const price=terms(winner,dealer===who,streak);
+  bill.base=price.base;
+  bill.rate=price.rate;
+  bill.extra=price.extra;
+  function pay(kind,from,to,amount){
+   if(!amount)return;
+   bill.transfers.push({kind,from,to,amount});
+   bill[kind][from]-=amount;bill[kind][to]+=amount;
+  }
+  const others=seats.filter(p=>p!==who);
+  for(const p of others)pay('hu',p,who,bill.base);
+  for(const p of others)if(price.allPay||p===dealer)pay('bonus',p,who,bill.extra);
+  // Keep both claims between each pair visible even when they cancel.
+  for(const to of others){
+   for(const from of others)if(from!==to)pay('mutual',from,to,info[to].value);
+  }
+  for(const p of seats){
+   bill.net[p]=bill.hu[p]+bill.bonus[p]+bill.mutual[p];
+   bill.after[p]+=bill.net[p];
+  }
+  return bill;
+ }
+ function rate(name){return name==='清一色'?3:name==='自摸'?2:1}
+ // The judge, advice panel and final payments must use the same winner
+ // and streak. Only a dealer's win charges the repeat to all three seats.
+ function terms(item,dealer,streak){
+  const factor=rate(item.name),extra=streak*factor;
+  return {base:item.value,rate:factor,extra,allPay:dealer,total:3*item.value+(dealer?3:1)*extra};
+ }
+ function income(item,dealer,streak){return terms(item,dealer,streak).total}
+ return {settle,assets,rate,income};
+})();
+if(typeof module==='object'&&module.exports)module.exports=MJScore;;
+'use strict';
+// The input hand includes the winning tile. Exposed sets are passed separately.
+// White tiles assigned to a special pair/triplet are reserved before searching.
+const MJWin=(()=>{
+ const Score=typeof module==='object'&&module.exports?require('./mj-score.js'):MJScore;
+ const WHITE=27;
+ const isFace=id=>Number.isInteger(id)&&id>=0&&id<=WHITE;
+ function analyse(hand,melds,size=17){
+  if(!Array.isArray(hand)||!Array.isArray(melds)||melds.length>5||hand.length!==size-3*melds.length)return null;
+  const counts=new Uint8Array(28),total=new Uint8Array(28);
+  let suits=0,kongs=0,goldKong=0;
+  function add(id){
+   if(!isFace(id)||++total[id]>4)return false;
+   if(id!==WHITE)suits|=1<<Math.floor(id/9);
+   return true;
+  }
+  for(const id of hand){
+   if(!add(id))return null;
+   counts[id]++;
+  }
+  for(const meld of melds){
+   if(!meld||!Array.isArray(meld.tiles))return null;
+   const {kind,tiles}=meld,id=tiles[0];
+   const kong=kind==='gang'||kind==='an'||kind==='bu';
+   if(tiles.length!==(kong?4:3))return null;
+   for(const t of tiles)if(!add(t))return null;
+   if(meld.tile!==undefined&&!tiles.includes(meld.tile))return null;
+   if(kind==='chi'){
+    const [a,b,c]=tiles.slice().sort((x,y)=>x-y);
+    if(c===WHITE||a+1!==b||b+1!==c||Math.floor(a/9)!==Math.floor(c/9))return null;
+   }else{
+    if((kind!=='peng'&&!kong)||tiles.some(t=>t!==id))return null;
+    if(id===WHITE){
+     if(!kong||kind==='bu')return null; // A white pung cannot precede an added kong.
+     goldKong=kind==='an'?100:200;
+    }else if(kong)kongs+=kind==='an'?2:1;
+   }
+  }
+  return {counts,gold:counts[WHITE],pure:suits!==0&&(suits&(suits-1))===0,kongs,goldKong};
+ }
+
+ const group=(kind,tiles,as=tiles,fixed=false)=>({kind,tiles:tiles.slice(),as:as.slice(),fixed,winning:-1});
+ const natural=m=>group(m.kind,m.tiles,m.tiles,true);
+ // At each step use the lowest unassigned natural. If another copy needed
+ // by a run is present it can always trade places with a white later on.
+ // Tracing the physical and represented faces separately makes one proof
+ // for each successful search. Counts are restored before every return.
+ function split(c,gold,needPair,start=0){
+  let i=start;
+  while(i<WHITE&&!c[i])i++;
+  if(i===WHITE){
+   const rest=gold-(needPair?2:0);
+   if(rest<0||rest%3!==0)return null;
+   const tail=[];
+   for(let n=0;n<rest;n+=3)tail.push(group('triplet',[WHITE,WHITE,WHITE]));
+   if(needPair)tail.push(group('pair',[WHITE,WHITE]));
+   return tail;
+  }
+  for(let size=needPair?2:3;size<=3;size++){
+   const used=Math.min(size,c[i]),left=gold-(size-used);
+   if(left<0)continue;
+   c[i]-=used;
+   const tail=split(c,left,needPair&&size===3,i);
+   c[i]+=used;
+   if(tail){
+    const tiles=Array(size).fill(WHITE).fill(i,0,used);
+    tail.push(group(size===2?'pair':'triplet',tiles,Array(size).fill(i)));
+    return tail;
+   }
+  }
+  const suit=i-i%9;
+  for(let first=Math.max(suit,i-2,i-gold);first<=Math.min(i,suit+6);first++){
+   const a=Number(c[first]>0),b=Number(c[first+1]>0),d=Number(c[first+2]>0);
+   const left=gold+a+b+d-3;
+   if(left<0)continue;
+   c[first]-=a;c[first+1]-=b;c[first+2]-=d;
+   const tail=split(c,left,needPair,i);
+   c[first]+=a;c[first+1]+=b;c[first+2]+=d;
+   if(tail){
+    const as=[first,first+1,first+2];
+    tail.push(group('sequence',[a?first:WHITE,b?first+1:WHITE,d?first+2:WHITE],as));
+    return tail;
+   }
+  }
+  return null;
+ }
+
+ // Idle gold is proved by removing the exact tile just drawn and one
+ // white that was already in the hand. The rest must be complete sets.
+ function whitePair(data,id){
+   if(data.gold<(id===WHITE?2:1))return null;
+   if(id!==WHITE)data.counts[id]--;
+   const sets=split(data.counts,data.gold-1-Number(id===WHITE),false);
+   if(id!==WHITE)data.counts[id]++;
+   if(sets)sets.push(group('pair',[WHITE,id],[id,id]));
+   return sets;
+ }
+ function xian(hand,melds=[]){
+  const data=analyse(hand,melds);
+  if(!data||!data.gold)return [];
+  const results=new Map(),picks=[];
+  hand.forEach((id,i)=>{
+   if(id===WHITE)return;
+   if(!results.has(id))results.set(id,!!whitePair(data,id));
+   if(results.get(id))picks.push(i);
+  });
+  return picks;
+ }
+
+ function arrange(melds,proof,tile,xian){
+  proof.sort((a,b)=>Number(a.kind==='pair')-Number(b.kind==='pair')||a.as[0]-b.as[0]);
+  // Equal copies are interchangeable within the concealed rack only.
+  // In a declared white wait the new draw belongs to its reserved pair.
+  const marked=xian?proof.at(-1):proof.find(g=>g.tiles.includes(tile));
+  marked.winning=marked.tiles.lastIndexOf(tile);
+  return melds.map(natural).concat(proof);
+ }
+
+ // A complete hand includes its last tile. A direct claim uses only the
+ // claimant's rack, never a white discarded by somebody else.
+ function inspect(input){
+  if(!input||typeof input!=='object'||Array.isArray(input))return null;
+  const {hand,melds=[],source='self',dealer=false,first=false,opened=false,
+    includeDao=false,waiting=false,streak=0}=input;
+  if(!['self','discard','direct'].includes(source))return null;
+  // Bound the arithmetic, including three payments of up to 200 and
+  // a dealer's maximum repeat rate of three points from each opponent.
+  if(typeof dealer!=='boolean'||typeof first!=='boolean'||typeof opened!=='boolean'||
+     typeof includeDao!=='boolean'||typeof waiting!=='boolean'||
+     !Number.isSafeInteger(streak)||streak<0||!Number.isSafeInteger(9*streak+600))return null;
+  const direct=source==='direct',self=source==='self',discard=source==='discard';
+  const data=analyse(hand,melds,direct?16:17);
+  if(!data)return null;
+  const {counts,gold,pure,kongs,goldKong}=data;
+  const tile=hand.at(-1),matches=[],proofs=new Map();
+  function offer(name,value,proof,kind='hu',special=true){
+   const item={name,value,special,kind};
+   matches.push(item);
+   if(proof)proofs.set(item,proof);
+  }
+  const regular=direct?null:split(counts,gold,true);
+  if(regular){
+   if(goldKong)offer(goldKong===100?'四金暗杠奖':'四金明杠奖',goldKong,regular);
+   if(gold>=3){
+    const kan=split(counts,gold-3,true);
+    if(kan){
+     kan.push(group('triplet',[WHITE,WHITE,WHITE]));
+     if(gold===3)offer('三金金坎',self?43:39,kan);
+     else offer('四金金坎',self?52:48,kan);
+    }
+   }
+   // A third white may fill another group. A fourth rules out 金雀.
+   const sparrow=gold===2||gold===3?split(counts,gold-2,false):null;
+   if(sparrow)sparrow.push(group('pair',[WHITE,WHITE]));
+   if(pure)offer('清一色',dealer?33:30,sparrow||regular);
+   if(sparrow){
+    if(gold===2)offer('两金金雀',self?26:22,sparrow);
+    else offer('三金金雀',self?29:26,sparrow);
+   }
+   if(first&&!melds.length){
+    if(self&&dealer)offer('天胡',26,regular);
+    if(discard&&!dealer)offer('地胡',26,sparrow||regular);
+   }
+   if(melds.length===5)offer('单吊',26,regular);
+   if(waiting&&self){
+    const proof=whitePair(data,tile);
+    if(proof)offer('闲金',10,proof,'xian');
+   }
+  }
+  if(direct||includeDao){
+   const own=gold-Number(discard&&tile===WHITE);
+   if(own===4&&!discard)offer('四金倒',30,null,'dao');
+   if(own===3&&opened&&(!discard||first))offer('三金倒',13,null,'dao');
+  }
+  if(regular)offer(self?'自摸':'平胡',((dealer?2:1)+gold+kongs)*(self?2:1),regular,'hu',false);
+  // Keep every qualifying pattern, including ties, but never add them.
+  const received=m=>Score.income(m,dealer,streak);
+  matches.sort((a,b)=>received(b)-received(a)||Number(b.special)-Number(a.special)||b.value-a.value);
+  const best=matches[0]||null,dao=best?.kind==='dao';
+  // A first discard can support both a regular claim and an independent
+  // three-white win. Each proof must use its own physical tile count.
+  const daoHand=matches.some(m=>m.kind==='dao')?(discard?hand.slice(0,-1):hand.slice()):null;
+  const rack=dao?daoHand:hand.slice();
+  const layouts=matches.map(item=>{
+    const proof=proofs.get(item);
+    return proof?arrange(melds,proof,tile,item.kind==='xian'):[];
+  });
+  return {best,matches,groups:layouts[0]||[],layouts,hand:rack,daoHand,melds:melds.map(natural),source,
+    dealer,first,opened,winning:regular?tile:null,gold:gold-Number(discard&&dao&&tile===WHITE),kongs};
+ }
+ function evaluate(input){
+  const best=inspect(input)?.best;
+  if(!best)return null;
+  const {name,value,special}=best;
+  return {name,value,special};
+ }
+ return {evaluate,xian,inspect};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=MJWin;;
+'use strict';
+// The decision functions receive one rack, the engine's legal choices and a
+// public snapshot. The snapshot never includes a draw, a deal seed or a queue.
+const MJBot=(()=>{
+ const Win=typeof module==='object'&&module.exports?require('./mj-win.js'):MJWin;
+ const Score=typeof module==='object'&&module.exports?require('./mj-score.js'):MJScore;
+ const W=27, ids=Array.from({length:28},(_,i)=>i);
+ const unit=ids.map(t=>5**(t%9)),suit=ids.map(t=>Math.floor(t/9));
+ function view(s){
+   return {seat:s.turn,dealer:s.dealer,streak:s.streak,left:s.wall.length,discards:s.discards,
+     from:s.stage==='claim'?s.last.p:null,
+     waiting:s.waiting.slice(),rivers:s.rivers.map(r=>r.slice()),
+     melds:s.melds.map((row,p)=>row.map(m=>m.kind==='an'&&p!==s.turn?{kind:'an'}:
+        {kind:m.kind,tiles:m.tiles.slice()}))};
+ }
+ // With M sets still needed, C complete sets, D two-tile shapes, and an
+ // optional pair E, progress is min(2C+D,M+C)+E. Within one suit and pair
+ // state, keep just the nondominated (2C+D,C) combinations. This prevents
+ // sharing a tile between a set and a wait, or spending the pair twice.
+ const cache=new Map([[0,[[0,0,0]]]]);
+ function shapes(code){
+   const known=cache.get(code);
+   if(known)return known;
+   let i=0;
+   while(Math.floor(code/unit[i])%5===0)i++;
+   const u=unit[i],n=Math.floor(code/u)%5,rest=code-u,out=[];
+   function take(rem,sets,partial,pair){
+     for(const [a,b,e] of shapes(rem)){
+       if(e&&pair)continue;
+       const x=a+2*sets+partial,y=b+sets,z=e+pair;
+       if(out.some(v=>v[2]===z&&v[0]>=x&&v[1]>=y))continue;
+       for(let j=out.length-1;j>=0;j--){
+         const v=out[j];
+         if(v[2]===z&&v[0]<=x&&v[1]<=y)out.splice(j,1);
+       }
+       out.push([x,y,z]);
+     }
+   }
+   take(rest,0,0,0);
+   if(n>=2){take(rest-u,0,1,0);take(rest-u,0,0,1)}
+   if(n>=3)take(rest-u*2,1,0,0);
+   const near=i<8&&Math.floor(code/unit[i+1])%5,far=i<7&&Math.floor(code/unit[i+2])%5;
+   if(near)take(rest-unit[i+1],0,1,0);
+   if(far)take(rest-unit[i+2],0,1,0);
+   if(near&&far)take(rest-unit[i+1]-unit[i+2],1,0,0);
+   if(cache.size>40000){cache.clear();cache.set(0,[[0,0,0]])}
+   cache.set(code,out);
+   return out;
+ }
+ function distance(c,m){
+   const A=shapes(c[0]),B=shapes(c[1]),C=shapes(c[2]);
+   let best=0;
+   for(const a of A)for(const b of B){
+     const both=a[2]+b[2];
+     if(both>1)continue;
+     for(const d of C){
+       const eyes=both+d[2];
+       if(eyes>1)continue;
+       const points=Math.min(a[0]+b[0]+d[0],m+a[1]+b[1]+d[1])+eyes;
+       if(points>best)best=points;
+     }
+   }
+   return 2*m-best-c[3];
+ }
+ function encode(h){
+   const code=[0,0,0,0];
+   for(const t of h)code[suit[t]]+=unit[t];
+   return code;
+ }
+ // A river tile moves to an exposed set when claimed. Count it in exactly
+ // one location. Unknown copies can be in another rack or in the dead wall.
+ function context(hand,v){
+   const seen=ids.map(()=>0),danger=ids.map(()=>0),me=v?.seat??0;
+   const own=v?.melds[me]||[],dealer=v?.dealer===me,streak=v?.streak||0;
+   const left=v?.left??47,late=1-(left-14)/33;
+   let pressure=0,urgent=false;
+   for(const t of hand)seen[t]++;
+   if(v)for(let p=0;p<4;p++){
+     const river=v.rivers[p],row=v.melds[p],colors=[0,0,0];
+     for(const t of river)seen[t]++;
+     for(const m of row)if(m.tiles)for(const t of m.tiles){
+       seen[t]++;if(t!==W)colors[suit[t]]++;
+     }
+     if(p===me)continue;
+     if(v.waiting[p]){urgent=true;continue} // this seat cannot claim a discard
+     const open=row.length,pure=colors.filter(Boolean).length===1&&Math.max(...colors)>=6;
+     const heat=(.16+.7*late+.18*open+(open>=4 ? .62 : 0))*(p===v.dealer?1.15:1);
+     pressure=Math.max(pressure,heat);
+     for(let t=0;t<W;t++){
+       // Recently released ranks are a weak signal, never a guarantee.
+       const last=river.lastIndexOf(t);
+       const recent=last<0?1:river.length-last<=3 ? .32 : .65;
+       const suitBias=pure?(colors[suit[t]]?2.2:.55):1;
+       danger[t]+=heat*recent*suitBias*(.65+.35*Math.min(1,Math.min(t%9,8-t%9)/2));
+     }
+   }
+   const unseen=seen.map(n=>Math.max(0,4-n));
+   for(let t=0;t<W;t++){
+     const link=offset=>suit[t+offset]===suit[t]?unseen[t+offset]:0;
+     const around=link(-1)*link(-2)+link(-1)*link(1)+link(1)*link(2);
+     danger[t]*=.17+.42*unseen[t]/3+.41*around/48;
+   }
+   return {v,own,dealer,streak,left,pressure,urgent,unseen,danger,follow:new Map()};
+ }
+ function ready(hand,melds,t,ctx,opened,lastDraw){
+   const data={hand:hand.concat(t),melds,dealer:ctx.dealer,streak:ctx.streak,
+     opened,includeDao:true,source:'self'};
+   const draw=Win.inspect(data)?.best;
+   if(!draw)return null;
+   const claim=lastDraw?null:Win.inspect({...data,opened:true,source:'discard'})?.best;
+   const income=a=>a?Score.income(a,ctx.dealer,ctx.streak):0;
+   return {name:draw.name,self:income(draw),claim:income(claim)};
+ }
+ // One step from ready, compare how wide the NEXT wait can be after
+ // drawing each useful tile and making the best follow-up discard.
+ // Hypothetical draws consume a copy. A discarded copy stays visible.
+ function secondStep(h,code,m,outs,ctx){
+   let weighted=0;
+   const throws=new Set(h);
+   throws.delete(W);
+   for(const {tile:t,n,win} of outs){
+     if(win){weighted+=n*16;continue}
+     code[suit[t]]+=unit[t];
+     let best=0;
+     for(const x of throws){
+       if(x===t)continue;
+       code[suit[x]]-=unit[x];
+       if(distance(code,m)===0){
+         const key=code.join('.');
+         let waits=ctx.follow.get(key);
+         if(!waits){
+           waits={total:0,tiles:0};
+           for(const y of ids)if(ctx.unseen[y]){
+             const k=suit[y];
+             if(Math.floor(code[k]/unit[y])%5>=4)continue;
+             code[k]+=unit[y];
+             if(distance(code,m)<0||y===W&&code[3]>=3){
+               waits.total+=ctx.unseen[y];waits.tiles|=1<<y;
+             }
+             code[k]-=unit[y];
+           }
+           ctx.follow.set(key,waits);
+         }
+         const count=waits.total-((waits.tiles>>t)&1);
+         best=Math.max(best,count);
+       }
+       code[suit[x]]+=unit[x];
+     }
+     code[suit[t]]-=unit[t];
+     weighted+=n*best;
+   }
+   return weighted;
+ }
+ function outlook(h,sets,ctx,discard=null,nextDraw=null){
+   const code=encode(h),m=(h.length-1)/3,g=code[3];
+   const complete=sets.length+m===5;
+   // A dealer's pre-discard replacement is too early for 三金倒. Later,
+   // a player who declined it can still go out on ANY subsequent draw.
+   const opened=ctx.v?.discards!==0||discard!==null;
+   const allDraws=complete&&opened&&g>=3;
+   const lastDraw=complete&&ctx.left===15&&nextDraw;
+   const d=allDraws?0:Math.max(0,distance(code,m)),outs=[];
+   let live=0,value=0;
+   for(const t of ids){
+     const n=ctx.unseen[t];
+     if(!n)continue;
+     const k=suit[t];
+     code[k]+=unit[t];
+     const improve=distance(code,m)<d;
+     code[k]-=unit[t];
+     const direct=t===W&&g>=2&&opened;
+     if(!improve&&!direct&&!allDraws&&!lastDraw)continue;
+     let win;
+     if(complete&&(d===0||direct||lastDraw)){
+       win=ready(h,sets,t,ctx,opened,lastDraw);
+       if(!win)continue;
+       value+=n*(win.self+win.claim);
+     }
+     live+=n;
+     outs.push({tile:t,n,win});
+   }
+   const risk=discard===null?0:ctx.danger[discard];
+   const colors=[0,0,0];
+   for(const t of h)if(t!==W)colors[suit[t]]++;
+   const shown=new Set(sets.flatMap(a=>a.tiles).filter(t=>t!==W).map(t=>suit[t]));
+   const off=h.length-g-(shown.size?colors[shown.values().next().value]:Math.max(...colors));
+   const pure=shown.size<=1&&off<=2;
+   // At 15 tiles the next draw either wins or ends the hand. No future
+   // discard can follow it. Count only immediate, legal self-draw income.
+   if(lastDraw)return {distance:d,live,outs,risk,discard,pure:pure&&off===0,
+     lastDraw,lastIncome:value,score:0};
+   // Compare alternative 16-tile positions, including the compulsory
+   // discard after a call and the rack just before a kong replacement.
+   let score=-136*d+61*Math.log1p(live/5);
+   if(!live)score-=125;
+   if(d===0&&live&&complete)score+=55*Math.log(Math.max(1,value/live)/9);
+   if(d===1&&live&&complete){
+     const future=secondStep(h,code,m,outs,ctx)/live;
+     score+=45*Math.log((future+2)/11);
+   }
+   if(d>0&&pure)score+=(3-off)*10;
+   if(d>0&&g===2)score+=10;
+   if(discard!==null){
+     // All three losers pay the same base here. Do not sacrifice speed
+     // just to avoid being the discarder, especially early in the hand.
+     score-=risk*(ctx.pressure>1.2?9:1.5);
+     score+=Math.abs(discard%9-4)*.38;
+   }
+   return {distance:d,live,outs,risk,discard,score,pure:pure&&off===0};
+ }
+ function remove(hand,times){
+   const h=hand.slice();
+   for(const t of times)h.splice(h.indexOf(t),1);
+   return h;
+ }
+ function bestAfterCall(hand,a,ctx){
+   const spent=a.tiles.slice();spent.splice(spent.indexOf(a.tile),1);
+   const h=remove(hand,spent),sets=ctx.own.concat({kind:a.kind,tiles:a.tiles});
+   let best;
+   for(const t of new Set(h)){
+     if(t===W&&h.some(x=>x!==W))continue;
+     const q=outlook(remove(h,[t]),sets,ctx,t);
+     if(!best||q.score>best.score)best=q;
+   }
+   // Calling skips a possible draw. Charge more for a sideways call from
+   // the player immediately before us. A declared white wait rewards speed.
+   best.score-=ctx.urgent?0:a.kind==='chi'?15:8;
+   return best;
+ }
+ function kong(hand,a,ctx){
+   const t=a.tile,n=a.kind==='an'?4:a.kind==='gang'?3:1;
+   const h=remove(hand,Array(n).fill(t)),sets=ctx.own.slice();
+   const meld={kind:a.kind,tiles:Array(4).fill(t)};
+   if(a.kind==='bu'){
+     const index=sets.findIndex(m=>m.kind==='peng'&&m.tiles[0]===t);
+     if(index>=0)sets[index]=meld;
+   }else sets.push(meld);
+   const q=outlook(h,sets,ctx,null,'supplement');
+   // A kong adds an immediate draw, and still pays between nonwinners.
+   q.score+=t===W?500:(a.kind==='an'?44:28);
+   return q;
+ }
+ function finishPlan(win,declares,ctx){
+   const amount=a=>Score.income({name:a.name,value:a.value||0},ctx.dealer,ctx.streak);
+   const rows=win.map(action=>({action,income:amount(action),score:amount(action)}));
+   rows.sort((a,b)=>b.income-a.income);
+   const now=rows[0],income=amount({name:'闲金',value:10});
+   // A declaration surrenders a present win until the next natural draw.
+   // Avoid waiting near the wall, against another declaration or a fast hand.
+   const canWait=ctx.v&&ctx.left>=21&&!ctx.urgent&&ctx.pressure<1.2;
+   const factor=canWait ? .78-.22*ctx.pressure : 0;
+   for(const action of declares){
+     const risk=ctx.danger[action.tile]||0;
+     const score=now?.action.name==='自摸'&&ctx.v?income*factor-risk*1.8:-1-risk;
+     rows.push({action,income,risk,score});
+   }
+   rows.sort((a,b)=>b.score-a.score);
+   return {choice:rows[0].action,ranked:rows};
+ }
+ function analyze(hand,options,v){
+   const ctx=context(hand,v);
+   const wins=options.filter(a=>['hu','dao','xian'].includes(a.kind));
+   const declares=options.filter(a=>a.kind==='declare');
+   if(wins.length||declares.length)return finishPlan(wins,declares,ctx);
+   const ranked=[],used=new Set();
+   for(const action of options){
+     const kind=action.kind;
+     let q;
+     if(kind==='discard'){
+       const t=action.tile??hand[action.i];
+       if(used.has(t)||t===W&&hand.some(x=>x!==W))continue;
+       used.add(t);
+       q=outlook(remove(hand,[t]),ctx.own,ctx,t);
+     }else if(kind==='pass'){
+       const next=v?.from!=null&&(v.from+3)%4===v.seat;
+       q=outlook(hand,ctx.own,ctx,null,next?'draw':null);
+     }
+     else if(kind==='chi'||kind==='peng')q=bestAfterCall(hand,action,ctx);
+     else if(['bu','an','gang'].includes(kind))q=kong(hand,action,ctx);
+     else q={score:0};
+     ranked.push({action,...q});
+   }
+   // Compare terminal draws using the same pool of unseen copies. A
+   // nonwinning last draw costs nothing and avoids passing it to a rival.
+   ranked.sort((a,b)=>(b.lastIncome??-1)-(a.lastIncome??-1)||b.score-a.score);
+   return {choice:ranked[0]?.action||options[0],ranked};
+ }
+ function pick(hand,options,v){
+   return options.length<2?options[0]:analyze(hand,options,v).choice;
+ }
+ return {pick,view,analyze};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=MJBot;;
+'use strict';
+// Seat 0 is the local player. The player to their right (3) draws next.
+const MJGame=(()=>{
+ const W=27, next=p=>(p+3)%4, all=[0,1,2,3], count=(h,id)=>h.reduce((n,v)=>n+(v===id),0);
+ const Win=typeof module==='object'&&module.exports?require('./mj-win.js'):MJWin;
+ const Score=typeof module==='object'&&module.exports?require('./mj-score.js'):MJScore;
+ const sort=h=>h.sort((a,b)=>Number(b===W)-Number(a===W)||a-b);
+ const score=a=>a.kind==='dao'||a.kind==='xian'||(a.kind==='hu'&&a.special)?4:
+    a.kind==='hu'?3:['gang','peng'].includes(a.kind)?2:a.kind==='chi'?1:0;
+ const code=a=>a.kind+(a.i===undefined?'':'-'+a.i);
+ const pass={kind:'pass'};
+ function deal(seed,dealer=null,streak=0,round=1){
+   seed=seed>>>0;
+   let r=seed;
+   const roll=n=>{r=(r+0x6d2b79f5)>>>0;let t=Math.imul(r^(r>>>15),r|1);
+      t^=t+Math.imul(t^(t>>>7),t|61);return Math.floor(((t^(t>>>14))>>>0)/4294967296*n)};
+   const tiles=Array.from({length:112},(_,i)=>i>>2);
+   for(let i=111;i>0;i--){const j=roll(i+1);[tiles[j],tiles[i]]=[tiles[i],tiles[j]]}
+   if(dealer===null)dealer=roll(4);
+   const s={seed,dealer,streak,round,turn:dealer,stage:'discard',wall:tiles,hands:all.map(()=>[]),
+    rivers:all.map(()=>[]),melds:all.map(()=>[]),waiting:all.map(()=>false),last:null,
+    events:[],moves:[],drawn:true,discards:0,interrupted:false,offer:null,result:null,
+    opening:[0,0,0,0],settlement:null};
+   for(let i=0;i<64;i++)s.hands[(dealer+64-i)%4].push(tiles.shift());
+   s.hands.forEach(sort);s.hands[dealer].push(tiles.shift());
+   // A nondealer with four whites can declare immediately, or decline.
+   const p=all.find(p=>p!==dealer&&count(s.hands[p],W)===4);
+   if(p!==undefined){s.stage='initial';s.turn=p}
+   return s;
+ }
+ function win(s,p,source){
+   const self=source==='self',discard=source==='discard';
+   const first=discard?s.discards===1&&s.last.p===s.dealer:
+     self&&!s.interrupted&&s.discards===0;
+   const report=Win.inspect({
+     hand:discard?s.hands[p].concat(s.last.tile):s.hands[p],melds:s.melds[p],
+     dealer:s.dealer===p,source,first,opened:s.discards>0,includeDao:true,streak:s.streak,
+     waiting:self&&s.waiting[p]&&s.events.at(-1)?.kind==='draw'
+   });
+   return report?.best?{...report.best,report}:null;
+ }
+ function selfWins(s){
+   const a=s.drawn&&win(s,s.turn,'self');
+   return a?[a]:[];
+ }
+ function options(s){
+   if(s.stage==='end')return [];
+   if(s.stage==='initial')return [win(s,s.turn,'direct'),pass];
+   if(s.stage==='draw')return [{kind:'draw'}];
+   if(s.stage==='claim')return s.offer.choices;
+   const p=s.turn,h=s.hands[p],out=selfWins(s);
+   if(s.wall.length<=14)return out.concat(pass);
+   if(s.drawn){
+     for(const t of new Set(h)){
+       if(count(h,t)===4)out.push({kind:'an',tile:t,i:t});
+       else if(s.melds[p].some(m=>m.kind==='peng'&&m.tiles[0]===t))out.push({kind:'bu',tile:t,i:t});
+     }
+     if(!s.waiting[p]&&h.includes(W)){
+       const used=new Set();
+       for(const i of Win.xian(h,s.melds[p])){
+         if(!used.has(h[i]))out.push({kind:'declare',i,tile:h[i]});
+         used.add(h[i]);
+       }
+     }
+   }
+   h.forEach((tile,i)=>out.push({kind:'discard',tile,i}));
+   return out;
+ }
+ function finish(s,who,name,source,from=null,report=null){
+   if(report)s.breakdown=report;
+   s.result={who,name,source,from};
+   s.stage='end';s.offer=null;
+   s.settlement=Score.settle(s);
+   s.events.push({kind:who===null?'drawn':'win',p:who,name,from});
+ }
+ function dealerAfter(s){
+   const stay=s.result.who===null||s.result.who===s.dealer;
+   return {dealer:stay?s.dealer:next(s.dealer),streak:stay?s.streak+1:0,round:s.round+1};
+ }
+ function advance(s,seed){
+   if(s.stage!=='end')return null;
+   const r=dealerAfter(s),table=deal(seed,r.dealer,r.streak,r.round);
+   table.opening=s.settlement.after.slice();
+   return table;
+ }
+ function draw(s,tail=false){
+   if(s.wall.length<=14)return finish(s,null,'牌墙剩 14 张','wall');
+   const p=s.turn,id=tail?s.wall.pop():s.wall.shift();
+   s.hands[p].push(id);s.drawn=true;s.stage='discard';
+   s.events.push({kind:tail?'supplement':'draw',p,tile:id});
+   // The final legal draw still has a chance to win. No further discard.
+   if(s.wall.length===14&&!selfWins(s).length)finish(s,null,'牌墙剩 14 张','wall');
+ }
+ function responses(s,p){
+   const {p:from,tile}=s.last,h=s.hands[p],opts=[];
+   if(s.waiting[p])return opts;
+   if(p===from){
+     if(s.discards===1&&count(h,W)===3){
+       const dao=win(s,p,'direct');
+       if(dao)opts.push(dao);
+     }
+     return opts;
+   }
+   const hu=win(s,p,'discard');
+   if(hu)opts.push(hu);
+   const n=count(h,tile);
+   if(n>=3)opts.push({kind:'gang',tile,tiles:Array(4).fill(tile)});
+   if(tile===W)return opts;
+   if(n>=2)opts.push({kind:'peng',tile,tiles:Array(3).fill(tile)});
+   if(next(from)===p){
+     for(let start=tile-2;start<=tile;start++){
+       if(start<0||Math.floor(start/9)!==Math.floor((start+2)/9))continue;
+       const tiles=[start,start+1,start+2];
+       if(tiles.every(v=>v===tile||h.includes(v)))opts.push({kind:'chi',tile,tiles,i:start});
+     }
+   }
+   return opts;
+ }
+ // Resolve all claims from the same discard. A player can choose a lower
+ // action without blocking a higher-priority claim from another seat.
+ function claims(s){
+   const q=s.offer;
+   while(q.queue.length){
+     const {p,opts}=q.queue.shift();
+     const choices=opts.filter(a=>!q.best||better(a,p,q.best.a,q.best.p,s.last.p));
+     if(!choices.length)continue;
+     s.turn=p;q.choices=choices.concat(pass);s.stage='claim';return;
+   }
+   s.offer=null;
+   if(q.best){
+     const {p,a}=q.best,from=s.last.p;
+     s.turn=p;
+     if(a.kind==='dao')return finish(s,p,a.name,'dao',null,a.report);
+     s.rivers[from].pop();
+     if(a.kind==='hu'){
+       s.hands[p].push(s.last.tile);s.last=null;
+       return finish(s,p,a.name,'discard',from,a.report);
+     }
+     const rest=a.tiles.slice();rest.splice(rest.indexOf(a.tile),1);
+     for(const t of rest)remove(s.hands[p],t);
+     s.melds[p].push({kind:a.kind,tiles:a.tiles.slice(),from,tile:a.tile});
+     s.events.push({kind:a.kind,p,from,tile:a.tile,tiles:a.tiles.slice()});
+     s.interrupted=true;s.last=null;s.drawn=false;s.stage='discard';
+     if(a.kind==='gang')draw(s,true);
+     return;
+   }
+   s.turn=next(s.last.p);s.stage='draw';
+ }
+ function better(a,p,b,r,from){
+   const order=k=>(from-k+3)%4;
+   return score(a)>score(b)||score(a)===score(b)&&order(p)<order(r);
+ }
+ function discard(s,a){
+   const p=s.turn,tile=s.hands[p].splice(a.i,1)[0];
+   s.waiting[p]=a.kind==='declare';
+   s.discards++;s.last={p,tile};s.drawn=false;
+   s.events.push({kind:a.kind,p,tile});
+   sort(s.hands[p]);s.rivers[p].push(tile);
+   if(s.discards===4&&!s.interrupted&&s.rivers.every(h=>h.length===1&&h[0]===tile))
+     return finish(s,null,'四家首弃相同','four');
+   const queue=[];
+   for(let step=1;step<=4;step++){
+     const who=(p+4-step)%4,opts=responses(s,who);
+     if(opts.length)queue.push({p:who,opts,rank:Math.max(...opts.map(score))});
+   }
+   queue.sort((a,b)=>b.rank-a.rank);
+   s.offer={queue,best:null,choices:[]};claims(s);
+ }
+ function remove(h,t){const i=h.indexOf(t);if(i<0)throw Error('Missing tile');h.splice(i,1)}
+ function kong(s,a){
+   const p=s.turn,h=s.hands[p],t=a.tile;
+   // An idle-gold declaration lasts through one normal draw, never
+   // the declarer's own replacement draw after choosing a kong.
+   s.waiting[p]=false;
+   let from=p;
+   if(a.kind==='an'){
+     for(let i=0;i<4;i++)remove(h,t);
+     s.melds[p].push({kind:'an',tiles:Array(4).fill(t),tile:t,from:p});
+   }else{
+     const meld=s.melds[p].find(m=>m.kind==='peng'&&m.tile===t);
+     remove(h,t);from=meld.from;meld.kind='bu';meld.tiles.push(t);
+   }
+   s.interrupted=true;s.last=null;s.events.push({kind:a.kind,p,tile:t,from});
+   sort(h);draw(s,true);
+ }
+ function apply(s,key){
+   if(s.stage==='end')return false;
+   const a=options(s).find(action=>code(action)===key);
+   if(!a)return false;
+   s.moves.push(key);
+   const p=s.turn;
+   if(s.stage==='initial'){
+     if(a.kind==='pass'){s.turn=s.dealer;s.stage='discard'}
+     else finish(s,p,a.name,'dao',null,a.report);
+   }else if(s.stage==='claim'){
+     if(a.kind!=='pass')s.offer.best={a,p};
+     claims(s);
+   }else if(a.kind==='draw')draw(s);
+   else if(a.kind==='pass')finish(s,null,'牌墙剩 14 张','wall');
+   else if(a.kind==='an'||a.kind==='bu')kong(s,a);
+   else if(a.kind==='discard'||a.kind==='declare')discard(s,a);
+   else finish(s,p,a.name,a.kind==='hu'?'self':a.kind,null,a.report);
+   return true;
+ }
+ // Rebuild from validated actions. Imported hands, winners, walls and buttons
+ // are never taken from the file.
+ function pack(s){
+   if(!s)return null;
+   const {seed,dealer,streak,round,moves}=s;
+   return {version:3,seed,dealer,streak,round,moves:moves.slice(),opening:s.opening.slice()};
+ }
+ function restore(raw){
+   if(!raw||![2,3].includes(raw.version)||!Number.isInteger(raw.seed)||raw.seed<0||raw.seed>4294967295||
+     !all.includes(raw.dealer)||!Number.isSafeInteger(raw.streak)||raw.streak<0||
+     !Number.isSafeInteger(raw.round)||raw.round<=raw.streak||raw.round>10000000||
+     !Array.isArray(raw.moves)||raw.moves.length>320)return null;
+   const s=deal(raw.seed,raw.dealer,raw.streak,raw.round);
+   if(raw.version===3){
+     const a=raw.opening;
+     if(!Array.isArray(a)||a.length!==4||!a.every(n=>Number.isSafeInteger(n)&&Math.abs(n)<1e15)||
+       a.reduce((n,v)=>n+v,0)!==0||raw.round===1&&a.some(n=>n!==0))return null;
+     s.opening=a.slice();
+   }
+   for(const [i,key] of raw.moves.entries()){
+     if(typeof key!=='string'||key.length>20)return null;
+     if(apply(s,key))continue;
+     // Old games ranked base values before applying the dealer bonus.
+     if(raw.version!==2||i!==raw.moves.length-1||!['hu','dao','xian'].includes(key))return null;
+     const win=options(s).find(a=>a.report?.matches.some(m=>m.kind===key));
+     if(!win||!apply(s,code(win))||!s.result)return null;
+   }
+   return s;
+ }
+ function report(s){
+   if(s.result)return s.breakdown||null;
+   if(s.turn!==0||s.stage==='draw')return null;
+   return options(s).find(a=>a.report)?.report||null;
+ }
+ return {deal,options,code,apply,advance,dealerAfter,pack,restore,next,report};
+})();
+if(typeof module==='object'&&module.exports)module.exports=MJGame;;
+'use strict';
+const MJ_WHITE=27;
+// The live hand stays separate from the archive, even when complete.
+// Its derived bill participates in the balance until a new deal replaces it.
+const MJRecord=(()=>{
+ const limit=20;
+ const empty=()=>({net:0,played:0,won:0,draws:0});
+ const valid=x=>x&&Number.isSafeInteger(x.net)&&Math.abs(x.net)<1e15&&
+    [x.played,x.won,x.draws].every(n=>Number.isSafeInteger(n)&&n>=0&&n<1e9)&&
+    x.won+x.draws<=x.played&&(x.played>x.draws||x.net===0);
+ function load(raw,strict){
+   const blank=()=>({prior:empty(),history:[]});
+   if(raw==null)return blank();
+   const bad=()=>{if(strict)throw Error('麻将积分记录无法恢复');return blank()};
+   if(!valid(raw.prior)||!Array.isArray(raw.history)||raw.history.length>limit||
+      raw.prior.played>0&&raw.history.length!==limit)return bad();
+   const {net,played,won,draws}=raw.prior;
+   const record={prior:{net,played,won,draws},history:[]};
+   for(const h of raw.history){
+     if(!h||!Seats.valid(h.seats,4))return bad();
+     const table=MJGame.restore(h.table);
+     if(!table?.settlement)return bad();
+     record.history.push({seats:h.seats.slice(),table});
+   }
+   return record;
+ }
+ function linked(record,table,seats){
+   const same=(a,b)=>a.every((v,i)=>v===b[i]);
+   let current=table?{table,seats}:null;
+   for(const previous of record.history){
+     if(!current)return false;
+     const t=current.table;
+     if(t.round>1){
+       const expected=MJGame.dealerAfter(previous.table);
+       if(expected.round!==t.round||expected.dealer!==t.dealer||expected.streak!==t.streak||
+           !same(current.seats,previous.seats)||!same(t.opening,previous.table.settlement.after))return false;
+     }
+     current=previous;
+   }
+   // A migrated game may start mid-table with no earlier points.
+   return !current||record.prior.played>0||current.table.opening.every(n=>n===0);
+ }
+ function pack(record){
+   return {prior:{...record.prior},history:record.history.map(h=>({seats:h.seats.slice(),table:MJGame.pack(h.table)}))};
+ }
+ function add(out,entry){
+   const bill=entry.table.settlement;
+   out.net+=bill.net[0];out.played++;
+   if(bill.who===0)out.won++;
+   if(bill.who===null)out.draws++;
+   return out;
+ }
+ function entries(game){
+   const entries=game.record.history.slice();
+   if(game.table?.settlement)entries.unshift({seats:game.last,table:game.table});
+   return entries;
+ }
+ function totals(game){return entries(game).reduce(add,{...game.record.prior})}
+ function replace(game,table,seats){
+   if(!table||game.table===table)return;
+   if(game.table?.settlement){
+     const {history,prior}=game.record;
+     history.unshift({seats:game.last.slice(),table:game.table});
+     if(history.length>limit)add(prior,history.pop());
+   }
+   game.table=table;game.last=seats.slice();
+ }
+ return {load,pack,totals,replace,linked,latest:game=>entries(game).slice(0,limit)};
+})();
+function loadMahjong(raw,me,strict=false){
+ const src=raw&&typeof raw==='object'?raw:{};
+ const lineup=Seats.clean(Array.isArray(src.lineup)?src.lineup:[me],4);
+ const last=Seats.valid(src.last,4)?src.last.slice():null;
+ // Preview deals were scripted. Their seats and preferences still transfer.
+ let table=last?MJGame.restore(src.table):null;
+ if(strict&&src.table&&!table&&('version' in Object(src.table)||!Array.isArray(src.table.plays)))throw Error('麻将牌局无法恢复');
+ let record=MJRecord.load(src.record,strict);
+ if(!MJRecord.linked(record,table,last)){
+   if(strict)throw Error('麻将相邻牌局的记分不一致');
+   table=null;record=MJRecord.load(null);
+ }
+ return {mode:src.mode===true,lineup,last,recent:Seats.recent(lineup[0],src.recent),
+   speed:[0,1,2].includes(src.speed)?src.speed:1,animate:src.animate!==false,table,record};
+};
 'use strict';
 const $=id=>document.getElementById(id);
 const frame=$('frame'),scene=$('scene'),effects=$('effects'),panels=$('panels'),notify=$('notify');
@@ -1392,6 +2274,7 @@ if(db.aiRules!==aiRules||![0,1,2].includes(prefs.level))prefs.level=0;
 let lineup=Seats.load(db),recentIds=Seats.recent(lineup[0],db.recentIds);
 // Old saves used one-deal assignments. An explicit opt-in keeps the seats.
 let keepOpponents=db.keepOpponents===true;
+const mj=loadMahjong(db.mahjong,lineup[0]);
 const favorites=new Set(Array.isArray(db.favorites)?db.favorites.filter(Seats.exists):[]);
 const stats=Object.assign({n:0,won:0,total:0,streak:0,best:0,badges:[],history:[]},db.stats);
 Seats.extend(stats);
@@ -1462,24 +2345,30 @@ function art(id){
 function notice(){return '<div class="topbar"><div class="brand">'+logo()+'<div><b>六七牌社</b><small>SIX SEVEN CLUB</small></div>'+ClubSite.entry()+'</div><div class="topright">'+
  WebSave.home()+BrowserUI.fullButton()+
  iconBtn('music',''+(prefs.music?'sound':'mute'),prefs.music?'关闭音乐':'开启音乐','square musicbtn')+
- iconBtn('help','help','游戏规则','square')+iconBtn('settings','settings','设置','square')+'</div></div>'}
+ iconBtn('help','help',mj.mode?'麻将玩法':'游戏规则','square')+iconBtn('settings','settings','设置','square')+'</div></div>'}
 function drawHome(){
- const id=lineup[0],r=roles[id],cont=g&&g.stage!=='end';
- scene.className='home';
+ if(mj.mode&&!castGridCache)setTimeout(prepareCards,240);
+ const id=mj.mode?mj.lineup[0]:lineup[0],cont=!mj.mode&&g&&g.stage!=='end';
+ scene.className='home dualHome'+(mj.mode?' jadeHome':'');
  scene.innerHTML=art(id)+
  '<div class="homegrain"></div><div class="trackline"></div>'+notice()+
  '<small class="clubVersion" aria-label="版本 '+esc(CLUB_VERSION)+'">v'+esc(CLUB_VERSION)+'</small>'+
- '<main class="homecopy"><div class="eyebrow"><i></i>单机 · '+modeName(cont?g.mode:prefs.mode)+'<span></span>SOLO</div>'+
+ '<main class="homecopy">'+modeSwitch()+(mj.mode?mahjongHome():
  '<div class="wordmark"><div class="logoink">斗地主</div><div class="logoedge"></div></div>'+
- '<div class="underlogo"><b>六七牌社</b><span>DOU DIZHU</span><em></em></div>'+
+ '<div class="underlogo">'+button('settings','<b>'+modeName(cont?g.mode:prefs.mode)+'</b>','ddzSwitch','打开玩法设置')+'<span>DOU DIZHU</span><em></em></div>'+
  '<div class="homestart">'+button('start','<span>'+ (cont?(g.practice?'继续练习':'继续对局'):'开始对局')+'</span>'+(lockedDeal()?'<small>'+levelText(g.level)+'</small>':'')+icon('go'),'yellow start')+
  difficultyStrip()+'</div>'+
  '<div class="homelinks'+(cont?' resuming':'')+'">'+QuickPick.launcher()+button('records',icon('stats')+'战绩','paper')+
- (cont?button('resetmatch',icon('refresh')+'新局','paper'):'')+'</div></main>'+
- '<div class="hero-foot"><div class="playercard">'+accountButton()+QuickPick.current(id,cont)+'</div>'+
- QuickPick.strip(id)+'</div>';
+ (cont?button('resetmatch',icon('refresh')+'新局','paper'):'')+'</div>')+'</main>'+
+ '<div class="hero-foot"><div class="playercard">'+(mj.mode?mahjongCard()+'<div class="picked"><i></i><div><span>'+(cont?'下局干员':'出战干员')+'</span><b>'+esc(roleName(id))+'</b></div></div>':accountButton()+QuickPick.current(id,cont))+'</div>'+
+ (mj.mode?'<div class="quickline">'+Seats.recent(id,mj.recent).map(i=>button('pick:'+i,portrait(i)+(i===id?'<i>'+icon('check')+'</i>':''),'quickface'+(i===id?' active':''),'选择'+roleName(i))).join('')+'</div>':QuickPick.strip(id))+'</div>';
 }
 function changeMe(id){
+ if(mj.mode){
+   const next=Seats.select(mj.lineup,0,id,4);
+   if(next){mj.lineup=next;mj.recent=Seats.recent(id,mj.recent);save();render()}
+   return;
+ }
  if(id===lineup[0])return;
  const changed=Seats.select(lineup,0,id);if(!changed)return;
  const taken=Seats.member(lineup,id);
@@ -1488,6 +2377,8 @@ function changeMe(id){
 }
 function render(){
  if(active==='home')drawHome();
+ else if(active==='roster')drawRoster();
+ else if(active==='mahjong')drawMahjong();
  else if(active==='match')drawTable();
  else if(active==='result')drawResult();
 }
@@ -1516,7 +2407,14 @@ function mainAction(a,arg){
  if(a==='webfull')return BrowserUI.toggle();
  if(a==='rights'&&!panel)return open('rights');
  if(a==='websave')return open('websave');
+ if(a==='switchgame')return switchGame(arg==='mj');
+ if(mj.mode&&a.startsWith('mj'))return mahjongAction(a,arg);
  if(panel)return panelAction(a,arg);
+ if(active==='roster')return rosterAction(a,arg);
+ if(mj.mode&&active==='home'){
+   if(a==='start')return mj.table?resumeMahjong():enterRoster();
+   if(a==='roster')return enterRoster();
+ }
  if(a==='profile'&&Seats.exists(+arg))return open('profile',+arg);
  if(a==='titles')return open('titles');
  if(a==='ledger'&&g)return open('ledger');
@@ -1556,19 +2454,21 @@ function clickHandler(e){
  if(panel&&!panels.contains(b))return;
  if(e.target.closest('[data-stop]')&&b.hasAttribute('data-outside'))return;
  const [a,arg]=b.dataset.do.split(':');
- if(a!=='card'&&a!=='play'&&a!=='pass'&&a!=='surface'&&a!=='dismiss')AudioFx.tap();
+ if(!['card','play','pass','surface','dismiss','mjpick','mjout','mjsurface','mjmove','mjlisten'].includes(a))AudioFx.tap();
  mainAction(a,arg);
 }
 window.goBack=function(){
+ if(MJMotion.showing()){MJMotion.stop();return}
  if(panel)return backPanel();
- if(active==='match')open('pause');
+ if(active==='match'||active==='mahjong')open('pause');
+ else if(active==='roster')leaveRoster();
  else if(active==='result')returnHome();
  else return;
 };
 window.gameVisible=function(visible){
  if(visible===!unseen)return;
  unseen=!visible;
- if(unseen){suspendClock();save();AudioFx.suspend()}
+ if(unseen){MJMotion.stop(true);suspendClock();save();AudioFx.suspend()}
  else{AudioFx.sync();resumeClock()}
  VoiceFx.sync();
 };;
@@ -2048,6 +2948,9 @@ const VoiceFx=(()=>{
  function allow(job){
    if(unseen)return false;
    if(job.kind==='listen')return panel==='voices';
+   if(job.kind==='mjlisten')return prefs.voice&&panel==='settings'&&mj.mode;
+   if(job.kind==='mahjong')return prefs.voice&&active==='mahjong'&&(
+     (!panel&&!frame.classList.contains('paused'))||(panel==='mjresult'&&job.priority===3));
    return prefs.voice&&(job.kind==='demo'?panel==='cutpreview':
      (active==='match'||(active==='result'&&job.played))&&!panel&&!frame.classList.contains('paused'));
  }
@@ -2089,7 +2992,10 @@ const VoiceFx=(()=>{
  function sync(){
    const job=current;if(!job)return;
    if(!prefs.voice&&job.kind!=='listen'){stop();return}
-   if(!allow(job)){halt(job);return}
+   if(!allow(job)){
+     if(job.kind==='mahjong'||job.kind==='mjlisten')stop(false);else halt(job);
+     return;
+   }
    if(job.media){job.media.volume=Math.min(1,amp()*job.buffer.gain);return}
    if(job.src){
      job.gain.gain.setTargetAtTime(amp(),job.ctx.currentTime,.025);
@@ -2117,10 +3023,10 @@ const VoiceFx=(()=>{
      src.start(0,job.offset);duck(true);
    }catch(e){stop(false)}
  }
- function enqueue(id,type,kind,node,buffer,done){
+ function enqueue(id,type,kind,node,buffer,done,priority=0){
    stop();
    if(kind!=='listen'&&(!prefs.voice||(initialized&&!VoiceStore.info(id,type)&&!buffer)))return;
-   const job={id,type,kind,node,buffer,offset:0,played:false,attempts:0,src:null,done,fired:!node};
+   const job={id,type,kind,node,buffer,priority,offset:0,played:false,attempts:0,src:null,done,fired:!node};
    current=job;
    if(node){
      // The strip can be mounted while the photo is still decoding. Wait for
@@ -2148,7 +3054,160 @@ const VoiceFx=(()=>{
  }
  function listen(id,type,buffer,done){enqueue(id,type,'listen',null,buffer,done)}
  function voiced(id,type){return prefs.voice&&!!VoiceStore.info(id,type)}
- return {stop,sync,cut,listen,voiced};
+ // A faster table can resolve another claim before the previous line ends.
+ // Keep only one speaker. A win always takes over, even at the same rank.
+ function mahjong(id,type,priority,preview=false){
+   const kind=preview?'mjlisten':'mahjong';
+   if(!allow({kind,priority})||!voiced(id,type))return false;
+   if(!preview&&current?.kind==='mahjong'&&priority<3&&current.priority>=priority)return false;
+   enqueue(id,type,kind,null,VoiceStore.peek(id,type),null,priority);
+   return true;
+ }
+ function stopMahjong(){
+   if(current?.kind==='mahjong'||current?.kind==='mjlisten')stop();
+ }
+ return {stop,sync,cut,listen,voiced,mahjong,stopMahjong};
+})();;
+'use strict';
+// Short physical impacts, scrapes and rebounds. One cached mono buffer per
+// gesture and speed. No samples of music or speech are baked into the foley.
+const MJAudio=(()=>{
+ const rate=32000,bank=new Map(),playing=new Set();
+ const speech={chi:'bomb',peng:'bomb',gang:'rocket',an:'rocket',bu:'rocket',declare:'rocket',win:'finish'};
+ const voiceType=kind=>speech[kind]||'';
+ // Contact time in ms, strength, resonance scale, proportion of edge contact.
+ // Hard edges have a short, bright ring. A flat tile excites the felt and wood.
+ const hits={
+   draw:[[0,.34,1.15,.42],[59,.53,1.12,.88]],
+   discard:[[0,1,.9,.48],[28,.24,1.28,.95]],
+   chi:[[0,.56,1.14,.9],[51,.62,.98,.78],[103,.73,1.2,.86]],
+   peng:[[0,.88,1.04,1],[28,.74,1.32,1],[112,.86,.82,.48]],
+   gang:[[0,.92,.87,.73],[41,.73,1.06,.82],[75,.7,1.23,.93],[164,1,.74,.55]],
+   an:[[0,.83,.72,.26],[34,.54,.9,.25],[124,.98,.68,.29],[156,.46,.83,.37]],
+   bu:[[0,.48,1.2,.72],[79,.98,1.11,1],[102,.51,.85,.8]],
+   supplement:[[0,.49,.89,.3],[46,.56,1.22,.75],[83,.34,1.37,1]],
+   declare:[[0,.95,.98,.45],[90,.72,1.22,.98],[143,.56,1.37,.86]],
+   win:[[0,1,.73,.52],[39,.71,1.16,.88],[79,.48,.95,.67],[97,.57,1.3,.86],
+        [136,.6,.82,.7],[151,.62,1.04,.87],[178,.64,.89,.59],[208,.79,1.17,1],
+        [242,.55,1.32,.92],[261,.41,1.16,.79],[329,.94,.67,.54],[369,.27,1.04,.9]],
+   drawn:[[0,.36,.82,.38],[64,.38,.89,.43],[94,.27,.98,.48],[183,.36,.77,.32]]
+ };
+ const slides={draw:[4,52,.16],discard:[0,29,.06],chi:[2,99,.14],an:[18,96,.08],
+   supplement:[2,71,.13],declare:[10,70,.08],win:[8,299,.21],drawn:[18,225,.18]};
+ // Separate material resonances instead of pitching the entire impact up/down.
+ function render(kind,pace){
+   const notes=hits[kind],slide=slides[kind];
+   const last=Math.max(notes.at(-1)[0],slide?slide[0]+slide[1]:0);
+   const frames=ms=>Math.round(ms*rate*pace/1000);
+   const pcm=new Float32Array(frames(last)+Math.round(rate*.115));
+   let state=5821;
+   const noise=()=>((state=(Math.imul(1664525,state)+1013904223)>>>0)/2147483648-1);
+   if(slide){
+     const pos=frames(slide[0]),n=frames(slide[1]);
+     let a=0,b=0;
+     for(let i=0;i<n;i++){
+       a+=.4*(noise()-a);b+=.068*(a-b);
+       pcm[pos+i]+=(a-b)*slide[2]*1.34*Math.sin(Math.PI*i/n);
+     }
+   }
+   for(const [time,level,pitch,edge]of notes){
+     const start=frames(time);
+     const modes=[
+       [173,.39-.25*edge,.016],[568,.28-.10*edge,.008],[1710,.17+.09*edge,.005],
+       [2774,.10+.18*edge,.005],[3988,.08+.18*edge,.004],[5247,.1*edge,.003],
+       [7420,.06*edge,.002]
+     ];
+     for(const [hz,gain,decay]of modes){
+       const w=2*Math.PI*hz*pitch*(1+.026*noise())/rate;
+       const pole=Math.exp(-1/(rate*decay)),a=2*pole*Math.cos(w),b=pole*pole;
+       let older=0,x=level*gain*Math.sin(w);
+       const end=start+Math.round(rate*decay*5);
+       for(let j=start;j<end;j++){
+         pcm[j]+=x;
+         const next=a*x-b*older;older=x;x=next;
+       }
+     }
+     let envelope=level*(.78+.38*edge),hi=0,lo=0;
+     for(let j=start;j<start+900;j++){
+       hi+=.79*(noise()-hi);lo+=.33*(hi-lo);
+       pcm[j]+=(hi-lo*.75)*envelope;envelope*=.993;
+     }
+   }
+   let peak=.01;
+   for(const x of pcm)peak=Math.max(peak,Math.abs(x));
+   const cap=Math.min(.61,.8/peak);
+   for(let i=0;i<pcm.length;i++)pcm[i]*=cap;
+   return pcm;
+ }
+ // The same sounds remain available to browsers with HTMLAudio only.
+ function wave(pcm){
+   const data=new DataView(new ArrayBuffer(44+pcm.length*2));
+   function word(at,s){for(let i=0;i<s.length;i++)data.setUint8(at+i,s.charCodeAt(i))}
+   const u16=(at,n)=>data.setUint16(at,n,true),u32=(at,n)=>data.setUint32(at,n,true);
+   word(0,'RIFF');u32(4,36+pcm.length*2);word(8,'WAVEfmt ');u32(16,16);u16(20,1);u16(22,1);
+   u32(24,rate);u32(28,rate*2);u16(32,2);u16(34,16);word(36,'data');u32(40,pcm.length*2);
+   for(let i=0;i<pcm.length;i++)data.setInt16(44+2*i,Math.round(pcm[i]*32767),true);
+   return URL.createObjectURL(new Blob([data],{type:'audio/wav'}));
+ }
+ function buffer(kind,pace,ctx){
+   const key=kind+'-'+pace+(ctx?'':'-media');
+   if(!bank.has(key)){
+     const pcm=render(kind,pace);
+     if(!ctx)bank.set(key,wave(pcm));
+     else{
+       const sample=ctx.createBuffer(1,pcm.length,rate);
+       sample.getChannelData(0).set(pcm);bank.set(key,sample);
+     }
+   }
+   return bank.get(key);
+ }
+ function foley(evt,pace,voiced){
+   const {kind,p}=evt,ctx=AudioFx.context(),sample=buffer(kind,pace,ctx);
+   const volume=(voiced ? .46 : .75)*(kind==='draw' ? .84 : 1);
+   if(!ctx){
+     const el=new Audio(sample),off=()=>el.pause();
+     const done=()=>playing.delete(off);
+     el.volume=volume;el.onended=el.onerror=done;playing.add(off);
+     el.play()?.catch(done);return;
+   }
+   const node=ctx.createBufferSource(),gain=ctx.createGain();
+   node.buffer=sample;gain.gain.value=volume;node.connect(gain);
+   if(ctx.createStereoPanner&&(p===1||p===3)){
+     const pan=ctx.createStereoPanner();pan.pan.value=p===1?-.32:.32;
+     gain.connect(pan);pan.connect(ctx.destination);
+   }else gain.connect(ctx.destination);
+   const off=()=>{try{node.stop()}catch(e){}};
+   node.onended=()=>playing.delete(off);playing.add(off);
+   node.start();
+ }
+ function stop(){
+   for(const off of playing)off();
+   playing.clear();VoiceFx.stopMahjong();
+ }
+ function init(seats=mj.last){
+   if(prefs.sound||prefs.voice)AudioFx.context();
+   if(prefs.voice&&Array.isArray(seats))return VoiceStore.prime(seats);
+ }
+ function emit(evt,id,pace,preview){
+   if(unseen||!evt||!Object.prototype.hasOwnProperty.call(hits,evt.kind))return;
+   const kind=evt.kind,type=voiceType(kind);
+   const priority=kind==='win'?3:type==='rocket'?2:1;
+   const voiced=!!type&&prefs.voice&&VoiceFx.mahjong(id,type,priority,preview);
+   if(prefs.sound){
+     try{foley(evt,pace<.85 ? .7 : pace>1.1 ? 1.2 : 1,voiced)}catch(e){} // Gameplay can continue without an audio device.
+   }
+   if(!preview&&evt.p===0&&['discard','declare','chi','peng','gang','bu','an','win'].includes(kind))
+     AudioFx.vibration(priority>1);
+ }
+ function play(evt,id,pace=1){
+   if(active!=='mahjong'||panel&&panel!=='mjresult')return;
+   emit(evt,id,pace,false);
+ }
+ function preview(kind,id){
+   if(panel!=='settings'||!mj.mode)return;
+   stop();emit({kind,p:0},id,1,true);
+ }
+ return {init,play,stop,preview,voiceType};
 })();;
 'use strict';
 const VoiceUI=(()=>{
@@ -2911,16 +3970,266 @@ const QuickPick=(()=>{
 })();;
 'use strict';
 const seatNames=['我方','左侧电脑','右侧电脑'];
+const mahjongSeatNames=['我方','上家','对家','下家'];
+const rosterLineup=()=>mj.mode?mj.lineup:lineup;
+const rosterSeatName=p=>(mj.mode?mahjongSeatNames:seatNames)[p];
 const jobs=['全部职业','先锋','近卫','突击','重装','术师','辅助'];
+const mjJobs=['全部','先锋','近卫','突击','重装','术师','辅助','收藏'];
 const shuffleIcon=svg(pen('M3 6h2c6 0 8 12 14 12h2m-4-4 4 4-4 4M3 18h2c2.5 0 4-2 5.3-4m3.5-5c1.2-2 3-3 5.2-3h2m-4-4 4 4-4 4'));
 const zoomIcon=svg(pen('M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 6 6M7 10h6m-3-3v6'));
 const shrinkIcon=svg(pen('M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 6 6M7 10h6'));
+let chooseSeat=0,jobFilter=0,rosterSource='home';
+function enterRoster(){
+ rosterSource=active==='result'?'result':'home';
+ dismiss(false);cancelAll();clearSelection();motion='';auto=false;
+ effects.innerHTML='';frame.classList.remove('paused');notify.hidden=true;
+ chooseSeat=0;jobFilter=0;active='roster';save();drawRoster(true);
+}
+function leaveRoster(){
+ if(rosterSource==='result'&&g&&g.stage==='end'){save();active='result';render()}
+ else returnHome();
+}
+function shortSeat(p){return mj.mode?mahjongSeatNames[p]:['我','左','右'][p]}
+function seatOptions(){
+ const ids=rosterLineup();
+ const rotate=mj.mode?button('swap',icon('refresh')+'轮换','seatSwap','轮换三家座位',
+   'title="轮换上家、对家和下家的干员"'+(ids.slice(1).every(id=>id===null)?' disabled':'')):
+   iconBtn('swap','swap','交换左右座位','seatSwap');
+ return ids.map((id,p)=>{
+  const random=id===null,selected=chooseSeat===p,label=random?'随机':roleName(id);
+  const face=random?'<i class="seatDice">'+shuffleIcon+'</i>':portrait(id);
+  const long=mj.mode&&label.length>=5?' class="longChoice"':'';
+  return button('chair:'+p,face+'<span><small>'+rosterSeatName(p)+'</small><b'+long+'>'+esc(label)+'</b></span>'+
+    (selected?'<i class="slotMarker"></i>':''),
+    'seatChoice'+(selected?' selecting':'')+(random?' byChance':''),rosterSeatName(p)+'，'+label+'，点击选择','aria-pressed="'+selected+'"');
+ }).join('')+rotate;
+}
+function activePreview(){
+ const ids=rosterLineup(),id=ids[chooseSeat];
+ if(id===null){
+   const which=Seats.all.filter(i=>Seats.member(ids,i)===-1);
+   const fans=[which[0],which[Math.floor(which.length/2)],which[which.length-1]];
+   return '<div class="castShow randomShow"><div class="castPattern"></div><div class="mystery">'+
+    fans.map((j,k)=>'<div class="mysteryCard mc'+k+'">'+portrait(j)+'</div>').join('')+'<i>'+shuffleIcon+'</i></div>'+
+    '<div class="castInfo"><div class="opSerial">RANDOM</div><h2>随机干员</h2><p>开局时从其余干员中抽取，不会重复</p></div></div>';
+ }
+ const r=roles[id],pic=portraits[id]&&portraits[id].pic,starred=favorites.has(id);
+ const drawing=pic?'<img alt="" src="'+esc(pic)+'" class="castCustom">':
+  '<img alt="" style="'+imageStyle(r,270,49,36)+'" src="'+WebAssets.url('op'+id+'.webp')+'">';
+ return '<div class="castShow" style="'+tint(id)+'"><div class="castPattern"></div><div class="castFeature">'+drawing+'</div>'+
+  '<div class="castInfo"><div class="opSerial">'+(mj.mode?'':Personality.family(id))+esc(r.code)+'</div>'+
+   '<h2>'+esc(roleName(id))+'</h2><div class="castType"><span>'+r.job+'</span><span>'+r.type+'</span><em>'+
+    Array.from({length:r.stars},()=>icon('star')).join('')+'</em></div></div>'+
+  (mj.mode?'':CutIn.auditionButton(id)+Personality.entry(id))+'<div class="castTools">'+button('favorite:'+id,icon('star'),'iconbtn'+(starred?' marked':''),starred?'取消收藏':'收藏干员','aria-pressed="'+starred+'"')+
+   iconBtn('viewart:'+id,'picture','查看'+r.name+'完整立绘')+iconBtn('personal:'+id,'edit','自定义'+r.name+'形象')+'</div></div>';
+}
+function filteredIds(){
+ return Seats.all.filter(i=>jobFilter===0||(jobFilter===7?favorites.has(i):roles[i].job===jobs[jobFilter]));
+}
+function filterTabs(){
+ return mjJobs.map((label,k)=>button('filter:'+k,(k===7?icon('star'):'')+label+(k===0?'<small>'+roles.length+'</small>':''),
+   'jobTab'+(jobFilter===k?' on':''),label,'aria-pressed="'+(jobFilter===k)+'"')).join('');
+}
+function castCard(id){
+ const r=roles[id];
+ return button('pick:'+id,portrait(id)+'<i class="usedBy"></i><small class="castStar">'+icon('star')+'</small>'+
+  (mj.mode?'':Personality.tile(id))+'<span class="castName">'+esc(roleName(id))+'</span>','castTile'+(roleName(id).length>=5?' wideText':''),r.name,'data-op="'+id+'" style="'+tint(id)+'"');
+}
+// A single set of photo nodes is shared across seats and filters. A cold
+// WebView reloads local no-store assets whenever a new <img> is constructed.
+let castGridCache=null;
+function prepareCards(){
+ if(!mj.mode||castGridCache||!['home','roster'].includes(active))return;
+ const grid=document.createElement('div');
+ grid.id='castGrid';
+ grid.innerHTML=button('random',shuffleIcon+'<span>随机</span>','castTile randomTile','随机选择')+
+   Seats.all.map(castCard).join('')+
+   '<div class="castEmpty">'+icon('star')+'选中干员后，点立绘旁的星标即可收藏</div>';
+ grid.addEventListener('scroll',trackScroll,{passive:true});
+ castGridCache=grid;
+}
+function refreshOperator(id){
+ if(!castGridCache)return;
+ const old=castGridCache.querySelector('[data-op="'+id+'"]');
+ if(old)old.outerHTML=castCard(id);
+}
+function filterCards(){
+ const list=$('castGrid'),ids=new Set(filteredIds());
+ list.querySelectorAll('[data-op]').forEach(b=>{b.hidden=!ids.has(+b.dataset.op)});
+ const dice=list.querySelector('.randomTile');
+ dice.hidden=!chooseSeat;
+ dice.setAttribute('aria-label','随机选择'+rosterSeatName(chooseSeat));
+ list.lastElementChild.hidden=ids.size>0;
+ list.scrollTop=0;
+}
+function markCards(){
+ const ids=rosterLineup();
+ scene.querySelectorAll('.castTile[data-op]').forEach(b=>{
+  const id=+b.dataset.op,p=Seats.member(ids,id),same=p>=0&&ids[p]===id,current=same&&p===chooseSeat;
+  b.classList.toggle('on',current);
+  b.classList.toggle('occupied',p>=0&&!current);
+  b.classList.toggle('isStarred',favorites.has(id));
+  b.setAttribute('aria-pressed',String(current));
+  const otherOutfit=mj.mode&&p>=0&&!same;
+  b.setAttribute('aria-label',roles[id].name+(mj.mode?'':'，'+PlayStyle.get(id).type+'型')+(p>=0?'，'+rosterSeatName(p)+'已选'+(otherOutfit?'同一干员的另一形象':''):''));
+  b.querySelector('.usedBy').textContent=p<0?'':otherOutfit?'同一干员':shortSeat(p);
+ });
+ const b=scene.querySelector('.randomTile');
+ if(b){b.classList.toggle('on',ids[chooseSeat]===null);b.setAttribute('aria-pressed',String(ids[chooseSeat]===null))}
+}
+function mahjongCastFooter(){
+ const any=mj.lineup.slice(1).some(id=>id!==null);
+ const clear=any?button('clearopp',shuffleIcon+'三家随机','castReset','将上家、对家和下家都设为随机'):'';
+ const recall=Seats.valid(mj.last,4)?button('recall',icon('history')+'上局阵容','castReset','恢复上次麻将牌桌的四名干员'):'';
+ return '<div class="castExtra">'+(clear+recall||'<span class="castTip">点上方座位指定干员</span>')+'</div>'+
+   button('mjreference','<small>规则与分值</small><b>白板为金</b>'+icon('rules'),'castMode','白板为金，查看规则与分值')+
+   button('rosterdone','进入牌桌'+icon('go'),'yellow castPlay');
+}
+function castFooter(){
+ if(mj.mode)return mahjongCastFooter();
+ const any=lineup[1]!==null||lineup[2]!==null;
+ const last=g&&g.stage==='end'&&Seats.valid(g.seats);
+ const quick=any?button('clearopp',shuffleIcon+'两家随机','castReset','将两名对家都设为随机'):
+   last?button('recall',icon('history')+'上局阵容','castReset'):'<span class="castTip">点上方座位指定对家</span>';
+ const cont=g&&g.stage!=='end';
+ return '<div class="castExtra">'+quick+'</div>'+
+  button('settings','<small>'+modeName(prefs.mode)+'</small><b>'+levelText(prefs.level)+'</b>'+icon('settings'),'castMode','设置下局玩法和难度')+
+  button('rosterdone',(cont?'开始新局':'确认开局')+icon('go'),'yellow castPlay');
+}
+function trackScroll(){
+ const list=$('castGrid'),track=$('castTrack');if(!list||!track)return;
+ track.hidden=list.scrollHeight<=list.clientHeight+2;
+ track.firstElementChild.style.height=100*list.clientHeight/list.scrollHeight+'%';
+ track.firstElementChild.style.top=100*list.scrollTop/list.scrollHeight+'%';
+}
+function revealSeat(){
+ const list=$('castGrid'),b=list.querySelector('.castTile.on:not([hidden])');
+ if(!b){list.scrollTop=0;return}
+ if(b.offsetTop<list.scrollTop||b.offsetTop+b.offsetHeight>list.scrollTop+list.clientHeight+2)
+  list.scrollTop=Math.max(0,b.offsetTop-(b.offsetHeight+8));
+}
+function updatePreview(){
+ const box=$('castLeft'),ids=rosterLineup(),id=ids[chooseSeat];
+ if(!mj.mode&&prefs.voice&&Seats.exists(id))VoiceStore.prime([id]);
+ const key=id===null?'roll-'+ids.join('-'):id+'|'+prefs.personal;
+ if(box._preview===key){
+   const star=box.querySelector('.castTools button');
+   if(star){
+     const on=favorites.has(id);
+     star.classList.toggle('marked',on);star.setAttribute('aria-pressed',String(on));
+     star.setAttribute('aria-label',on?'取消收藏':'收藏干员');
+   }
+   return;
+ }
+ // Keep the previous drawing visible during decoding, including fast taps.
+ const previous=box.querySelector('.stillShowing')||box.querySelector('.castFeature,.mystery');
+ box._preview=key;box.innerHTML=activePreview();
+ const drawing=box.querySelector('.castFeature');
+ if(!previous||!drawing)return;
+ const img=drawing.firstElementChild;
+ if(img.complete&&img.naturalWidth)return;
+ previous.classList.add('stillShowing');drawing.parentNode.insertBefore(previous,drawing);
+ drawing.style.visibility='hidden';
+ const ready=()=>{
+   if(box._preview!==key||!drawing.isConnected||previous.parentNode!==drawing.parentNode)return;
+   previous.remove();drawing.style.visibility='';drawing.classList.add('artLoaded');
+ };
+ if(img.decode)img.decode().then(ready,ready);
+ else img.onload=img.onerror=ready;
+}
+function paintRoster(rebuild=false,reveal=false){
+ updatePreview();
+ const seats=$('castSeats'),key=rosterLineup().join('-')+'|'+chooseSeat;
+ if(seats._key!==key){seats.innerHTML=seatOptions();seats._key=key}
+ $('castFoot').innerHTML=castFooter();
+ if(rebuild){
+   $('castTabs').innerHTML=filterTabs();
+   filterCards();
+ }
+ markCards();
+ if(reveal)revealSeat();
+ trackScroll();
+}
+function drawRoster(fresh=false){
+ const prior=!fresh&&$('castGrid')?$('castGrid').scrollTop:0;
+ const cols=W>1370?7:W>=1180?6:5,rows=H>=706?4:3;
+ const height=Math.floor((H-245-(rows-1)*8)/rows);
+ scene.className=mj.mode?'roster mjRoster':'roster';
+ scene.innerHTML='<div id="castLeft"></div><div class="castHead">'+
+  button('rosterback',icon('back'),'iconbtn','返回')+'<h1>选择干员</h1>'+(mj.mode?'<span>四人麻将</span>':'')+'</div>'+
+  '<div class="castMain"><div id="castSeats" role="group" aria-label="选择座位"></div>'+
+   '<div id="castTabs" role="group" aria-label="职业筛选"></div>'+
 
+   '<div id="castTrack" hidden><i></i></div><div id="castFoot"></div></div>';
+ prepareCards();
+ castGridCache.style.gridTemplateColumns='repeat('+cols+', minmax(0,1fr))';
+ castGridCache.style.gridAutoRows=height+'px';
+ $('castTrack').parentNode.insertBefore(castGridCache,$('castTrack'));
+ paintRoster(true,fresh);
+ if(!fresh){$('castGrid').scrollTop=prior;trackScroll()}
+}
+function chooseOperator(id){
+ const ids=rosterLineup(),previous=Seats.member(ids,id);
+ const next=Seats.select(ids,chooseSeat,id,mj.mode?4:3);
+ if(!next){
+   if(previous>=0)toast(rosterSeatName(previous)+'已选择'+roles[id].unit+'，请另选一位');
+   return;
+ }
+ if(chooseSeat===0&&previous>0)toast(rosterSeatName(previous)+'已改为随机');
+ if(mj.mode)mj.lineup=next;
+ else lineup=next;
+ save();paintRoster();
+}
+function rosterAction(a,arg){
+ if(a==='rosterback'||a==='home')return leaveRoster();
+ if(a==='rosterdone'){
+   if(mj.mode)return startMahjong();
+   if(g&&g.stage!=='end')open('confirmNew');
+   else startNew();
+   return;
+ }
+ if(a==='chair'){
+   chooseSeat=+arg;jobFilter=0;paintRoster(true,true);return;
+ }
+ if(a==='filter'){
+   jobFilter=+arg;paintRoster(true);return;
+ }
+ if(a==='pick')return chooseOperator(+arg);
+ if(a==='random'&&chooseSeat>0)return chooseOperator(null);
+ if(a==='favorite'){
+   const id=+arg;
+   if(favorites.has(id))favorites.delete(id);else favorites.add(id);
+   save();paintRoster(jobFilter===7);return;
+ }
+ if(mj.mode&&a==='swap'){
+   const [me,left,across,right]=mj.lineup;
+   mj.lineup=[me,right,left,across];
+   if(chooseSeat)chooseSeat=chooseSeat%3+1;
+ }else if(mj.mode&&a==='clearopp'){
+   mj.lineup=[mj.lineup[0],null,null,null];
+ }else if(mj.mode&&a==='recall'){
+   if(!Seats.valid(mj.last,4))return;
+   mj.lineup=mj.last.slice();chooseSeat=0;
+ }else if(a==='swap'){
+   if(lineup[1]===null&&lineup[2]===null)return toast('两侧均为随机，点座位可以指定干员');
+   [lineup[1],lineup[2]]=[lineup[2],lineup[1]];
+   if(chooseSeat)chooseSeat=3-chooseSeat;
+ }else if(a==='clearopp'){
+   lineup=[lineup[0],null,null];
+ }else if(a==='recall'&&g&&g.stage==='end'){
+   lineup=g.seats.slice();chooseSeat=0;
+ }else if(a==='cutpreview'){
+   CutIn.openDemo(+arg);return;
+ }else if(a==='viewart'||a==='personal'){
+   open(a,+arg);return;
+ }else return;
+ jobFilter=0;save();paintRoster(true,true);
+}
 function artViewer(id){
  const r=roles[id];
  return '<div class="fullart gallery" style="'+tint(id)+'"><div id="panArt"><img src="'+WebAssets.url('op'+id+'.webp')+'" alt="'+r.name+'立绘"></div>'+
     '<div class="artCaption"><small>'+r.code+'</small><b>'+r.name+'</b><span>'+pad(id+1)+' / '+roles.length+'</span></div>'+
-    iconBtn('backpanel','x','返回档案','artx')+button('zart',zoomIcon,'iconbtn zoomArt','放大立绘')+
+    iconBtn('backpanel','x',mj.mode?'返回选角':'返回档案','artx')+button('zart',zoomIcon,'iconbtn zoomArt','放大立绘')+
     iconBtn('artprev','chev','上一张','artPrev')+iconBtn('artnext','chev','下一张','artNext')+'</div>';
 }
 function bindViewer(id){
@@ -3131,6 +4440,7 @@ let task=null, clockRef=0, drag=null;
 let chosen=new Set(),suggestions=null, hintIndex=0, currentHand=[],layout={},maxRemaining=0;
 let handKey='',prevPlayed=null,stickerTimer=0;
 function cancelAll(keepVoice=false){
+ if(active==='mahjong'||mj.mode)MJMotion.stop(true);
  CutIn.clear(keepVoice);
  if(task)clearTimeout(task.id);
  task=null;clearInterval(clockRef);clockRef=0;clearTimeout(stickerTimer);drag=null;
@@ -3586,6 +4896,7 @@ function drawResult(){
 }
 let panelArg=null,stack=[],fieldChanged=false,tab=0,fileState=null;
 function dismiss(resume=true){
+ if(mj.mode&&(panel==='mjresult'||panel==='settings'))MJMotion.stop(true);
  QuickPick.release();
  if(panel==='cutpreview')CutIn.closeDemo();
  if(panel==='voices')VoiceUI.close();
@@ -3602,6 +4913,7 @@ function dismiss(resume=true){
 }
 function backPanel(){
  if(panel==='rights')ClubSite.remember();
+ if(mj.mode&&panel==='settings')MJAudio.stop();
  if(panel==='voices'&&VoiceUI.back())return;
  if(panel==='quickpick'&&QuickPick.closeFilter())return;
  if(!panel)return;
@@ -3613,6 +4925,7 @@ function backPanel(){
  }else dismiss();
 }
 function open(name,arg=null){
+ if(mj.mode&&name!=='mjresult')MJMotion.stop(true);
  dismissPromotion();
  if(name==='personal')draft=null;
  if(panel)stack.push({panel,arg:panelArg,tab,scroll:$('scrollbody')?$('scrollbody').scrollTop:0});
@@ -3637,6 +4950,7 @@ function selectLine(key,label,choices,values){
  }).join('')+'</div></div>';
 }
 function settingsBody(){
+ if(mj.mode)return mahjongSettings();
  const locked=lockedDeal();
  const note=locked?'本局'+levelText(g.level)+'，牌风'+(g.personal?'开':'关')+'。修改下局生效':g&&g.practice&&g.stage!=='end'?'练习立即生效，不计积分':'发牌时锁定难度和牌风，仅影响电脑';
  return pane('设置','SETTINGS','<div class="settingcols"><div class="setcol"><h3>玩法与难度</h3>'+
@@ -3696,8 +5010,9 @@ function helpBody(){
  '</div><div class="panelfoot">'+button('rules',icon('cards')+'牌型表','dark')+button('backpanel','知道了','yellow')+'</div>','helpbox');
 }
 function pauseBody(){
+ if(mj.mode)return mahjongPause();
  return pane('暂停对局','PAUSED','<div class="pausedbuttons">'+button('backpanel',icon('play')+'继续对局','yellow')+
- button('home',icon('home')+'保存并返回大厅','plain')+button('resetmatch',icon('refresh')+'开始新局','plain')+'</div>','compact');
+ button('home',icon('home')+'保存并返回大厅','plain')+button('switchgame:mj',icon('swap')+'保存并切换至麻将','plain')+button('resetmatch',icon('refresh')+'开始新局','plain')+'</div>','compact');
 }
 function question(title,content,action,yes){
  return pane(title,'','<p class="question">'+content+'</p><div class="panelfoot">'+button('backpanel','取消','plain')+button(action,yes,'yellow')+'</div>','compact');
@@ -3779,7 +5094,19 @@ function paintPanel(){
   case 'titles':html=titleCollection();break;
   case 'ledger':html=ledgerBody(Number.isInteger(panelArg)?stats.history[panelArg]:g);break;
   case 'rules':html=rulesBody();break;
-  case 'help':html=helpBody();break;
+  case 'help':html=mj.mode?mahjongHelp():helpBody();break;
+  case 'mjgallery':html=mahjongGallery();break;
+  case 'mjreference':html=mjReference(tab);break;
+  case 'mjcases':html=mjCaseMenu();break;
+  case 'mjproof':html=mjProofPane(panelArg,tab);break;
+  case 'mjcoach':html=mjCoachPane(panelArg,tab);break;
+  case 'mjgroup':html=mahjongChoices(panelArg);break;
+  case 'mjlog':html=mahjongLog();break;
+  case 'mjresult':html=mahjongResult();break;
+  case 'mjbill':html=mjBillPane(panelArg,tab);break;
+  case 'mjrecords':html=mjRecordPane();break;
+  case 'mjtable':html=mjStandings();break;
+  case 'mjreplace':html=question('更换牌桌','本局未完成，不结算分数。新桌从第一局重新选庄，本桌积分归零，个人累计和已结算的记录保留。','mjconfirm','进入牌桌');break;
   case 'records':html=recordsBody();break;
   case 'history':case 'oldgame':html=historyBody();break;
   case 'count':html=countBody();break;
@@ -3819,14 +5146,14 @@ function panelAction(a,arg){
   case 'home':returnHome();return;
   case 'history':case 'rules':open(a);return;
   case 'newnow':startNew();return;
-  case 'resetmatch':open('confirmNew');return;
+  case 'resetmatch':if(mj.mode)enterRoster();else open('confirmNew');return;
   case 'holdcut':case 'showpower':case 'lastsample':case 'stepcut':case 'samplecut':case 'replaycut':return CutIn.control(a,arg);
   case 'zart':if($('panArt'))$('panArt').toggleZoom();return;
   case 'styleprev':case 'stylenext':
     panelArg=Personality.step(panelArg,a==='styleprev'?-1:1);paintPanel();return;
   case 'artprev':case 'artnext':
     panelArg=(panelArg+(a==='artprev'?-1:1)+roles.length)%roles.length;paintPanel();return;
-  case 'webread':case 'webwrite':case 'webconfirm':return WebSave.action(a);
+  case 'webmj':case 'webddz':case 'webboth':case 'webread':case 'webwrite':case 'webconfirm':return WebSave.action(a);
   case 'say':say(+arg);return;
   case 'oldgame':open('oldgame',+arg);return;
   case 'fromrecord':
@@ -3847,6 +5174,7 @@ function panelAction(a,arg){
   default:return personalAction(a,arg);
  }
  if(panel==='settings'){
+    if(mj.mode)MJAudio.stop();
     fieldChanged=true;save();AudioFx.sync();VoiceFx.sync();paintPanel();
     if(active==='home')render();
  }
@@ -3865,7 +5193,8 @@ const WebSave=(()=>{
    }catch(e){return false}
  }
  let writable=probe();
- const state=()=>({game:g,prefs,lineup,stats,aiRules,rosterVersion:Seats.VERSION,keepOpponents,recentIds,playedIds,favorites:Array.from(favorites)});
+ const state=()=>({game:g,prefs,lineup,stats,aiRules,rosterVersion:Seats.VERSION,keepOpponents,recentIds,playedIds,favorites:Array.from(favorites),
+   mahjong:{...mj,record:MJRecord.pack(mj.record),table:MJGame.pack(mj.table)}});
  const stamp=data=>VoicePack.crc(new TextEncoder().encode(JSON.stringify(data)));
  function store(force=false){
    try{
@@ -3964,8 +5293,13 @@ const WebSave=(()=>{
    check(Array.isArray(t.history)&&t.history.length<=25);
    profile.history=t.history.map(old=>{const d=rebuild(old);check(d.stage==='end'&&!d.practice);return d});
    const game=x.game===null?null:rebuild(x.game);
+   // The poker-only format has no mahjong field. Preserve the local four-seat
+   // table instead of treating an absent field as an empty replacement table.
+   check(x.mahjong===undefined||x.mahjong&&typeof x.mahjong==='object'&&!Array.isArray(x.mahjong));
+   const mahjong=x.mahjong?loadMahjong(x.mahjong,x.lineup[0],true):null;
    return {created:doc.created,stats:profile,prefs:opts,game,playedIds:Seats.loadPlayed(x.playedIds,game,profile.history),
-     lineup:x.lineup,keepOpponents:x.keepOpponents===true,recentIds:Seats.recent(x.lineup[0],x.recentIds),favorites:x.favorites};
+     lineup:x.lineup,keepOpponents:x.keepOpponents===true,recentIds:Seats.recent(x.lineup[0],x.recentIds),favorites:x.favorites,
+     mahjong,scope:mahjong?'webboth':'webddz'};
  }
  picker.addEventListener('change',async()=>{
    const f=picker.files&&picker.files[0];if(!f||panel!=='websave')return;
@@ -3980,38 +5314,59 @@ const WebSave=(()=>{
    if(!incoming||panel!=='webrestore')return;
    const data=incoming;incoming=null;
    dismiss(false);cancelAll();clearSelection();VoiceFx.stop();fieldChanged=false;
-   g=data.game;lineup=data.lineup;keepOpponents=data.keepOpponents;recentIds=data.recentIds;playedIds=data.playedIds;
-   Object.assign(prefs,data.prefs);
-   if(g&&g.practice&&g.stage!=='end')g.personal=prefs.personal;
-   for(const k of Object.keys(stats))delete stats[k];
-   Object.assign(stats,data.stats);
-   favorites.clear();for(const i of data.favorites)favorites.add(i);
-   store(true);AudioFx.sync();returnHome();
+   if(data.scope!=='webmj'){
+     g=data.game;lineup=data.lineup;keepOpponents=data.keepOpponents;recentIds=data.recentIds;playedIds=data.playedIds;
+     if(!data.mahjong||data.scope==='webboth'){
+       Object.assign(prefs,data.prefs);
+       favorites.clear();for(const i of data.favorites)favorites.add(i);
+     }else{
+       for(const key of ['mode','level','speed','timed','autoPass','intro','seatArt','smart','personal'])prefs[key]=data.prefs[key];
+     }
+     if(g&&g.practice&&g.stage!=='end')g.personal=prefs.personal;
+     for(const k of Object.keys(stats))delete stats[k];
+     Object.assign(stats,data.stats);
+   }
+   if(data.scope!=='webddz')Object.assign(mj,data.mahjong);
+   if(data.scope!=='webboth')mj.mode=data.scope==='webmj';
+   castGridCache=null;store(true);AudioFx.sync();returnHome();
    toast(writable?'已导入存档，可从大厅继续':'已载入临时进度，离开前请再次导出',2500);
  }
  function info(t,game){
    const p=Club.profile(t);
-   return '<div class="webStats"><div><small>当前积分</small><b>'+amount(t.total)+'</b></div>'+
+   return '<div class="webStats"><div><small>斗地主积分</small><b>'+amount(t.total)+'</b></div>'+
    '<div><small>佩戴称号</small><b>'+esc(p.title.name)+'</b></div><div><small>对局 / 胜局</small><b>'+t.n+' / '+t.won+'</b></div>'+
    '<div><small>未完牌局</small><b>'+(game&&game.stage!=='end'?(game.practice?'同牌练习':modeName(game.mode)):'无')+'</b></div></div>';
+ }
+ function mjInfo(data){
+   if(!data)return '此文件只包含斗地主进度。导入后保留本机麻将进度。';
+   const t=MJRecord.totals(data);
+   return '麻将　已打 '+t.played+' 局，胡牌 '+t.won+' 局，累计净分 '+signed(t.net)+(data.table&&!data.table.result?'，第 '+data.table.round+' 局未完':'')+'。';
  }
  function body(){
    const b=button('webread',icon('inbox')+'导入存档','plain')+button('webwrite',icon('backup')+'导出存档','yellow');
    return pane('本地存档','OFFLINE  /  '+CLUB_VERSION,'<div class="webSaveMain"><div class="webStatus'+(writable&&!external?'':' warn')+'"><i></i>'+label()+'</div>'+
-     info(stats,g)+'<p>'+caution()+'</p><p>包含积分、称号、战绩、牌局、阵容、对家设置和收藏。自选图片和录音留在原浏览器。</p>'+ClubSite.cacheRow()+'</div>'+
+     info(stats,g)+'<p>'+mjInfo(mj)+'</p><p>'+caution()+'导出包含两种玩法的进度和设置。自选图片和录音留在原浏览器。</p>'+ClubSite.cacheRow()+'</div>'+
      '<div class="panelfoot"><small>仅在本机读写 · 可用 JSON 文件转移进度</small><div>'+b+'</div></div>','webSaveBox');
  }
  function preview(){
    if(!incoming)return body();
-   const now=stats.n+' 局 · '+amount(stats.total)+' 分';
+   const {mahjong,scope}=incoming;
+   const modes=mahjong?'<div class="setting"><b>导入范围</b><div class="choicegroup">'+
+     [['webboth','全部'],['webddz','仅斗地主'],['webmj','仅麻将']].map(([k,title])=>
+       button(k,title,scope===k?'on':'',title,'aria-pressed="'+(scope===k)+'"')).join('')+'</div></div>':'';
+   const note=!mahjong?'将替换斗地主进度、收藏和设置。':scope==='webboth'?'将替换两种玩法的进度、收藏和设置，包括未完牌局。':
+     '将替换'+(scope==='webddz'?'斗地主':'麻将')+'进度和专属设置，保留另一种玩法、收藏和共用设置。';
    return pane('确认导入','RESTORE','<div class="webSaveMain"><div class="webStatus">存档时间　'+dateString(new Date(incoming.created))+'</div>'+
-     info(incoming.stats,incoming.game)+'<p>导入后会替换当前进度（'+now+'）'+(g&&g.stage!=='end'?'和未完牌局':'')+'，并返回大厅。</p></div>'+
+     info(incoming.stats,incoming.game)+'<p>'+mjInfo(mahjong)+'</p>'+modes+'<p>'+note+'</p></div>'+
      '<div class="panelfoot">'+button('backpanel','取消','plain')+button('webwrite',icon('backup')+'先备份当前进度','dark')+button('webconfirm','确认导入','yellow')+'</div>','webSaveBox');
  }
  function action(a){
    if(a==='webwrite')download();
    else if(a==='webread'){picker.value='';picker.click()}
    else if(a==='webconfirm')restore();
+   else if(incoming?.mahjong&&panel==='webrestore'&&['webboth','webddz','webmj'].includes(a)){
+     incoming.scope=a;paintPanel();
+   }
  }
  function home(){
    const cl='square saveTool'+(writable&&!external?'':' warn');
@@ -4073,6 +5428,7 @@ const BrowserUI=(()=>{
    clearTimeout(resizeId);resizeId=setTimeout(()=>{
      if(document.activeElement&&document.activeElement.tagName==='INPUT'&&innerHeight<260)return;
      const old=$('scrollbody'),y=old&&old.scrollTop;
+     if(active==='mahjong')MJMotion.stop();
      endSwipe();releaseDrag();fit();render();
      if(panel&&!['personal','crop'].includes(panel))paintPanel();
      if(y&&$('scrollbody'))$('scrollbody').scrollTop=y;
@@ -4100,9 +5456,11 @@ const BrowserUI=(()=>{
    if(e.code==='KeyF'&&available()){e.preventDefault();toggle();return}
    if(panel)return;
    if(usingKeys&&e.target.closest('button')&&(e.key==='Enter'||e.code==='Space'))return;
+   if(active==='mahjong')return mahjongKey(e);
    if(e.key==='Enter'){
      e.preventDefault();
      if(active==='home')mainAction('start');
+     else if(active==='roster')rosterAction('rosterdone');
      else if(active==='match'&&!motion&&g.stage==='play')tableAction('play');
      return;
    }
@@ -4143,7 +5501,7 @@ const BrowserUI=(()=>{
    endSwipe();
    if(e.touches.length!==1)return;
    const t=e.touches[0];
-   const box=rotated&&e.target.closest('.scrollbody,#voiceList');
+   const box=rotated&&e.target.closest('.scrollbody,#castGrid,#voiceList');
    if(box&&box.scrollHeight>box.clientHeight+1){
      sliding={box,id:t.identifier,start:t.clientX,top:box.scrollTop,last:t.clientX,time:performance.now(),moved:false,v:0};
    }
@@ -4192,6 +5550,1118 @@ const BrowserUI=(()=>{
  window.addEventListener('pageshow',()=>gameVisible(!document.hidden));
  return {measure,transform,pointer,fullButton,toggle,extraSetting,start};
 })();;
+'use strict';
+// 塔卫二牌面 0–27 use the artwork's original indexes. The back is a
+// separate picture, never a member of a hand or a substitute for a white.
+const MJTile=(()=>{
+  const names=Array.from({length:27},(_,i)=>'一二三四五六七八九'[i%9]+'万条筒'[Math.floor(i/9)]).concat('白板');
+  const name=id=>names[id];
+  const face=id=>Number.isInteger(id)&&id>=0&&id<names.length
+    ?'<span class="mjt ef'+id+'" aria-hidden="true"></span>':'';
+  const back=()=>'<span class="mjt ef34 mjt-back" aria-hidden="true"></span>';
+  return {name,face,back};
+})();;
+'use strict';
+// Reference only. Payment entries and hand values belong to different tables.
+// The built-in examples are run by the same judge as live hands.
+const mjOrdinaryRates=[
+ ['无金',1,2,2,4],['一金',2,3,4,6],['两金',3,4,6,8],['三金',4,5,8,10]
+];
+const mjBigHands=[
+ ['两金金雀',22,26],['三金金雀',26,29],
+ ['三金金坎',39,43],['四金金坎',48,52]
+];
+const mjOtherValues=[
+ ['三金倒',13],['四金倒',30],['天胡、地胡',26],['四金明杠奖',200],['四金暗杠奖',100]
+];
+function mjReference(index){
+ const labels=['白板与胡牌','轮庄与判定','支付原则','胡牌分值','番型图解'];
+ const nav=labels.map((title,i)=>button('tab:'+i,title,i===index?'active':'',title,'aria-pressed="'+(i===index)+'"')).join('');
+ const row=([key,...cells])=>'<tr><th scope="row">'+key+'</th>'+cells.map(n=>'<td>'+n+'</td>').join('')+'</tr>';
+ const note=(heading,body)=>'<div class="mjRefNote"><b>'+heading+'</b><span>'+body+'</span></div>';
+ const example=(groups,label)=>'<div class="mjExample" aria-label="'+label+'">'+
+   groups.map(group=>'<div>'+group.map(id=>'<i title="'+MJTile.name(id)+'">'+MJTile.face(id)+'</i>').join('')+'</div>').join('')+'</div>';
+ let body;
+ if(index===0){
+   const groups=[[2,MJ_WHITE,4],[9,10,11],[12,13,14],[18,19,20],[24,24,24],[6,6]];
+   body=example(groups,'五组面子和一对，白板代四万')+
+    note('普通胡牌','共 112 张，庄家起手 17 张，闲家各 16 张。普通胡牌要有 5 组面子和 1 对。顺子、刻子、杠子各算一组。')+
+    note('金牌限制','四张白板固定为金。可以明杠、暗杠，不能吃碰白板，也不能用白板代牌吃碰。')+
+    note('当场能胡','上图中，你有三万和白板，别人打出五万。若白板代四万能让整手牌胡，就可以直接胡。只凑出顺子时不能吃。')+
+    note('直接倒牌','庄家打出第一张牌后，庄家和闲家才能三金倒。三金倒、四金倒都无须凑齐面子和对子。四金已杠则按金杠处理。');
+ }else if(index===1){
+   body=note('轮庄','庄家胡牌或流局，继续坐庄，连庄次数加一。闲家胡牌，由原庄的下家坐庄。')+
+    note('流局','首轮四家连续打出同一张牌且中间没有吃碰杠，或牌墙剩 14 张时无人胡牌，均流局。流局不结算分数。')+
+    note('多人可胡','同一张牌只允许一家胡。特殊大牌优先，同级按上家优先。')+
+    note('同时成牌','同时满足多个番型，按含连庄后的总收入取最高一项。可以胡牌时点「看拆牌」查看各项。')+
+    note('天胡地胡','庄家起手就能胡是天胡。闲家胡庄家打出的第一张牌是地胡，庄家先暗杠再首弃也算。')+
+    note('独立记录','本桌积分随下一局结转，开新桌重新从零开始。麻将个人累计跨桌保留，与斗地主分开。');
+ }else if(index===2){
+   body='<table aria-label="普通牌每家支付额"><thead><tr><th rowspan="2">折算金数</th><th colspan="2">平胡 · 每家付</th><th colspan="2">自摸 · 每家付</th></tr>'+
+     '<tr><th>闲家胡</th><th>庄家胡</th><th>闲家胡</th><th>庄家胡</th></tr></thead><tbody>'+
+     mjOrdinaryRates.map(row).join('')+'</tbody></table>'+
+     note('只看赢家','其余三家各付表中金额。无金、无杠、无连庄时，闲家自摸共收 6，庄家自摸共收 12。')+
+     note('折算金数','每张金和每个明杠、补杠各折 1 金，暗杠折 2 金。每多 1 金，平胡每家多付 1，自摸多付 2。')+
+     note('连庄加分','每庄平胡加 1，普通自摸加 2，清一色加 3，其他大牌加 1。庄胡三家各加，闲胡只由庄家加。')+
+     note('未胡互算','只在未胡三家间互算，每折 1 金向另两家各收 1。明暗金杠每家只收 6。');
+ }else if(index===3){
+   body='<div class="mjValueGrid"><table aria-label="金雀与金坎"><thead><tr><th>番型</th><th>平胡每家付</th><th>自摸每家付</th></tr></thead><tbody>'+
+    mjBigHands.map(row).join('')+'</tbody></table>'+
+    '<table aria-label="倒牌与杠奖"><thead><tr><th>番型或奖励</th><th>每家付</th></tr></thead><tbody>'+
+    mjOtherValues.map(row).join('')+'</tbody></table></div>'+
+    note('其他番型','清一色闲家胡每家付 30，庄家胡每家付 33。单吊每家付 26，闲金每家付 10。')+
+    note('四金杠奖','杠金者胡牌才有杠奖。明杠三家各付 200，暗杠各付 100。未胡仅向另两名未胡者各收 6。')+
+    note('支付示例','两金金雀平胡，庄家点炮，闲家胡。其余三家各付 22，胡牌者共收 66。');
+ }else{
+   const groups=[[0,1,2],[2,3,4],[3,4,5],[6,7,8],[6,7,8],[4,MJ_WHITE]];
+   body=example(groups,'万子清一色，白板与五万配对')+
+    note('清一色','所有手牌和已吃碰杠的牌只含一种花色，白板不影响判定。上图为万子清一色。')+
+    note('闲金','打出与白板配对的五万，在下次正常摸牌时现开。期间他人吃碰杠不影响闲金。自己改杠后补牌不能沿用这次闲金。')+
+    note('单吊','吃、碰、杠后手里只剩一张牌，再等一张配成对子胡牌。')+
+    note('金雀','两张金作对子，金不代替其他牌。这两张不另计金分，四金不能算金雀。')+
+    note('金坎','三张金作刻子，金不代替其他牌。这三张不另计金分。');
+ }
+ return pane('麻将规则','白板为金  /  三家支付',button('mjcases','番型牌例'+icon('chev'),'mjCaseLink')+'<div class="tabs" style="grid-template-columns:repeat('+labels.length+',1fr)">'+nav+
+   '</div><div id="scrollbody" class="scrollbody mjRefContent">'+body+'</div>','mjReference');
+};
+'use strict';
+// The last concealed tile is the winning draw or discard. These examples use
+// the same tile IDs and exposed sets as a live table, from seat zero's view.
+const MJCases=(()=>{
+ const W=27;
+ const chow=start=>({kind:'chi',tiles:[start,start+1,start+2],from:1,tile:start+1});
+ const same=(kind,tile)=>({kind,tiles:Array(kind==='peng'?3:4).fill(tile),from:kind==='an'?0:2,tile});
+ function example(label,hand,source,expect,value,tip,{dealer=false,first=false,melds=[],...extra}={}){
+   return {label,input:{hand:hand.slice(),melds,source,dealer,first,opened:!first||source==='discard',includeDao:true,...extra},expect,value,tip};
+ }
+ // Keep the tiles identical within each pair of examples so the source of
+ // the winning tile is the only difference between the two decisions.
+ const bird2=[W,W, 0,1,2, 6,7,8, 9,10,11, 15,15,15, 18,19,20];
+ const bird3=[W,W,W, 0,1,2, 6,7,8, 9,10,11, 15,15,15, 18,20];
+ const triple3=[W,W,W, 0,1,2, 6,7,8, 9,10,11, 15,15,15, 18,18];
+ const triple4=[W,W,W, 0,2, 6,7,8, 9,10,11, 15,15,15, 18,18,W];
+ const pure=[W, 0,1,2, 3,5, 7,7, 8,8,7];
+ const pureSets=()=>[chow(0),same('peng',6)];
+ const ordinary=[0,1,2, 6,7,8, 9,10,11, 15,15,15, 18,19,20, 23,23];
+ const afterKong=[0,1,2, 6,7,8, 9,10,11, 18,19,20, 23,23];
+ const loose=[W,W,W,0,2,5,8,10,11,13,15,18,19,22,24,26];
+ return [
+   example('两金金雀平胡',bird2,'discard','两金金雀',22,
+     '接三筒凑齐五组面子，两张白板单独成对，按金雀平胡取 22。'),
+   example('白板补顺', [W,2,6,6, 9,10,11,12,13,14, 18,19,20,24,24,24,4], 'discard','平胡',2,
+     '接五万后，白板代四万，和三万、五万组成顺子，七万作对子。'),
+   example('普通自摸',ordinary,'self','自摸',2,
+     '闲家摸到六筒配成对子，另外五组面子齐全，无金无杠。'),
+   example('两金金雀自摸',bird2,'self','两金金雀',26,
+     '自己摸到三筒，五组面子都用序数牌组成，两张白板留作对子。'),
+   example('三金金雀平胡',bird3,'discard','三金金雀',26,
+     '接三筒，一张白板补二筒，另外两张白板作对子。'),
+   example('三金金雀自摸',bird3,'self','三金金雀',29,
+     '摸到三筒后仍要用一张白板补二筒，三张白板不能全部留下做金坎。'),
+   example('三金金坎平胡',triple3,'discard','三金金坎',39,
+     '接一筒配成对子，手里另有四组面子，三张白板正好组成第五组。'),
+   example('三金金坎自摸',triple3,'self','三金金坎',43,
+     '摸到一筒配成对子，三张白板作刻子，金坎自摸高于三金倒。'),
+   example('四金金坎平胡',triple4,'discard','四金金坎',48,
+     '接到第四张白板，三张作刻子，一张补二万，四金不能算金雀。'),
+   example('四金金坎自摸',triple4,'self','四金金坎',52,
+     '自己摸到第四张白板，留三张作金坎，另一张补二万，取 52。'),
+   example('闲家清一色',pure,'discard','清一色',30,
+     '吃进的一二三万、碰出的七万和手牌都属万子，白板不影响清一色。',{melds:pureSets()}),
+   example('庄家清一色',pure,'discard','清一色',33,
+     '同样的万子清一色，庄家胡取 33，白板不另加分。',{dealer:true,melds:pureSets()}),
+   example('天胡',ordinary,'self','天胡',26,
+     '庄家起手十七张已经凑齐五组面子和一对，无须打出第一张。',{dealer:true,first:true}),
+   example('地胡与金雀',bird2,'discard','地胡',26,
+     '庄家首张打出三筒，闲家同时满足地胡 26 和两金金雀平胡 22，只取地胡。',{first:true}),
+   example('单吊', [26,26], 'discard','单吊',26,
+     '五组面子都已吃碰杠，手里只剩九筒，接另一张九筒成对。',
+     {melds:[chow(0),chow(9),same('peng',21),same('peng',6),same('gang',15)]}),
+   example('四金明杠奖',afterKong,'discard','四金明杠奖',200,
+     '用别人打出的白板开明杠，随后接六筒胡牌，杠金者获得明杠奖。',{melds:[same('gang',W)]}),
+   example('四金暗杠奖',afterKong,'self','四金暗杠奖',100,
+     '手里的四张白板已经暗杠，摸到六筒胡牌后取暗杠奖。',{melds:[same('an',W)]}),
+   example('天胡与清一色', [W,W, 0,1,2, 0,1,2, 3,4,5, 3,4,5, 6,7,8], 'self','清一色',33,
+     '庄家起手清一色 33，高于天胡 26 和两金金雀自摸 26，只取清一色。',{dealer:true,first:true}),
+   example('三金倒',loose,'direct','三金倒',13,
+     '庄家已打出首张牌，手里三张白板即可倒牌，其他牌不要求成组。'),
+   example('四金倒',[W,...loose.slice(0,-1)],'direct','四金倒',30,
+     '闲家起手四张白板，可以直接倒牌。没有开杠，不能算金杠。',{opened:false}),
+   example('闲金',[...ordinary.slice(0,15),W,25],'self','闲金',10,
+     '先打出与白板配对的六筒，等到本人下一次正常摸牌。这里摸到八筒，白板和八筒配成对子。',{waiting:true}),
+   example('首弃前不能三金倒',[...loose,4],'self',null,null,
+     '庄家起手有三张白板，整手也没有成胡。必须先打出第一张牌，才可以三金倒。',{dealer:true,first:true}),
+   example('跨花色不成顺', [7,8, 12,13,14, 15,15,15, 18,19,20, 21,22,23, 26,26,9], 'discard',null,null,
+     '八万、九万和一条跨了花色，不能凑成顺子。'),
+   example('白板不能重复用', [W,W, 0,4, 9,10,11, 15,15,15, 18,19,20, 21,22,23,8], 'discard',null,null,
+     '两张白板若已作对子，就不能再补面子，剩下的一万、五万、九万无法成组。')
+ ];
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=MJCases;;
+'use strict';
+// Cases only provide physical tiles and turn context. Never use the test
+// expectation to label a hand or to decide a live action.
+function mjProofAction(a,arg){
+ if(a==='mjcases'){open('mjcases');return true}
+ if(a==='mjcase'&&panel==='mjcases'&&MJCases[+arg]){
+   open('mjproof',{index:+arg,showAs:false});return true;
+ }
+ if(a==='mjproof'&&active==='mahjong'&&(!panel||panel==='mjresult')&&MJGame.report(mj.table)){
+   open('mjproof',{index:null,showAs:false});return true;
+ }
+ if(panel!=='mjproof')return false;
+ if(a==='mjstep'&&panelArg.index!==null){
+   panelArg.index=(panelArg.index+Number(arg)+MJCases.length)%MJCases.length;
+   panelArg.showAs=false;tab=0;
+ }else if(a==='mjform'){
+   tab=+arg;panelArg.showAs=false;
+ }else if(a==='mjfaces'){
+   panelArg.showAs=!panelArg.showAs;
+ }else return false;
+ paintPanel();return true;
+}
+function mjCaseMenu(){
+ const buttons=MJCases.map((item,i)=>button('mjcase:'+i,
+    '<small>'+pad(i+1)+'</small><b>'+item.label+'</b>'+icon('chev'),'mjCaseItem')).join('');
+ return pane('番型牌例','共 '+MJCases.length+' 例　/　点击查看判定',
+   '<div class="scrollbody mjCaseGrid" id="scrollbody">'+buttons+'</div>'+
+   '<div class="panelfoot"><small>牌例和实战使用同一套判胡规则。</small>'+button('backpanel','返回规则','yellow')+'</div>','mjBook');
+}
+function mjWhy(report,item){
+ const n=item.name;
+ if(n.includes('金雀'))return '两张白板单独作对子。'+(report.gold===3?'第三张白板可以补入其他面子。':'其余五组面子都已齐全。');
+ if(n.includes('金坎'))return '三张白板单独作刻子。'+(report.gold===4?'第四张白板可以补入其他组。':'其余四组面子和对子都已齐全。');
+ if(n.includes('杠奖'))return '已将四张白板'+(n.includes('暗')?'暗杠':'明杠')+'，并且凑齐五组面子和一对，满足金杠奖条件。';
+ if(item.kind==='dao')return (n==='三金倒'?'庄家已打出第一张牌，手里有三张白板。':'手里有四张白板且尚未开杠。')+'可直接倒牌，无须凑齐五组面子和一对。';
+ const text={
+   '天胡':'庄家起手就凑齐了五组面子和一对，没有打牌或开杠。',
+   '地胡':'闲家胡了庄家打出的第一张牌。',
+   '清一色':'手牌和已吃碰杠的牌中，所有序数牌都属于同一花色。白板不影响花色。',
+   '单吊':'已有五组吃碰杠，手中只剩一张牌，胡张与它组成对子。',
+   '闲金':'已打出与白板配对的另一张牌。等到本人下一次正常摸牌，留下的白板可以现开。',
+   '自摸':'自己摸到胡张，组成五组面子和一对。',
+   '平胡':'接到其他玩家的弃牌，组成五组面子和一对。'
+ };
+ let reason=text[n]||'';
+ if(!item.special){
+   reason+=(report.dealer?'庄家':'闲家')+'，手里 '+report.gold+' 金，普通杠折 '+report.kongs+' 金。';
+ }
+ return reason;
+}
+function mjProofSet(g,showAs,mark,substitutions){
+ const words={chi:'吃',peng:'碰',gang:'明杠',an:'暗杠',bu:'补杠',sequence:'顺子',triplet:'刻子',pair:'对子'};
+ const gold=g.tiles.every(t=>t===MJ_WHITE);
+ const l=gold&&g.kind==='pair'?'白板对子':gold&&g.kind==='triplet'?'白板刻子':words[g.kind];
+ const faces=g.tiles.map((id,i)=>{
+   const sub=g.as[i]!==id,hit=mark&&g.winning===i;
+   if(sub)substitutions.push(MJTile.name(g.as[i]));
+   const title=(hit?'胡张 · ':'')+MJTile.name(id)+(sub?'代'+MJTile.name(g.as[i]):'');
+   return '<i class="'+(hit?'huTile ':'')+(sub&&showAs?'subTile':'')+'" title="'+title+'">'+mjFace(showAs?g.as[i]:id)+'</i>';
+ }).join('');
+ return '<div class="mjProofSet'+(g.fixed?' fixed':'')+'"><div>'+faces+'</div><b>'+l+'</b></div>';
+}
+function mjProofPane({index,showAs},choice){
+ const sample=index===null?null:MJCases[index],s=mj.table;
+ const r=sample?MJWin.inspect(sample.input):MJGame.report(s);
+ const best=r.best,current=r.matches[choice],groups=r.layouts[choice]||[];
+ const dao=current?.kind==='dao',opening=r.source==='self'&&r.dealer&&r.first;
+ const who=sample?'牌例 '+pad(index+1)+' / '+MJCases.length:'第 '+s.round+' 局　'+(s.result?mjSeatLabel(s.result.who):'我');
+ const method=dao?'直接倒牌':opening?'起手':r.source==='discard'?'接牌':'自摸';
+ const source=(r.dealer?'庄家':'闲家')+' · '+method;
+ const name=best?best.name:'未成胡';
+ const label=sample?sample.label:!s.result?'可胡牌':esc(roleName(mj.last[s.result.who]));
+ const top='<div class="mjVerdict"><div><small>'+label+'</small><strong>'+name+'</strong></div>'+
+   (best?'<div class="mjProofScore"><span>每家基础分</span><b>'+best.value+'</b></div>':'<span>未满足胡牌条件</span>')+'</div>';
+ const mark=!opening&&!dao&&best,subs=[];
+ const rack=dao?r.daoHand:r.hand;
+ const tileCount=rack.length+r.melds.reduce((n,m)=>n+m.tiles.length,0);
+ const size=Math.min(44,Math.floor((836-(Math.max(1,groups.length)-1)*16)/tileCount)-2);
+ let sets='';
+ if(groups.length)sets=groups.map(g=>mjProofSet(g,showAs,mark,subs)).join('');
+ else{
+    sets=r.melds.map(g=>mjProofSet(g,false,false,subs)).join('');
+    const hand=rack.slice();
+    if(dao)hand.sort((a,b)=>Number(b===MJ_WHITE)-Number(a===MJ_WHITE)||a-b);
+    sets+='<div class="mjProofSet"><div>'+mjSet(hand)+'</div><b>'+(dao?'手中 '+hand.filter(t=>t===MJ_WHITE).length+' 张白板':'待判手牌')+'</b></div>';
+ }
+ const tiles='<div class="mjProofTiles" style="--proof:'+size+'px">'+sets+'</div>';
+ const caption=(mark?'<span class="mjHuMark">胡张　'+MJTile.name(r.winning)+'</span>':'')+
+   (subs.length?'<span>白板代'+subs.join('、')+'</span>'+button('mjfaces',icon('swap')+(showAs?'看原牌':'看代牌'),'mjFaceToggle'):
+    '<span>'+(dao?'仅看未杠的白板':!best?'未能拆成五组面子和一对':r.gold?'白板无需代牌':'手牌无需白板代牌')+'</span>');
+ const chips=r.matches.map((m,i)=>button('mjform:'+i,m.name+' <b>'+m.value+'</b>',
+    'mjForm'+(i===choice?' selected':'')+(i===0?' high':''),m.name+' '+m.value+' 分','aria-pressed="'+(i===choice)+'"')).join('');
+ const compare=best?'<div class="mjForms"><span>'+(r.matches.length>1?'查看拆法':'成立番型')+'</span>'+chips+'</div>':'';
+ const income=item=>MJScore.income(item,r.dealer,sample?0:s.streak);
+ const comparePay=choice?'按'+current.name+'收 '+income(current)+' 分，'+
+  (income(current)===income(best)?'与'+best.name+'同分。':'取'+best.name+'收 '+income(best)+' 分。'):'';
+ const note=sample&&choice===0?sample.tip:mjWhy(r,current)+comparePay;
+ const body=top+tiles+'<div class="mjProofInfo">'+caption+'</div>'+compare+
+  '<div class="mjProofNote"><b>'+(choice?'另一个拆法':best?'判定依据':'未胡原因')+'</b><p>'+note+'</p></div>';
+ const foot=sample?button('mjstep:-1',icon('back')+'上一例','plain')+button('backpanel','牌例目录','plain')+
+   (best?button('mjtrial',icon('stats')+'结算试算','dark'):'')+button('mjstep:1','下一例'+icon('go'),'yellow'):
+   button('mjreference',icon('rules')+'规则与分值','plain')+'<small>连庄 '+s.streak+' 次　含连庄共收 '+income(best)+' 分，取最高一项。</small>'+
+   button('backpanel',s.result?'返回结果':'返回牌桌','yellow');
+ return pane(sample?'番型牌例':'胡牌解析',who+'　/　'+source,
+   '<div id="scrollbody" class="scrollbody mjProofBody">'+body+'</div><div class="panelfoot">'+foot+'</div>','mjProof');
+};
+'use strict';
+const mjOrder=[0,3,2,1];
+function mjPoints(v){
+ return '<b class="mjPoints '+(v>0?'gain':v<0?'loss':'even')+'">'+signed(v)+'</b>';
+}
+function mjLedgerAction(a,arg){
+ if(a==='mjpayrules'&&panel==='mjbill'){
+   open('mjreference');tab=2;paintPanel();return true;
+ }
+ if(a==='mjrecords'){open('mjrecords');return true}
+ if(a==='mjtable'&&active==='mahjong'){open('mjtable');return true}
+ if(a==='mjbill'&&mj.table?.settlement){
+   open('mjbill',{table:mj.table,seats:mj.last});return true;
+ }
+ if(a==='mjold'&&panel==='mjrecords'){
+   const item=MJRecord.latest(mj)[+arg];
+   if(item)open('mjbill',item);
+   return true;
+ }
+ if(a==='mjtrial'&&panel==='mjproof'&&panelArg.index!==null){
+   open('mjbill',{example:panelArg.index,streak:0});return true;
+ }
+ if(a==='mjrepeat'&&panel==='mjbill'&&panelArg.example!=null){
+   panelArg.streak=clamp(panelArg.streak+Number(arg),0,999);
+   paintPanel();return true;
+ }
+ return false;
+}
+function mjLedgerPerson(seats,p,dealer){
+ return '<div class="mjLedgerPerson">'+(seats?portrait(seats[p]):'')+
+  '<div><small>'+mjSeatLabel(p)+(p===dealer?' · 庄':'')+'</small><b>'+
+  (seats?esc(roleName(seats[p])):p===0?'胡牌者':p===dealer?'庄家':'闲家')+'</b></div></div>';
+}
+function mjTrial(example,streak){
+ const input=MJCases[example].input;
+ const breakdown=MJWin.inspect({...input,streak});
+ const {best,hand}=breakdown;
+ const table={dealer:input.dealer?0:1,streak,breakdown,hands:[hand,[],[],[]],
+  melds:[input.melds,[],[],[]],result:{name:best.name,who:0,source:best.kind==='hu'?input.source:best.kind}};
+ table.settlement=MJScore.settle(table);
+ return table;
+}
+function mjBillFormula(b){
+ if(b.who===null)return '本局流局，胡牌、连庄、金分和杠分均不收付。下一局继续连庄。';
+ const a=b.info[b.who],dealer=b.who===b.dealer;
+ const ordinary=['平胡','自摸'].includes(b.name);
+ const raw=ordinary?'每家（底 '+(dealer?2:1)+' ＋ 金 '+a.gold+' ＋ 杠 '+a.ordinary+'）'+(b.name==='自摸'?'× 2 ':'')+'＝ '+b.base:'每家付 '+b.base;
+ // Show payments to the winner before any transfers among nonwinners.
+ const shares=dealer?'三家各付 '+(b.base+b.extra):'庄付 '+(b.base+b.extra)+'，另两家各付 '+b.base;
+ const inc=b.extra?'连庄 '+b.streak+' × '+b.rate+' ＝ '+b.extra+'，'+shares:'本局无连庄加分';
+ return '<b>'+b.name+'</b>　'+raw+'　<span>'+inc+'</span>';
+}
+function mjBillSummary(table,seats){
+ const b=table.settlement;
+ const head=['座位','胡牌分','连庄分','未胡互算','本局净分','本桌累计'];
+ if(!seats)head.pop();
+ return '<div class="mjBreakdown'+(seats?'':' trial')+'"><div class="mjBHead">'+head.map(h=>'<span>'+h+'</span>').join('')+'</div>'+
+  mjOrder.map(p=>'<div class="mjBRow'+(p===b.who?' winner':'')+'">'+mjLedgerPerson(seats,p,b.dealer)+
+    mjPoints(b.hu[p])+mjPoints(b.bonus[p])+mjPoints(b.mutual[p])+mjPoints(b.net[p])+(seats?mjPoints(b.after[p]):'')+'</div>').join('')+'</div>';
+}
+function mjAssetText(item){
+ return [[item.gold,'金'],[item.open,'明杠'],[item.added,'补杠'],[item.closed,'暗杠'],[item.goldKong,'金杠']]
+   .filter(([n])=>n).map(([n,label])=>n+' '+label).join('、')||'无金无杠';
+}
+function mjMutual(table,seats){
+ const b=table.settlement;
+ if(b.who===null)return '<p class="mjNoPay">流局不互算，四家均无收付。</p>';
+ const header=['未胡者','持牌与杠','向每家收','共收','共付','互算净分'];
+ return '<div class="mjBreakdown mutual"><div class="mjBHead">'+header.map(h=>'<span>'+h+'</span>').join('')+'</div>'+
+    mjOrder.filter(p=>p!==b.who).map(p=>{
+      const item=b.info[p],take=item.value*2;
+      return '<div class="mjBRow">'+mjLedgerPerson(seats,p,b.dealer)+'<span>'+mjAssetText(item)+'</span><b>'+item.value+
+       '</b><b>'+take+'</b><b>'+(take-b.mutual[p])+'</b>'+mjPoints(b.mutual[p])+'</div>';
+    }).join('')+'<p>每张金、每个普通明杠或补杠收 1，普通暗杠收 2。金杠整组只收 6。每项向另外两名未胡者分别收取。</p></div>';
+}
+function mjTransfers(table){
+ const b=table.settlement;
+ if(!b.transfers.length)return '<p class="mjNoPay">本局没有发生积分转移。</p>';
+ const label=p=>mjSeatLabel(p)+(p===b.dealer?'（庄）':'');
+ return '<div class="mjPayments">'+b.transfers.map((t,i)=>{
+   const detail=t.kind==='hu'?b.name+' · 基础分':t.kind==='bonus'?'连庄 '+b.streak+' × '+b.rate:mjAssetText(b.info[t.to]);
+   return '<div><small>'+pad(i+1)+'</small><b>'+label(t.from)+'</b><em>→</em><b>'+label(t.to)+'</b><span>'+detail+'</span><strong>'+t.amount+' 分</strong></div>';
+ }).join('')+'</div>';
+}
+function mjBillPane(item,index){
+ const trial=item.example!=null,table=trial?mjTrial(item.example,item.streak):item.table;
+ const b=table.settlement;
+ const title=trial?'结算试算':'结算明细';
+ const context=trial?'牌例 '+pad(item.example+1)+'　/　其余三家无金无杠':'第 '+table.round+' 局　/　'+mjSeatLabel(b.dealer)+'坐庄　/　'+(b.streak?'连庄 '+b.streak+' 次':'首庄');
+ const controls=trial?'<div class="mjTrialControls">'+button('mjrepeat:-1','−','','少连一庄',b.streak?'':'disabled')+
+  '<b>连庄 '+b.streak+' 次</b>'+button('mjrepeat:1','＋','','多连一庄',b.streak<999?'':'disabled')+'</div>':'';
+ const top='<div class="mjBillFormula"><div>'+mjBillFormula(b)+'</div>'+controls+'</div>';
+ const tabs='<div class="tabs">'+['四家收支','未胡互算','逐笔收付'].map((t,i)=>button('tab:'+i,t,index===i?'active':'',t,'aria-pressed="'+(index===i)+'"')).join('')+'</div>';
+ const detail=[mjBillSummary,mjMutual,mjTransfers][index](table,item.seats);
+ const bottom='<div class="panelfoot"><div class="mjBillTotal"><span>我的净分</span>'+mjPoints(b.net[0])+
+   '<small>四家合计 '+b.net.reduce((sum,v)=>sum+v,0)+(trial?'　试算不记入积分':'')+'</small></div>'+
+   (trial?'':button('mjpayrules',icon('rules')+'支付规则','plain'))+button('backpanel',trial?'返回牌例':'返回','yellow')+'</div>';
+ return pane(title,context,tabs+top+'<div id="scrollbody" class="scrollbody mjBillBody">'+detail+'</div>'+bottom,'mjBill');
+}
+function mjStandings(){
+ const s=mj.table,totals=s.settlement?.after||s.opening;
+ const rows=mjOrder.map(p=>'<div>'+mjLedgerPerson(mj.last,p,s.dealer)+mjPoints(totals[p])+'</div>').join('');
+ return pane('本桌积分','第 '+s.round+' 局　/　'+(s.result?'已结算':'仅统计已结束牌局'),
+  '<div class="mjStanding">'+rows+'</div><div class="panelfoot">'+button('mjrecords',icon('history')+'积分记录','plain')+
+  (s.result?button('mjbill','结算明细','dark'):'')+button('backpanel','返回牌桌','yellow')+'</div>','mjStand');
+}
+function mjRecordPane(){
+ const all=MJRecord.totals(mj);
+ const top='<div class="mjRecordHeader"><div><small>我的累计净分</small>'+mjPoints(all.net)+'</div>'+
+   [['已打',all.played],['胡牌',all.won],['流局',all.draws]].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div>';
+ const list=MJRecord.latest(mj).map(({seats,table:s},i)=>{
+   const b=s.settlement,who=b.who;
+   const title=who===null?'流局':mjSeatLabel(who)+'胡牌';
+   return button('mjold:'+i,'<small>'+pad(all.played-i)+'</small>'+portrait(seats[0])+
+    '<div><b>'+esc(roleName(seats[0]))+'</b><small>第 '+s.round+' 局'+(b.streak?' · 连庄 '+b.streak:'')+'</small></div>'+
+    '<span>'+title+'</span><span>'+b.name+'</span>'+mjPoints(b.net[0])+icon('chev'),'mjRecordRow');
+ }).join('');
+ return pane('麻将积分','个人记录　/　最近 20 局',top+
+   '<div class="scrollbody mjRecords" id="scrollbody">'+(list||'<p class="mjNoPay">完成第一局后，这里会显示你的净分和四家收付明细。</p>')+'</div>'+
+   '<div class="panelfoot"><small>开新桌时保留个人累计，四家本桌积分重新从零开始。</small>'+button('backpanel','返回','yellow')+'</div>','mjArchive');
+};
+'use strict';
+function mjCanAdvise(s){
+ return !auto&&!s.result&&s.turn===0&&s.stage!=='draw';
+}
+function mjCoachAction(a,arg){
+ if(active!=='mahjong')return false;
+ const s=mj.table;
+ if(a==='mjcoach'&&!panel&&mjCanAdvise(s)){
+   const plan=MJBot.analyze(s.hands[0],MJGame.options(s),MJBot.view(s));
+   open('mjcoach',{rows:plan.ranked,index:0,rev:s.moves.length});return true;
+ }
+ if(panel!=='mjcoach')return false;
+ if(a==='mjcompare'&&panelArg.rows[+arg]){
+   panelArg.index=+arg;tab=0;paintPanel();return true;
+ }
+ if(a==='mjraise'){
+   const {action}=panelArg.rows[panelArg.index];
+   if(panelArg.rev===s.moves.length&&mjCanAdvise(s)&&action.kind==='discard'&&s.hands[0][action.i]===action.tile){
+     backPanel();mjSelected=action.i;AudioFx.choose();updateMahjongPick(s);
+   }
+   return true;
+ }
+ return false;
+}
+function mjPlanLabel(a){
+ if(a.name)return a.name;
+ if(a.kind==='pass')return '过';
+ if(a.kind==='chi')return '吃 '+a.tiles.map(t=>'一二三四五六七八九'[t%9]).join('')+'万条筒'[Math.floor(a.tile/9)];
+ if(a.kind==='declare')return '闲金 · 打出'+MJTile.name(a.tile);
+ return mjLabels[a.kind]+' '+MJTile.name(a.tile);
+}
+function mjProgress(q){
+ if(q.lastDraw)return q.lastDraw==='draw'?'最后一摸':'最后补牌';
+ return q.distance===0?(q.live?'已听牌':'胡张已出尽'):q.distance+' 向听';
+}
+function mjCoachText(q,s,rows){
+ const a=q.action;
+ if(q.lastDraw){
+   const next=q.lastDraw==='draw'?'若无人接牌，你可摸最后一张。':'开杠可从牌尾补最后一张。';
+   return next+(q.live?'只计算这次摸入能胡的牌，未胡即流局。':'没有未见的自摸胡张，摸后即流局。');
+ }
+ if(a.kind==='declare')return '留下一张白板等下次正常摸牌。闲金可收 '+q.income+' 分，期间其他人可能先胡。';
+ if(a.name){
+   if(a.kind==='dao')return '已满足直接倒牌条件，不用再组牌。';
+   if(mjOpeningWin(a.report))return '庄家起手已成牌，无需摸打。按最高收入结算，三家共付 '+q.income+' 分。';
+   if(rows.some(r=>r.action.kind==='declare'))return '现在胡牌可收 '+q.income+' 分。选择闲金则需要再等到自己的下一次正常摸牌。';
+   return '按含连庄的总收入取最高番型，三家共付 '+q.income+' 分。';
+ }
+ const other=rows.find(r=>r!==q);
+ const pass=rows.find(r=>r.action.kind==='pass');
+ if(a.kind==='chi'||a.kind==='peng'){
+   const lead='接牌后打出'+MJTile.name(q.discard)+'，';
+   if(q.distance===0&&q.live)return lead+'直接听牌，可等 '+q.outs.length+' 种牌。';
+   if(pass&&pass.distance>q.distance)return lead+'比过牌少走 '+(pass.distance-q.distance)+' 步就能听牌。';
+   return lead+'还差 '+q.distance+' 步听牌。';
+ }
+ if(a.kind==='pass'){
+   if(other?.distance>q.distance)return '保留现有组合。'+mjPlanLabel(other.action)+'会让手牌离听牌更远。';
+   if(q.distance===0)return '保留听牌，继续等 '+q.outs.length+' 种胡张。';
+   return '保留当前手牌，等待下一次摸牌或接牌机会。';
+ }
+ if(['bu','an','gang'].includes(a.kind)){
+   const pay=a.tile===MJ_WHITE?'未胡时金杠向另两家各收 6 分。':'普通'+mjLabels[a.kind]+'计 '+(a.kind==='an'?2:1)+' 分。';
+   return '从牌尾补一张。'+pay+'下方按补牌前的手牌计算。';
+ }
+ if(!s.discards&&s.hands[0].filter(t=>t===MJ_WHITE).length===3)return '保留三张白板。打出庄家第一张后，若轮到你响应就可以三金倒。';
+ if(q.distance===0&&!q.live)return '这手牌的胡张已经全部可见。';
+ if(other?.action.kind==='discard'&&other.distance===q.distance&&q.live!==other.live){
+   const diff=q.live-other.live;
+   return (q.distance?'还差 '+q.distance+' 步听牌。':'打出后听牌。')+'相比打出'+MJTile.name(other.discard)+'，'+
+    (q.distance?'有效进张':'未见胡张')+(diff>0?'多':'少')+' '+Math.abs(diff)+' 张。';
+ }
+ if(q.distance===0)return '打出后即可听牌。下方分列每种胡张自摸和接牌时可收的总分。';
+ if(q.pure)return '保留同一花色，有机会做清一色。下方的进张能让普通牌形更接近听牌。';
+ return '打出后还差 '+q.distance+' 步听牌。'+(q.outs.some(o=>o.win?.name==='三金倒')?'下次摸到白板即可三金倒。':'摸到下方任一种牌，就能离听牌更近一步。');
+}
+function mjCoachTop(q,s,rows,index){
+ const a=q.action;
+ const faces=mjOpeningWin(a.report)?[]:a.kind==='pass'?[s.last.tile]:a.name?a.kind==='dao'?Array(a.name==='三金倒'?3:4).fill(MJ_WHITE):[a.report.winning]:
+  a.tiles||(['an','bu'].includes(a.kind)?Array(4).fill(a.tile):[a.tile]);
+ const status=a.name?'现在胡牌':a.kind==='declare'?'闲金可收':mjProgress(q);
+ const count=q.income!=null?q.income+' 分':q.outs.length+' 种 · '+q.live+' 张';
+ const tiles=faces.length?'<div class="mjPlanTiles">'+mjSet(faces)+'</div>':'';
+ return '<div class="mjCoachTop">'+tiles+'<div class="mjPlanTitle">'+
+    '<div><small>'+(index?'备选':'建议')+'</small><strong>'+mjPlanLabel(a)+'</strong></div>'+
+    '<p>'+mjCoachText(q,s,rows)+'</p></div><div class="mjPlanCount"><span>'+status+'</span><b>'+count+'</b></div></div>';
+}
+function mjCoachOuts(q){
+ const ready=q.distance===0||q.lastDraw;
+ if(ready&&q.live){
+   const cards=q.outs.map(o=>'<div><i>'+mjFace(o.tile)+'</i><div><b>'+MJTile.name(o.tile)+' × '+o.n+'</b>'+
+     '<span>'+(o.win.name.endsWith('倒')?o.win.name:'自摸')+' '+o.win.self+(q.lastDraw?'':'　接牌 '+(o.win.claim||'—'))+'</span></div></div>').join('');
+   return '<div class="mjWaits"><h3>胡张与分值<small>每种牌的未见张数和胡牌总收入，含连庄分</small></h3>'+
+      '<div class="mjReadyGrid">'+cards+'</div></div>';
+ }
+ const list=q.outs.map(o=>'<div title="'+MJTile.name(o.tile)+'，未见 '+o.n+' 张'+(o.win?'，自摸可收 '+o.win.self+' 分':'')+'"><i>'+
+    mjFace(o.tile)+'</i><b>× '+o.n+'</b></div>').join('');
+ return '<div class="mjWaits"><h3>'+(ready?'自摸胡张':'有效进张')+'<small>每种牌下方为尚未见到的张数</small></h3>'+
+   (list?'<div class="mjWaitGrid">'+list+'</div>':'<p>已没有未见的有效进张。</p>')+'</div>';
+}
+function mjCoachCompare(rows,index){
+ const head=['打法','接着打出','听牌进度','未见进张','出牌风险'];
+ return '<div class="mjPlanList"><div>'+head.map(h=>'<span>'+h+'</span>').join('')+'<span></span></div>'+
+   rows.map((q,i)=>{
+     const a=q.action,follow=['chi','peng'].includes(a.kind)?MJTile.name(q.discard):'—';
+     const risk=q.discard===null?'—':q.risk>=2?'较高':q.risk>=1?'中等':'较低';
+     return button('mjcompare:'+i,'<b>'+mjPlanLabel(a)+(i?'':' <em>建议</em>')+'</b><span>'+follow+'</span><span>'+mjProgress(q)+
+       '</span><strong>'+q.live+' 张</strong><span>'+risk+'</span>'+icon('chev'),index===i?'current':'');
+   }).join('')+'</div>';
+}
+function mjCoachWins(rows){
+ const shown=rows.filter((r,i)=>r.action.kind!=='declare'||i===rows.findIndex(v=>v.action.kind==='declare'));
+ return '<div class="mjCoachWins"><h3>胡牌选择<small>包含本局连庄加分</small></h3>'+
+   shown.map(q=>'<div><b>'+mjPlanLabel(q.action)+'</b><span>'+(q.action.kind==='declare'?'下次正常摸牌时现开':'本次即可结算')+
+     '</span><strong>共收 '+q.income+' 分</strong></div>').join('')+'</div>';
+}
+function mjCoachPane({rows,index},page){
+ const s=mj.table,q=rows[index],finish=q.income!=null;
+ const context='第 '+s.round+' 局　/　余牌 '+s.wall.length+' 张　/　'+(s.stage==='claim'?
+   mjSeatLabel(s.last.p)+'打出'+MJTile.name(s.last.tile):s.stage==='initial'?'起手':'我的回合');
+ const nav=finish?'':'<div class="tabs">'+[q.lastDraw?'末张明细':q.distance===0?'听牌明细':'进张明细','打法对比'].map((label,k)=>
+   button('tab:'+k,label,page===k?'active':'',label,'aria-pressed="'+(page===k)+'"')).join('')+'</div>';
+ const body=finish?mjCoachWins(rows):page?mjCoachCompare(rows,index):mjCoachOuts(q);
+ const tip=finish?'建议不会替你胡牌，回到牌桌后自行选择。':page?'点一行看进张。风险依据牌河和公开的吃碰杠估计。':'未见张数包括其他人的暗牌和牌墙中的牌。';
+ return pane('电脑建议',context,mjCoachTop(q,s,rows,index)+nav+
+   '<div class="scrollbody mjCoachBody" id="scrollbody">'+body+'</div>'+
+   '<div class="panelfoot"><small>'+tip+'</small>'+
+   (q.action.kind==='discard'?button('backpanel','返回牌桌','plain')+button('mjraise','选中此牌','yellow'):
+     button('backpanel','返回牌桌','yellow'))+'</div>','mjCoach');
+};
+'use strict';
+// One visual transaction per accepted move. The engine may emit more than
+// one event (kong + replacement, last draw + washout). No replayed move
+// calls this renderer. All geometry is in the board's unrotated coordinates.
+const MJMotion=(()=>{
+ const angle=[0,90,180,-90],unit=60;
+ const slow=()=>[1.2,1,.7][mj.speed];
+ const enabled=()=>mj.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!!Element.prototype.animate;
+ const ease='cubic-bezier(.2,.72,.24,1)';
+ let layer=null,timers=[],actors=[],curtain=false;
+ function stop(silence=false){
+   for(const id of timers)clearTimeout(id);
+   for(const a of actors)a.cancel();
+   timers=[];actors=[];
+   layer?.remove();layer=null;
+   if(curtain){panels.classList.remove('mjCurtain');curtain=false}
+   if(silence)MJAudio.stop();
+ }
+ function later(ms,fn){
+   if(ms<=0){fn();return}
+   timers.push(setTimeout(fn,ms));
+ }
+ function tween(el,keys,duration,delay=0,easing=ease,fill='both'){
+   if(!el)return;
+   const a=el.animate(keys,{duration,delay,fill,easing});
+   actors.push(a);
+   return a;
+ }
+ // The flying tile and its landing slot share the animation clock. A late JS
+ // timer must not reveal a second copy while the first one is still in flight.
+ function hold(el,until,leave=null){
+   if(!el)return;
+   actors.push(el.animate([{opacity:0},{opacity:0}],{duration:until,fill:'backwards'}));
+   if(leave!==null)actors.push(el.animate([{opacity:0},{opacity:0}],{delay:leave,duration:1,fill:'forwards'}));
+ }
+ function add(cls,html='',parent=layer){
+   const el=document.createElement('div');
+   el.className=cls;el.innerHTML=html;parent.appendChild(el);return el;
+ }
+ function box(el,p=0){
+   if(!el)return null;
+   const r=el.getBoundingClientRect();
+   const {x,y}=BrowserUI.pointer({clientX:r.left+r.width/2,clientY:r.top+r.height/2},frame);
+   const sideways=document.documentElement.classList.contains('sideways');
+   return {x,y,w:((!!(p%2)!==sideways)?r.height:r.width)/zoom,a:angle[p]};
+ }
+ const rack=p=>Array.from(scene.querySelectorAll(p?'.mjRack'+p+'>i':'.mjHand>.mjPiece'));
+ const melds=p=>Array.from(scene.querySelectorAll((p?'.mjRack'+p:'.mjHand')+'>.mjMeld'));
+ function capture(s,key){
+   if(!enabled())return null;
+   const bySeat=angle.map((_,p)=>rack(p).map(el=>box(el,p)));
+   const last=s.last&&box(scene.querySelector('.mjRiver i.latest'),s.last.p);
+   const oldPung=key.startsWith('bu-')?s.melds[s.turn].findIndex(m=>m.kind==='peng'&&m.tile===+key.slice(3)):-1;
+   const pung=oldPung>=0?Array.from(melds(s.turn)[oldPung].querySelectorAll('i'),el=>box(el,s.turn)):[];
+   return {bySeat,last,oldPung,pung,hand:s.hands[0].slice(),index:Number(key.split('-')[1])};
+ }
+ function move(v,tilt=0,flip=0){
+   return 'translate3d('+v.x+'px,'+v.y+'px,0) translate(-50%,-50%) perspective(480px) rotate('+v.a+'deg) rotateX('+tilt+'deg) rotateY('+flip+'deg) scale('+v.w/unit+')';
+ }
+ // Raise the tile in an arc. Only a tile becoming public or drawn by
+ // the local seat turns over. Opponents' draws and concealed kongs use backs.
+ function fly(id,from,to,delay,duration,mode,flip=false,mark=false){
+   const face=id==null?MJTile.back():mjFace(id);
+   const el=add('mjFlight '+mode+(mark?' claimed':''),'<i>'+face+'</i>'+(flip?'<i>'+MJTile.back()+'</i>':''));
+   const flourish=mode==='release',faceUp=flip?180:0;
+   const middle={x:(from.x+to.x)/2,y:(from.y+to.y)/2-Math.min(32,from.y*.2),
+      w:flourish?62:Math.max(from.w,to.w)*1.12,a:flourish?0:(from.a+to.a)/2};
+   const track=[
+     {offset:0,transform:move(from,0,faceUp),opacity:mode==='place'?1:0},
+     {offset:.045,transform:move(from,-6,faceUp),opacity:1},
+     {offset:.39,transform:move(middle,-14,flip?62:0),opacity:1},
+     {offset:.78,transform:move({...to,y:to.y-8,w:to.w*1.08},7),opacity:1},
+     {offset:.90,transform:move(to),opacity:1},
+     {offset:.95,transform:move({...to,y:to.y-2}),opacity:1},
+     {offset:.999,transform:move(to),opacity:1},
+     {offset:1,transform:move(to),opacity:0}
+   ];
+   // The group is already face up. Transfer it at full opacity on the
+   // very frame the display slot disappears, with no second fade-in.
+   if(mode==='place')el.style.opacity='0';
+   const a=tween(el,track,duration,delay,'linear',mode==='place'?'forwards':'both');
+   a.onfinish=()=>el.remove();
+   return el;
+ }
+ function glint(point,delay,pace,big=false){
+   const origin=add('mjShine');
+   origin.style.left=point.x+'px';origin.style.top=point.y+'px';
+   const ring=add('mjRing','',origin);
+   tween(ring,[{opacity:0,transform:'scale(.35)'},{opacity:.9,offset:.22},{opacity:0,transform:'scale('+(big?3.3:1.8)+')'}],310*pace,delay);
+   const n=big?18:7;
+   for(let i=0;i<n;i++){
+     const dot=add('mjGlimmer','',origin),dir=(i*360/n+17);
+     const r=(big?92:44)*(1+(i%4)*.16);
+     const t=x=>'rotate('+dir+'deg) translateX('+x+'px)';
+     tween(dot,[{transform:t(14),opacity:0},{offset:.2,opacity:1},{transform:t(r),opacity:0}],(240+(i%4)*30)*pace,delay);
+   }
+ }
+ function slot(snap,p,t,used){
+   const old=snap.bySeat[p];
+   const i=p?old.length-1-used.size:snap.hand.findIndex((v,j)=>v===t&&!used.has(j));
+   used.add(i);
+   return old[i]||old.at(-1);
+ }
+ function shiftHand(s,snap,used,pace){
+   const items=rack(0);
+   items.forEach((el,i)=>{
+     if(s.drawn&&s.turn===0&&i===items.length-1)return;
+     const id=s.hands[0][i],j=snap.hand.findIndex((v,k)=>v===id&&!used.has(k));
+     if(j<0)return;
+     used.add(j);
+     const prev=snap.bySeat[0][j],dest=box(el);
+     const dx=prev.x-dest.x;
+     if(Math.abs(dx)<1)return;
+     // A newly drawn tile slides above the sorted hand, then slots in.
+     const long=Math.abs(dx)>dest.w*1.35;
+     tween(el,[{translate:dx+'px 0'},{translate:(dx*.68)+'px '+(long?-23:0)+'px',offset:.38},{translate:'0 0'}],(long?290:180)*pace,30*pace);
+   });
+ }
+ function deal(evt,s,snap,pace,start){
+   const p=evt.p,target=rack(p).at(-1),end=box(target,p);
+   if(!end)return 0;
+   const extra=evt.kind==='supplement',d=(extra?340:312)*pace;
+   const hub=box(scene.querySelector('.mjHub'));
+   const origin={x:hub.x+[40,-62,36,62][p]*(extra?-1:1),y:hub.y+[45,36,-44,-34][p],w:27,a:angle[p]};
+   hold(target,start+d);
+   fly(p?null:evt.tile,origin,end,start,d,'receive',!p);
+   tween(target,[{filter:'brightness(1.45)'},{filter:'brightness(1)'}],200*pace,start+d);
+   later(start+Math.round(d*.73),()=>MJAudio.play(evt,mj.last[p],pace));
+   return start+d+45*pace;
+ }
+ function discard(evt,s,snap,pace){
+   const p=evt.p,src=p?snap.bySeat[p].at(-1):snap.bySeat[p][snap.index];
+   const dest=scene.querySelector('.mjRiver i.latest'),end=box(dest,p);
+   const d=348*pace;
+   if(!p)shiftHand(s,snap,new Set([snap.index]),pace);
+   if(src&&end){
+     hold(dest,d);
+     fly(evt.tile,src,end,0,d,'release',!!p);
+     glint(end,d*.85,pace);
+   }
+   later(d*.82,()=>MJAudio.play(evt,mj.last[p],pace));
+   if(evt.kind==='declare')return badge(evt,pace,[MJ_WHITE],d*.65).end;
+   return d+65*pace;
+ }
+ function badge(evt,pace,tiles,delay=0,claimed=-1){
+   const id=mj.last[evt.p],name=mjLabels[evt.kind],n=tiles.length;
+   const actor=portrait(id)+'<div class="mjCallName"><small>'+mjSeatLabel(evt.p)+'　'+esc(roleName(id))+'</small><strong>'+name+'</strong></div>';
+   const strip=add('mjCall '+evt.kind,'<div class="mjCallPlate">'+actor+'<div class="mjFocus">'+
+      tiles.map((t,i)=>'<i'+(i===claimed?' class="claimed"':'')+'>'+(t==null?MJTile.back():mjFace(t))+'</i>').join('')+'</div></div>');
+   const slots=Array.from(strip.querySelectorAll('.mjFocus i'));
+   const centers=slots.map(el=>box(el));
+   const end=delay+(n===4?845:762)*pace;
+   tween(strip,[{opacity:0},{opacity:1,offset:.16},{opacity:1,offset:.84},{opacity:0}],end-delay,delay,'linear');
+   tween(strip.querySelector('.mjCallPlate'),[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],174*pace,delay);
+   tween(strip.querySelector('strong'),[{transform:'scale(1.75) translateX(12px)',opacity:0},{transform:'scale(.95)',opacity:1,offset:.76},{transform:'none',opacity:1}],216*pace,delay+32*pace);
+   return {slots,centers,end};
+ }
+ function claim(evt,s,snap,pace){
+   const p=evt.p,hidden=p!==0&&evt.kind==='an',added=evt.kind==='bu';
+   const el=added?melds(p)[snap.oldPung]:melds(p).at(-1);
+   const taken=['gang','chi','peng'].includes(evt.kind);
+   const tiles=hidden?Array(4).fill(null):evt.tiles||Array(4).fill(evt.tile);
+   const idx=taken?tiles.indexOf(evt.tile):added?3:-1;
+   const {slots,centers,end}=badge(evt,pace,tiles,0,idx);
+   const used=new Set(),dest=Array.from(el.querySelectorAll('i'),t=>box(t,p));
+   hold(el,end-20*pace);
+   tiles.forEach((t,i)=>{
+     const start=added&&i<3?snap.pung[i]:taken&&i===idx?snap.last:slot(snap,p,t,used);
+     const delay=i*23*pace,d=225*pace;
+     const leave=end-(214-i*12)*pace;
+     hold(slots[i],delay+d,leave);
+     if(start)fly(t,start,centers[i],delay,d,'collect',!!p&&!hidden&&!(taken&&i===idx)&&!(added&&i<3),i===idx);
+     fly(t,centers[i],dest[i],leave,end-leave-20*pace,'place');
+   });
+   if(!p)shiftHand(s,snap,used,pace);
+   glint(centers[Math.max(0,idx)],186*pace,pace,tiles.length===4);
+   later(145*pace,()=>MJAudio.play(evt,mj.last[p],pace));
+   return end;
+ }
+ function finish(evt,s,pace,delay){
+   const win=evt.kind==='win',p=evt.p,id=win?mj.last[p]:null;
+   const d=win?Math.max(1480,2040*pace):920*pace;
+   const sheet=add('mjFinale'+(win?'':' wash'));
+   curtain=true;panels.classList.add('mjCurtain');
+   const skip=()=>stop(false);
+   sheet.addEventListener('click',e=>{e.stopPropagation();skip()});
+   if(win){
+     const name=esc(roleName(id)),mark=bombMarks[id],bill=s.settlement;
+     const tile=s.breakdown.winning,dao=s.result.source==='dao';
+     const opening=mjOpeningWin(s.breakdown);
+     const origin={discard:mjSeatLabel(evt.from)+'点炮',self:opening?'庄家起手':'自摸',xian:'闲金现开',dao:'直接倒牌'}[s.result.source];
+     const tiles=dao?Array(s.breakdown.gold).fill(MJ_WHITE):opening?[]:[tile];
+     const pic=portraits[id]?.pic;
+     const where=mjSeatLabel(p)+(s.dealer===p?' · 庄':'');
+     const card=add('mjVictory','<div class="mjVictorArt"><img alt="" class="'+(pic?'userPic':'')+'" src="'+esc(pic||WebAssets.url('cut'+id+'.webp'))+'"></div>'+
+       '<div class="mjWinEdge"></div><div class="mjWinner">'+svg(mark.path,'0 0 48 48','mjVictorMark')+'<b>'+name+'</b><small>'+where+'</small></div>'+
+       '<div class="mjWinInfo"><div class="mjWinLine">'+esc(roles[id].code)+'<i></i>'+origin+'</div>'+
+       '<div class="mjWinTitle"><strong>'+s.result.name+'</strong><span>'+mjSet(tiles)+'</span></div>'+
+       '<div class="mjWinScore"><span>本局净分</span><b>'+signed(bill.net[p])+'</b></div></div><div class="mjSlash"></div>',sheet);
+     card.style.setProperty('--light',mark.light);
+     card.style.setProperty('--shade',mark.shade);
+     const travel=[{transform:'translateX(-12%) scale(1.14)'},{transform:'translateX(-2%) scale(1.03)',offset:.21},{transform:'translateX(2%) scale(1.05)'}];
+     tween(card.querySelector('.mjVictorArt'),travel,d,delay,'cubic-bezier(.18,.65,.23,1)');
+     tween(card,[{clipPath:'inset(49% 100% 49% 0)'},{clipPath:'inset(40% 0 40% 0)',offset:.31},{clipPath:'inset(0 0 0 0)'}],d*.18,delay);
+     tween(card.querySelector('.mjWinInfo'),[{opacity:0,transform:'translateX(65px)'},{opacity:1,transform:'none'}],d*.17,delay+d*.09);
+     tween(card.querySelector('.mjWinner'),[{opacity:0,transform:'translateX(-70px)'},{opacity:1,transform:'none'}],d*.15,delay+d*.14);
+     tween(card.querySelector('.mjSlash'),[{transform:'translateX(-120%) skewX(-28deg)'},{transform:'translateX(800%) skewX(-28deg)'}],d*.37,delay+d*.1);
+     const fan=card.querySelectorAll('.mjWinTitle i');
+     fan.forEach((e,i)=>tween(e,[{opacity:0,transform:'translateY(-22px) rotateY(84deg)'},{opacity:1,transform:'translateY(3px)',offset:.84},{opacity:1,transform:'none'}],d*.17,delay+d*(.14+i*.028)));
+     glint({x:W*.84,y:H*.48},delay+d*.24,1,true);
+   }else{
+     add('mjWashLine','<strong>流局</strong><span>'+s.result.name+'　·　下局连庄</span>',sheet);
+   }
+   const skipBtn=document.createElement('button');skipBtn.className='mjSkip';skipBtn.textContent='查看结算　›';sheet.appendChild(skipBtn);
+   tween(sheet,[{opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.88},{opacity:0}],d,delay,'linear');
+   later(delay+d*.095,()=>MJAudio.play({...evt,source:s.result.source},id,pace));
+   return delay+d;
+ }
+ function play(s,events,snap){
+   if(!events.length)return 0;
+   stop();
+   const pace=slow();
+   if(!snap||!enabled()){
+     for(const e of events)MJAudio.play({...e,source:s.result?.source},mj.last[e.p],pace);
+     return 0;
+   }
+   layer=document.createElement('div');layer.className='mjMotion';effects.appendChild(layer);
+   let end=0;
+   for(const e of events){
+     const type=e.kind;
+     layer.dataset.action=(layer.dataset.action?layer.dataset.action+' ':'')+type;
+     if(type==='draw'||type==='supplement')end=deal(e,s,snap,pace,end);
+     else if(type==='discard'||type==='declare')end=discard(e,s,snap,pace);
+     else if(type==='win'||type==='drawn')end=finish(e,s,pace,end);
+     else end=claim(e,s,snap,pace);
+   }
+   later(end+22,()=>stop());
+   return end;
+ }
+ return {capture,play,stop,showing:()=>curtain};
+})();;
+'use strict';
+// Dual-mode entry points. The existing three-seat deal stays parked in g.
+const mjSymbol=()=>'<i class="mjSymbol">'+MJTile.face(18)+'</i>';
+function modeSwitch(){
+ const tab=(mode,label,iconName,on)=>button('switchgame:'+mode,(mode==='mj'?mjSymbol():icon(iconName))+label,'gameTab'+(on?' selected':''),label,'aria-pressed="'+on+'"');
+ return '<div class="gameTabs" role="group" aria-label="切换游戏">'+
+  tab('ddz','斗地主','cards',!mj.mode)+tab('mj','麻将','mj',mj.mode)+'</div>';
+}
+function switchGame(toMahjong){
+ if(mj.mode===toMahjong&&active==='home')return;
+ mj.mode=toMahjong;castGridCache=null;notify.hidden=true;
+ returnHome();
+ scene.querySelector('.wordmark').classList.add('switchIn');
+}
+function mahjongHome(){
+ return '<div class="wordmark"><div class="logoink">麻将</div><div class="logoedge"></div>'+
+   '<div class="mjFan">'+[9,18,4].map(id=>'<i>'+MJTile.face(id)+'</i>').join('')+'</div></div>'+
+   '<div class="underlogo"><b>六七牌社</b><span>MAHJONG</span><em></em></div>'+
+   '<div class="homestart">'+button('start','<span>'+(mj.table?(mj.table.result?'本局结果':'继续对局'):'开始对局')+'</span>'+icon('go'),'yellow start')+
+   button('mjreference','<i>'+MJTile.face(MJ_WHITE)+'</i><b>白板为金</b><em>规则与分值</em>'+icon('chev'),'tinyline mjRuleLink','白板为金，查看规则与分值')+'</div>'+
+   '<div class="homelinks resuming">'+button('roster',icon('people')+'选择干员','paper')+
+   button('mjrecords',icon('stats')+'积分','paper','麻将积分')+
+   (mj.table?button('mjquick',icon('refresh')+'新桌','paper'):button('mjquick',icon('play')+'入桌','paper','快速入桌'))+'</div>';
+}
+function mahjongCard(){
+ return button('mjgallery','<span class="mjMark">'+mjSymbol()+'</span>'+
+    '<span><b>四人麻将</b><small>累计净分 '+signed(MJRecord.totals(mj).net)+'</small></span><em>牌面图鉴</em>'+icon('chev'),'mjAbout','查看全部麻将牌面');
+}
+function mjSampleSeat(){return active==='mahjong'&&mj.last?mj.last[0]:mj.lineup[0]}
+function mahjongSettings(){
+ const choices=(key,items,value)=>'<div class="choicegroup">'+items.map((label,i)=>button(key+i,label,value===i?'on':'',label,'aria-pressed="'+(value===i)+'"')).join('')+'</div>';
+ const row=(name,body)=>'<div class="setting"><b>'+name+'</b>'+body+'</div>';
+ const sample=[['draw','摸牌'],['discard','出牌'],['chi','吃'],['peng','碰'],['gang','杠'],['win','胡牌']];
+ const preview='<div class="mjPreview"><div><b>动作试听　·　'+esc(roleName(mjSampleSeat()))+'</b><small>吃碰、杠与胡牌配有干员语音</small></div>'+
+   '<div class="mjSounds">'+sample.map(([kind,name])=>button('mjlisten:'+kind,icon('sound')+name,'','试听'+name,
+    !prefs.sound&&(!prefs.voice||!MJAudio.voiceType(kind))?'disabled':'')).join('')+'</div></div>';
+ return pane('麻将设置','声音与演出','<div class="mjPrefs">'+
+   row('电脑出牌速度',choices('mjspeed:',['慢速','标准','快速'],mj.speed))+
+   row('对局动画',button('mjanimate','<i></i>','switch '+(mj.animate?'on':''),'对局动画','aria-pressed="'+mj.animate+'"'))+
+   BrowserUI.extraSetting()+switcher('sound','游戏音效')+switcher('music','背景音乐')+switcher('voice','干员语音')+
+   row('语音音量',choices('set:voiceLevel-',['低','中','高'],prefs.voiceLevel))+preview+
+   '</div><div class="panelfoot">'+button('help',icon('help')+'麻将玩法','plain')+
+   '<small>'+(matchMedia('(prefers-reduced-motion: reduce)').matches?'系统已开启减少动态效果':'点胡牌演出可直接查看结算')+'</small>'+
+   button('backpanel','完成','yellow')+'</div>','mjBox mjControls');
+}
+function mahjongPause(){
+ return pane('暂停对局','MAHJONG','<div class="pausedbuttons">'+
+   button('backpanel',icon('play')+'继续对局','yellow')+
+   button('home',icon('home')+'保存并返回大厅','plain')+
+   button('switchgame:ddz',icon('swap')+'保存并切换至斗地主','plain')+
+   button('resetmatch',icon('people')+'重新选择干员','plain')+'</div>','compact');
+}
+function mahjongHelp(){
+ const rows=[
+   ['四人入座','在选角页点击座位，可分别指定上家、对家和下家。保留「随机」会从其余干员中选取。'],
+   ['摸牌与出牌','系统自动摸牌。点选手牌，再点一次、向上滑或按「打出」。键盘用左右键选牌，回车打出。点桌面空白取消选择。'],
+   ['吃碰杠胡','出现可响应的牌时，点对应按钮或「过」。吃牌有多种组合时可选一组。暗杠、补杠后自动从牌尾补牌。'],
+   ['电脑建议','轮到你时点右上角「建议」或按空格。可比较不同打法的进张、听牌和出牌风险。点「选中此牌」只会把牌抬起。托管使用同一套判断。'],
+   ['白板为金','白板不可吃碰，可杠或用于胡牌。可以闲金时，点「闲金」选择打出与白板配对的牌，等到下次摸牌再现开。'],
+   ['查看判定','可以胡牌时，点桌面下方的「看拆牌」。胡牌后可从结果页查看「胡牌解析」。点不同番型能切换拆法，分值只取最高一项。'],
+   ['积分结算','点「结算明细」查看胡牌、连庄、未胡互算和每笔收付。流局全桌零分。大厅「积分」保留跨桌累计和最近 20 局。'],
+   ['声音与动画','设置里可以试听摸打和吃碰杠胡，调整干员语音音量，也可以单独关闭对局动画。胡牌演出期间轻点画面可直接查看结算。'],
+   ['继续对局','左上角可查牌谱和本桌积分，右上角可托管或调速。点「下一局」沿用阵容和本桌积分。开新桌时四家从零开始，个人累计保留。']
+ ];
+ return pane('麻将玩法','MAHJONG','<div class="scrollbody helpbody" id="scrollbody">'+
+   rows.map(([h,p])=>'<article><h3>'+h+'</h3><p>'+p+'</p></article>').join('')+
+   '</div><div class="panelfoot">'+button('mjreference',icon('rules')+'规则与分值','dark')+button('mjgallery',mjSymbol()+'牌面图鉴','plain')+
+   button('backpanel','知道了','yellow')+'</div>','helpbox');
+}
+function mahjongGallery(){
+ const tile=id=>'<span class="mjSpec"><i>'+(id<0?MJTile.back():MJTile.face(id))+
+   '</i>'+(id<0?'牌背':MJTile.name(id))+'</span>';
+ const lines=['万','条','筒'].map((s,k)=>'<div><b>'+s+'</b>'+Array.from({length:9},(_,i)=>tile(9*k+i)).join('')+'</div>');
+ return pane('牌面图鉴','28 种牌面  /  112 张','<div class="mjGallery">'+lines.join('')+
+   '<div><b>白</b>'+tile(MJ_WHITE)+'<span class="mjSpecGap"></span>'+tile(-1)+
+   '<p>每种牌面各四张，白板固定为金。<br>白板可杠，不能吃碰。胡牌时可以代牌。</p></div></div>','mjCatalogue');
+}
+const mjLabels={chi:'吃',peng:'碰',gang:'明杠',bu:'补杠',an:'暗杠',declare:'闲金',pass:'过',discard:'打出',draw:'摸牌',supplement:'补牌'};
+const mjSeatLabel=p=>p===0?'我':mahjongSeatNames[p];
+const mjFace=MJTile.face;
+const mjSet=ids=>ids.map(id=>'<i>'+mjFace(id)+'</i>').join('');
+function mjSeed(){return (Math.random()*0x100000000)>>>0}
+function startMahjong(replace=false){
+ if(mj.table&&!mj.table.result&&!replace)return open('mjreplace');
+ MJRecord.replace(mj,MJGame.deal(mjSeed()),Seats.resolve(mj.lineup,Math.random,4));
+ mj.recent=Seats.recent(mj.last[0],mj.recent);
+ resumeMahjong();
+}
+let mjSelected=-1,mjGesture=null;
+function resumeMahjong(){
+ cancelAll();dismiss(false);notify.hidden=true;
+ active='mahjong';motion='';auto=false;castGridCache=null;
+ frame.classList.remove('paused');effects.innerHTML='';
+ mjSelected=-1;mjGesture=null;save();drawMahjong();MJAudio.init();
+ for(const id of mj.last){
+   const img=new Image();img.src=portraits[id]?.pic||WebAssets.url('cut'+id+'.webp');
+   img.decode?.().catch(()=>{});
+ }
+ if(mj.table.result)open('mjresult');else mjSchedule();
+}
+function mjSchedule(minDelay=0){
+ const s=mj.table;
+ setTimer(0,null);
+ if(active!=='mahjong'||s.result||!auto&&s.turn===0&&s.stage!=='draw')return;
+ const rev=s.moves.length,delay=s.stage==='draw'?470:s.stage==='claim'?530:840;
+ setTimer(Math.max(minDelay,(delay+(rev===0?430:0))*[1.6,1,.42][mj.speed]),()=>{
+   if(active!=='mahjong'||s!==mj.table||s.moves.length!==rev)return;
+   const a=s.stage==='draw'?{kind:'draw'}:MJBot.pick(s.hands[s.turn],MJGame.options(s),MJBot.view(s));
+   mjMove(MJGame.code(a));
+ });
+}
+function mjMove(key){
+ const s=mj.table,n=s.events.length;
+ const snap=MJMotion.capture(s,key);
+ if(!MJGame.apply(s,key))return;
+ if(panel)dismiss();
+ mjSelected=-1;mjGesture=null;
+ if(s.result)auto=false;
+ // Persist the accepted move before any cosmetic work. A restored table
+ // never replays the transition or pays the winner a second time.
+ save();drawMahjong();
+ if(s.result)open('mjresult');
+ const end=MJMotion.play(s,s.events.slice(n),snap);
+ if(!s.result)mjSchedule(end);
+}
+function mjSeat(p){
+ const s=mj.table,id=mj.last[p],on=!s.result&&s.turn===p;
+ return '<section class="mjSeat mjSeat'+p+(on?' moving':'')+'">'+
+  '<div class="mjPortrait">'+portrait(id)+(s.waiting[p]?'<em>闲金</em>':'')+'</div>'+
+  '<div class="mjName"><span>'+(s.dealer===p?'<strong>庄</strong>':'')+mjSeatLabel(p)+
+  '</span><b>'+esc(roleName(id))+'</b></div></section>';
+}
+function mjMeld(m,reveal){
+ const content=m.kind==='an'&&!reveal?('<i>'+MJTile.back()+'</i>').repeat(4):mjSet(m.tiles);
+ const txt=mjLabels[m.kind]+(m.kind==='an'&&!reveal?'':' '+m.tiles.map(MJTile.name).join(' '));
+ return '<div class="mjMeld" title="'+txt+'"><b>'+({gang:'杠',an:'暗',bu:'补'}[m.kind]||mjLabels[m.kind])+'</b>'+content+'</div>';
+}
+function mjRack(p){
+ const s=mj.table,h=s.hands[p],melds=s.melds[p],total=h.length+melds.reduce((n,m)=>n+m.tiles.length,0);
+ const width=Math.min(p===2?23:19,((p===2?428:308)-melds.length*10)/total-1.5);
+ return '<div class="mjRack mjRack'+p+'" style="--back:'+width+'px" aria-label="'+mjSeatLabel(p)+'手牌 '+h.length+' 张">'+
+  ('<i>'+MJTile.back()+'</i>').repeat(h.length)+melds.map(m=>mjMeld(m,!!s.result)).join('')+'</div>';
+}
+function mjRiver(p,tiles){
+ if(!tiles.length)return '';
+ const count=tiles.length,cols=count<=10?Math.min(count,5):count<=14?Math.ceil(count/2):Math.ceil(count/3);
+ const topLimit=p===2&&mj.table.melds[p].length&&count>5?(count>14?14:22):32;
+ const size=Math.min(topLimit,count<=5?32:count<=10?28:count<=14?24:17,Math.floor(182/cols-2));
+ const last=mj.table.last;
+ return '<div class="mjRiver mjRiver'+p+'" style="--cols:'+cols+';--river:'+size+'px" aria-label="'+mjSeatLabel(p)+'弃牌">'+tiles.map((id,i)=>
+   '<i title="'+MJTile.name(id)+'" class="'+(last?.p===p&&i===count-1?'latest':'')+'">'+mjFace(id)+'</i>').join('')+'</div>';
+}
+function mjHub(s){
+ return '<div class="mjHub">'+button('mjreference',
+   '<span class="mjGold"><i>'+MJTile.face(MJ_WHITE)+'</i>金牌</span><span class="mjLeft"><strong>'+s.wall.length+'</strong>余牌</span>'+
+   (s.result?'':'<i class="mjDirection d'+s.turn+'"></i>'),'mjDisplay','白板为金，余牌'+s.wall.length+'张，查看规则与分值')+'</div>';
+}
+function mjHand(s){
+ const draw=s.turn===0&&s.drawn&&s.stage==='discard';
+ return '<div class="mjHand" role="group" aria-label="我的手牌">'+s.melds[0].map(m=>mjMeld(m,true)).join('')+
+ s.hands[0].map((id,i)=>{
+   const chosen=i===mjSelected,fresh=draw&&i===s.hands[0].length-1;
+   return button('mjpick:'+i,mjFace(id),'mjPiece'+(chosen?' raised':'')+(fresh?' mjFresh':''),
+     (fresh?'新摸入的':'')+MJTile.name(id)+(id===MJ_WHITE?'，金牌':''),'aria-pressed="'+chosen+'"'+(canDiscard(s)?'':' disabled'));
+ }).join('')+'</div>';
+}
+function canDiscard(s){return !auto&&s.turn===0&&s.stage==='discard'&&s.wall.length>14}
+function mjActions(s,choices){
+ if(s.result)return button('mjresult','本局结果','mjTool')+button('mjnext','下一局'+icon('go'),'mjSubmit');
+ if(auto)return button('mjauto',icon('auto')+'取消托管','mjSubmit');
+ if(s.turn!==0||s.stage==='draw')return '';
+ const opts=choices.filter(a=>a.kind!=='discard');
+ const groups=new Set(opts.map(a=>a.kind));
+ let html='';
+ for(const k of ['pass','chi','peng','gang','an','bu','declare','dao','hu','xian']){
+   if(!groups.has(k))continue;
+   const list=opts.filter(o=>o.kind===k),a=list[0];
+   const label=a.name?(k==='hu'&&!['自摸','平胡'].includes(a.name)?'胡 · '+a.name:a.name):mjLabels[k];
+   const choose=list.length>1||k==='declare';
+   html+=button(choose?'mjgroup:'+k:'mjmove:'+MJGame.code(a),label+(list.length>1?' '+list.length:''),a.name?'mjWin':k==='pass'?'mjTool':'mjClaim');
+ }
+ if(canDiscard(s))html+=button('mjout','打出'+(mjSelected>=0?' · '+MJTile.name(s.hands[0][mjSelected]):''),'mjSubmit','打出选中的牌',mjSelected<0?'disabled':'');
+ return html;
+}
+function mjHint(s){
+ if(s.result)return s.result.who===null?'流局 · '+s.result.name:mjSeatLabel(s.result.who)+'胡牌 · '+s.result.name;
+ if(auto)return '托管中 · '+mjSeatLabel(s.turn)+'行动';
+ if(s.stage==='initial')return s.turn===0?'起手四金，可直接倒牌':'等待庄家出牌';
+ if(s.stage==='claim'&&s.last){
+   if(!s.turn&&s.offer.choices.some(a=>a.kind==='dao'))return '庄家已出首张，可三金倒';
+   return mjSeatLabel(s.last.p)+'打出 '+MJTile.name(s.last.tile)+(s.turn===0?'　请响应':'');
+ }
+ if(s.stage==='draw')return mjSeatLabel(s.turn)+'摸牌';
+ if(s.turn===0){
+   if(s.wall.length===14)return '最后一摸';
+   if(mjSelected>=0)return '再点一次打出 · 点空白取消';
+   if(s.waiting[0])return '已摸牌，可胡牌';
+   if(!s.discards)return '你是庄家，请打出第一张牌';
+   return s.drawn?'轮到你出牌':'已'+mjLabels[s.melds[0].at(-1).kind]+'，请出牌';
+ }
+ const last=s.events.slice(-2).find(e=>e.p===s.turn&&['chi','peng','gang','an','bu'].includes(e.kind));
+ return mjSeatLabel(s.turn)+(last?' · '+mjLabels[last.kind]+(last.kind==='an'?'':MJTile.name(last.tile)):'出牌中');
+}
+function drawMahjong(){
+ const s=mj.table,hand=Math.min(62,Math.floor((W-115)/17));
+ scene.className='mahjong';
+ scene.innerHTML='<main class="mjFelt" style="--piece:'+hand+'px;--lift:'+Math.round(hand*1.43+26)+'px;--hscale:'+Math.min(H/600,1.16)+'" data-do="mjsurface">'+
+   '<div class="mjInlay"></div><div class="mjReeds"></div><div class="mjReeds mjReedsR"></div>'+
+   '<header class="mjBar"><div>'+iconBtn('pause','pause','暂停对局','mjIcon')+
+   '<div class="mjTableTitle"><b>第 '+s.round+' 局</b>'+button('mjlog',icon('history')+'牌谱','mjView','本局牌谱')+
+   button('mjtable',icon('stats')+'积分','mjView','本桌积分')+
+   (s.streak?'<small>连庄 '+s.streak+'</small>':'')+'</div></div>'+
+   '<div>'+(mjCanAdvise(s)?button('mjcoach',icon('hint')+'建议','mjMode mjAdvice','电脑建议'):'')+
+   (s.result?'':button('mjauto',icon('auto')+(auto?'接管':'托管'),'mjMode'+(auto?' enabled':''),'托管','aria-pressed="'+auto+'"'))+
+   iconBtn('help','help','麻将玩法','mjIcon')+BrowserUI.fullButton('mjIcon')+iconBtn('settings','settings','设置','mjIcon')+'</div></header>'+
+   [0,1,2,3].map(mjSeat).join('')+[1,2,3].map(mjRack).join('')+
+   '<div class="mjCenter"><div class="mjCompass"></div>'+s.rivers.map((r,p)=>mjRiver(p,r)).join('')+mjHub(s)+'</div>'+
+   '<div class="mjRail"><div class="mjCue" aria-live="polite"></div><div class="mjActions"></div></div>'+mjHand(s)+'</main>';
+ updateMahjongPick(s);
+}
+function updateMahjongPick(s){
+ scene.querySelectorAll('.mjPiece').forEach((el,i)=>{
+   el.classList.toggle('raised',i===mjSelected);el.setAttribute('aria-pressed',i===mjSelected);
+ });
+ const cue=scene.querySelector('.mjCue');
+ const choices=mjCanAdvise(s)?MJGame.options(s):[];
+ const canView=choices.find(a=>a.report)?.report;
+ cue.textContent=mjHint(s);
+ if(canView){
+   const label=s.stage==='claim'&&canView.best.kind==='hu'?mjSeatLabel(s.last.p)+'打出'+MJTile.name(s.last.tile):
+      canView.best.kind==='dao'?'可'+canView.best.name:'可以胡牌';
+   cue.innerHTML=button('mjproof',label+'　看拆牌'+icon('chev'),'mjRead','看拆牌');
+ }
+ scene.querySelector('.mjActions').innerHTML=mjActions(s,choices);
+}
+function mahjongChoices(kind){
+ const opts=MJGame.options(mj.table).filter(a=>a.kind===kind);
+ const title=kind==='declare'?'闲金 · 选择要打出的牌':kind==='chi'?'选择吃牌组合':'选择'+mjLabels[kind]+'的牌';
+ const items=opts.map(a=>{
+   const tiles=a.tiles||(kind==='declare'?[MJ_WHITE,a.tile]:Array(4).fill(a.tile));
+   const label=kind==='declare'?'打出 '+MJTile.name(a.tile):tiles.map(MJTile.name).join(' ');
+   return button('mjmove:'+MJGame.code(a),'<span>'+tiles.map(id=>'<i class="'+(id===a.tile?'mark':'')+'">'+mjFace(id)+'</i>').join('')+'</span><b>'+label+'</b>');
+ }).join('');
+ const tip=kind==='declare'?'<p class="mjChoiceTip">选中后立即打出黄框里的牌，留下白板，等你下次摸牌时现开。</p>':'';
+ return pane(title,'第 '+mj.table.round+' 局',tip+'<div class="scrollbody mjChoose" id="scrollbody">'+items+'</div>'+
+   '<div class="panelfoot">'+button('backpanel','取消','plain')+'</div>','mjOptions');
+}
+function mahjongLog(){
+ const s=mj.table;
+ const list=s.events.map((e,i)=>{
+   const mine=e.p===0,hidden=!mine&&!s.result&&['draw','supplement','an'].includes(e.kind);
+   const name=e.kind==='drawn'?'流局':e.kind==='win'?'胡牌':mjLabels[e.kind];
+   const tiles=hidden||e.tile==null?[]:(e.tiles||[e.tile]);
+   return '<div class="mjEntry'+(mine?' mine':'')+'"><small>'+String(i+1).padStart(2,'0')+'</small><b>'+
+    (e.p===null?'本局':mjSeatLabel(e.p))+'</b><em>'+name+'</em><span>'+mjSet(tiles)+'</span>'+
+    '<strong>'+(e.name||tiles.map(MJTile.name).join(' '))+'</strong>'+
+    (e.from!=null&&e.p!==e.from?'<small>来自'+mjSeatLabel(e.from)+'</small>':'')+'</div>';
+ }).reverse().join('');
+ return pane('本局牌谱','第 '+s.round+' 局  /  '+mjSeatLabel(s.dealer)+'坐庄',
+   '<div class="scrollbody mjLog" id="scrollbody">'+list+'<p>开局发牌　庄家 17 张，闲家各 16 张，白板为金。</p></div>'+
+   '<div class="panelfoot">'+button('mjreference',icon('rules')+'规则与分值','dark')+button('backpanel','返回','yellow')+'</div>','mjReport');
+}
+// An opening win can score as a higher pattern, e.g. 三金金雀.
+// The extra tile in the opening deal was never drawn from the wall.
+function mjOpeningWin(r){
+ return r?.source==='self'&&r.first&&r.dealer&&r.best?.kind==='hu';
+}
+function mahjongResult(){
+ const s=mj.table,r=s.result,{who,name}=r,d=MJGame.dealerAfter(s);
+ const banner=who===null?'流局':mjSeatLabel(who)+'胡牌';
+ const via={self:mjOpeningWin(s.breakdown)?'庄家起手':'自摸',discard:mjSeatLabel(r.from)+'点炮',xian:'下轮现开',dao:'直接倒牌'}[r.source];
+ const bill=s.settlement;
+ const caption=name+(via&&name!==via?'　·　'+via:'')+(who!==null?'<small>共收 '+bill.net[who]+' 分</small>':'<small>本局无收付</small>');
+ const order=[0,3,2,1],rows=order.map(p=>{
+   const melds=s.melds[p].map(m=>'<span title="'+mjLabels[m.kind]+'">'+mjSet(m.tiles)+'</span>').join('');
+   return '<div class="mjRevealRow'+(p===who?' won':'')+'">'+portrait(mj.last[p])+
+    '<div class="mjOwner"><small>'+mjSeatLabel(p)+(p===s.dealer?' · 庄':'')+'</small><b>'+esc(roleName(mj.last[p]))+'</b></div>'+
+    '<div class="mjShow">'+melds+'<span>'+mjSet(s.hands[p])+'</span></div>'+
+    '<div class="mjRowScore">'+mjPoints(bill.net[p])+'<small>本桌 '+signed(bill.after[p])+'</small></div></div>';
+ }).join('');
+ return pane(banner,'第 '+s.round+' 局  /  '+(s.streak?'连庄 '+s.streak+' 次':'首庄')+'　我的净分 '+signed(bill.net[0]),
+   '<div class="mjRecap"><b>'+caption+'</b><span>下局　'+mjSeatLabel(d.dealer)+(d.streak?'连庄 '+d.streak+' 次':'坐庄')+'</span></div>'+
+   '<div class="mjOutcomes">'+rows+'</div><div class="panelfoot">'+button('home','返回大厅','plain')+
+   button('mjlog',icon('history')+'牌谱','plain')+(s.breakdown?button('mjproof',mjSymbol()+'胡牌解析','plain'):'')+
+   button('mjbill',icon('stats')+'结算明细','dark')+button('mjnext','下一局'+icon('go'),'yellow')+'</div>','mjFinish');
+}
+function selectMahjongTile(i){
+ if(!canDiscard(mj.table)||i>=mj.table.hands[0].length)return;
+ if(i===mjSelected&&i!==-1)return playMahjongTile();
+ mjSelected=i;if(i>=0)AudioFx.choose();updateMahjongPick(mj.table);
+}
+function playMahjongTile(){
+ if(mjSelected>=0&&canDiscard(mj.table))mjMove('discard-'+mjSelected);
+}
+function mahjongAction(a,arg){
+ if(mjCoachAction(a,arg))return;
+ if(mjLedgerAction(a,arg))return;
+ if(mjProofAction(a,arg))return;
+ if(a==='mjreference'||a==='mjgallery')return open(a);
+ if(a==='mjconfirm'&&panel==='mjreplace')return startMahjong(true);
+ if(a==='mjquick'&&!panel)return startMahjong();
+ if(a==='mjanimate'&&panel==='settings'){
+   mj.animate=!mj.animate;save();paintPanel();return;
+ }
+ if(a==='mjlisten'&&panel==='settings'){
+   for(const el of panels.querySelectorAll('.mjSounds button'))el.classList.toggle('active',el.dataset.do==='mjlisten:'+arg);
+   MJAudio.preview(arg,mjSampleSeat());return;
+ }
+ if(a==='mjspeed'&&panel==='settings'){
+   mj.speed=+arg;save();paintPanel();
+   if(active==='mahjong')mjSchedule();
+   return;
+ }
+ if(active!=='mahjong')return;
+ const s=mj.table;
+ if(a==='mjlog'||a==='mjresult'&&s.result)return open(a);
+ if(a==='mjnext'&&s.result){MJRecord.replace(mj,MJGame.advance(s,mjSeed()),mj.last);return resumeMahjong()}
+ if(a==='mjmove'&&s.turn===0&&!auto&&(!panel||panel==='mjgroup'))return mjMove(arg);
+ if(panel)return;
+ if(a==='mjauto'&&!s.result){
+   MJMotion.stop();auto=!auto;mjSelected=-1;mjGesture=null;drawMahjong();mjSchedule();return;
+ }
+ if(a==='mjgroup'&&!auto&&s.turn===0)return open('mjgroup',arg);
+ if(a==='mjpick')return selectMahjongTile(+arg);
+ if(a==='mjsurface')return selectMahjongTile(-1);
+ if(a==='mjout')return playMahjongTile();
+}
+function mahjongKey(e){
+ if(auto)return;
+ if(e.code==='Space'){e.preventDefault();mahjongAction('mjcoach');return}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault();
+   const n=mj.table.hands[0].length,step=e.key==='ArrowRight'?1:-1;
+   const next=mjSelected<0?(step===1?0:n-1):(mjSelected+n+step)%n;
+   if(next!==mjSelected)selectMahjongTile(next);
+ }else if(e.key==='Enter'){e.preventDefault();playMahjongTile()}
+ else if(e.key==='Backspace'){e.preventDefault();selectMahjongTile(-1)}
+ else if(e.code==='KeyP')mahjongAction('mjmove','pass');
+}
+// Pointer capture can generate a click on the original tile even when
+// a drag ends several tiles away. Discard only on a tap or an upward swipe.
+let mjDraggedTile=null;
+frame.addEventListener('click',e=>{
+ if(e.detail&&mjDraggedTile?.contains(e.target)){
+   e.stopPropagation();e.preventDefault();mjDraggedTile=null;
+ }
+},true);
+frame.addEventListener('pointerdown',e=>{
+ if(e.isPrimary!==false)mjDraggedTile=null;
+ const tile=e.target.closest('.mjPiece');
+ if(active!=='mahjong'||panel||!tile||tile.disabled||e.isPrimary===false||e.button!==0)return;
+ mjGesture={tile,id:e.pointerId,idx:+tile.dataset.do.split(':')[1],...BrowserUI.pointer(e,scene)};
+ tile.setPointerCapture(e.pointerId);
+});
+frame.addEventListener('pointercancel',e=>{if(mjGesture?.id===e.pointerId)mjGesture=null});
+frame.addEventListener('pointerup',e=>{
+ const d=mjGesture;
+ if(!d||e.pointerId!==d.id)return;
+ mjGesture=null;
+ if(active!=='mahjong'||panel||!d.tile.isConnected||!canDiscard(mj.table))return;
+ const pos=BrowserUI.pointer(e,scene);
+ const up=d.y-pos.y,side=Math.abs(pos.x-d.x);
+ if(up>34&&side<75&&up>side){
+    mjSelected=d.idx;playMahjongTile();
+ }else if(Math.hypot(side,up)*zoom>11)mjDraggedTile=d.tile;
+});;
 'use strict';
 const ClubSite=(()=>{
  const viewed='jiuyi-card-club.notice.1', cacheKey=SiteInfo.cache;
@@ -4332,7 +6802,7 @@ function personalAction(a){
    const data={name:draft.name.trim().slice(0,5)||defaultName(id),pic:draft.pic};
    try{
      localStorage.setItem('jiuyi-card-club.portrait.'+id,JSON.stringify(data));
-     portraits[id]=data;names[id]=data.name;draft=null;backPanel();render();toast('已更新干员形象');
+     portraits[id]=data;names[id]=data.name;draft=null;refreshOperator(id);backPanel();render();toast('已更新干员形象');
    }catch(e){toast('空间不足，无法保存形象')}
  }
 }
