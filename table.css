@@ -1505,18 +1505,12 @@ body:not(.playable) #frame{visibility:hidden}
 .dualHome .wordmark{margin-top:1px}
 .dualHome .homestart{margin-top:20px}
 .dualHome .clubVersion{font-size:16px;bottom:17px}
-.jadeHome .opHero{background:linear-gradient(120deg,#f4faf6 0%,#ecf5ef 36%,#acdccd 68%,#135849 130%)}
-.jadeHome .opHero .veil{background:linear-gradient(100deg,#e9f5ef 4%,#f4faf5 28%,#f0f8f0c2 36%,#dcf4eb47 49%,transparent 56%)}
-.jadeHome .homegrain:before{content:"";position:absolute;width:380px;left:-33px;top:-82px;height:109%;background:url(r/30622a4a689e2ed202ad.svg) top left / cover no-repeat;opacity:.25;transform:scaleY(-1)}
 .jadeHome .logoink{letter-spacing:1px;font-family:SC,"Noto Sans SC","Microsoft YaHei",sans-serif;color:#103930;-webkit-text-stroke:1px #103930}
 .jadeHome .logoink:before{left:55%;width:54%}
 .jadeHome .logoedge{display:none}
-.jadeHome .gameTab.selected,.jadeHome .underlogo b{background:#114a40}
-.jadeHome .underlogo em,.jadeHome .start:before{background:#103930}
-.jadeHome .underlogo em{width:57px}
+.jadeHome .underlogo em{width:57px;background:#103930}
 .jadeHome .underlogo .mjRuleLink b{letter-spacing:3px;padding:2px 11px 2px 14px}
 .jadeHome .mjRuleLink:hover b,.jadeHome .mjRuleLink:focus-visible b{color:var(--yellow)}
-.jadeHome .levelkey.on{background:#114a40}
 .mjReference{width:886px;font-family:Port,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
 .mjReference .tabs{display:grid;grid-template-columns:repeat(4,1fr);padding:0;background:#dfe9e6;gap:1px}
 .mjReference .tabs button.active{background:#10483e}
@@ -1967,6 +1961,61 @@ body:not(.playable) #frame{visibility:hidden}
 .mjSounds button{background:#153e38;color:#fff7da;font-size:17px;min-height:40px;gap:6px}
 .mjSounds button.active{background:#f9dc7d;color:#10221d}
 .mjSounds button:disabled{opacity:.4}
+/* Shared layout, Mahjong colours. Keep the different metals for each title. */
+.jadeHome,.jadeHome~#panels,.mahjong~#panels{
+ --pine:#063b31;--jade:#11634f;--mist:#ebf5eb;--yellow:#f6d88f;--ink:#0d342e;--paper:#f2f7f0
+}
+.jadeHome{color:var(--ink);background:#d7ebde}
+.jadeHome .opHero{background:linear-gradient(120deg,#d8ecdf 30%,#7ebda6 60%,#0a4739 100%)}
+.jadeHome .opHero .veil{background:linear-gradient(102deg,#d7eee0 0%,#e8f5e9 26%,#deefe2d4 36%,#a7dfc543 50%,transparent 60%),linear-gradient(0deg,#003b30a1,transparent 32%)}
+.jadeHome .homegrain:before{content:"";position:absolute;width:440px;left:-28px;top:-95px;height:112%;background:url(r/30622a4a689e2ed202ad.svg) top left / cover no-repeat;filter:hue-rotate(48deg) brightness(.68);opacity:.34;transform:scaleY(-1)}
+.jadeHome:after{background:radial-gradient(ellipse at right bottom,#002820c9 3%,#00352660 48%,transparent 73%)}
+.jadeHome .gameTab:not(.selected),.jadeHome .tinyline{background:#f1f9f0ed;color:#184f41;border-color:#a1c4af}
+.jadeHome .gameTab.selected,.jadeHome .underlogo b,.jadeHome .levelkey.on{background:var(--pine)}
+.jadeHome .gameTab.selected{color:#fffae6}
+.jadeHome .levelkey:not(.on){background:#cde6d7b3;color:#1b513f;border-color:#9fc6b3}
+.jadeHome .levelkey:not(.on):hover{background:#b2d9c5}
+.jadeHome .start{color:#fffbed;background:linear-gradient(116deg,#063d31 2%,#12644c 71%,#0d5544 71.3% 78%,#084737 78.3%);box-shadow:inset 0 -4px #022d2677}
+.jadeHome .start:before{background:var(--yellow)}
+.jadeHome .start .ico{color:var(--yellow)}
+.jadeHome .start:after{background:#c2ffe53b}
+#scene.jadeHome .homelinks .paper{background:#f4fcf4eb;color:var(--pine);border-bottom-color:#92bca9}
+#scene.jadeHome .homelinks .paper:hover{background:#d7f2df}
+#scene.jadeHome .seatLaunch small,#scene.jadeHome .seatLaunch>.ico:last-child,.jadeHome .clubVersion{color:#375e50}
+.jadeHome .topright .square{background:#05372eeb;color:#f6ffee}
+.jadeHome .topright .square:hover{color:var(--yellow)}
+.jadeHome .quickBrowse{background:linear-gradient(140deg,#13634e,#052f27);border-color:#acd5b9}
+.jadeHome .quickface{background:#0a3c32}
+.jadeHome .quickface.active{box-shadow:0 0 0 2px #073b30,0 4px 13px #01271e88}
+.home.jadeHome .hero-foot .picked:before{background:radial-gradient(ellipse at 59% 50%,#002d25ed,#06372c66 48%,transparent 70%)}
+.jadeHome .account{background:linear-gradient(118deg,#032f27 3%,#094c3a 63%,#11624d 63.3% 70%,#063f34 70.3%);border-color:#a8d4b5;border-left-color:var(--yellow);box-shadow:0 6px 22px #00291c4d}
+.jadeHome .account .rankfoot,.jadeHome .account .balance small{color:#cce7d7}
+.jadeHome .account .rankmeter,.jadeHome~#panels .title-summary .rankmeter,.mahjong~#panels .title-summary .rankmeter{background:#447766}
+.jadeHome .account .balance,.jadeHome .rankfoot .ico{color:var(--yellow)}
+.jadeHome .account.legend{background:linear-gradient(122deg,#012d25 47%,#375c35 70%,#053a2c)}
+.jadeHome .account:hover,.jadeHome .quickBrowse:hover{filter:brightness(1.15)}
+/* Dialogs opened from the lobby, including the three AI seats. */
+.jadeHome~#panels.quickLayer{background:linear-gradient(90deg,#002c212a,#001e18a8)}
+.jadeHome~#panels .quickBoard{background:radial-gradient(#45977536 .8px,transparent .9px) 0 0/6px 6px,#e1efe6}
+.jadeHome~#panels .quickHead,.jadeHome~#panels .panelhead,.mahjong~#panels .panelhead{background:linear-gradient(112deg,#062f27 0 67%,#135945 67.2% 73%,#073e32 73.2%);border-bottom-color:var(--yellow)}
+.jadeHome~#panels .opCard .who,.jadeHome~#panels .viewToggle .active,.jadeHome~#panels .filterBtn,.jadeHome~#panels .jobList button.active,.jadeHome~#panels .quickTile.chosen b{background:var(--pine);color:white}
+.jadeHome~#panels .opCard:not(.random) .seatNote,.jadeHome~#panels .quickTile:not(.chosen) b{background:linear-gradient(transparent,#052e25e6 76%)}
+.jadeHome~#panels .scopeChoice.active{background:var(--pine);border-color:var(--pine)}
+.jadeHome~#panels .scopeChoice.active small{color:#c3dfd1}
+.jadeHome~#panels .setupFoot,.jadeHome~#panels .detailFoot,.jadeHome~#panels .quickFoot,.jadeHome~#panels .panelfoot,.mahjong~#panels .prefsbox .panelfoot{background:#daeae0;color:#254f43}
+.jadeHome~#panels .setcol h3,.mahjong~#panels .setcol h3{border-color:var(--jade)}
+.jadeHome~#panels .switch.on,.jadeHome~#panels .choicegroup button.on,.mahjong~#panels .switch.on,.mahjong~#panels .choicegroup button.on,.jadeHome~#panels .dark,.mahjong~#panels .prefsbox .dark{background:var(--pine);color:#f2fff4}
+.jadeHome~#panels .yellow,.mahjong~#panels .prefsbox .yellow,.mahjong~#panels .titlefoot .yellow{background:var(--jade);color:white}
+.jadeHome~#panels .yellow:not(:disabled):hover,.mahjong~#panels .titlefoot .yellow:hover{background:var(--pine)}
+/* The same ten title tiers are visible in the lobby and at the table. */
+.jadeHome~#panels .title-summary,.mahjong~#panels .title-summary{background:linear-gradient(112deg,#073c2e 31%,#0d5541 31.2% 75%,#073c2e 75.3%)}
+.jadeHome~#panels .titlecard:not(.legend),.mahjong~#panels .titlecard:not(.legend){background:linear-gradient(135deg,#145443,#073a2e)}
+.jadeHome~#panels .titlecard.sealed,.mahjong~#panels .titlecard.sealed{background:linear-gradient(140deg,#30594e,#1a3a33)}
+.jadeHome~#panels .titlecard.worn,.mahjong~#panels .titlecard.worn{background:linear-gradient(130deg,#1a7356,#074131);border-color:var(--yellow)}
+.jadeHome~#panels .titledeck,.mahjong~#panels .titledeck{background:linear-gradient(115deg,#e5f3e7,#cbded3)}
+.jadeHome~#panels .titlefoot,.mahjong~#panels .titlefoot{background:#edf6ee}
+.jadeHome .rankname em,.jadeHome~#panels .rankname em,.mahjong .rankname em,.mahjong~#panels .rankname em{background:#062e25}
+.jadeHome~#panels .titlecard.sealed b,.mahjong~#panels .titlecard.sealed b{color:#daeae0}
 /* GitHub Pages edition */
 .noticeLink{margin-left:23px;padding:3px 10px 3px 19px;gap:10px;border-left:1px solid #a2afb6;font-size:17px;min-height:40px;letter-spacing:1px;color:#27343d}
 .noticeLink span{background:#242e37;color:white;padding:4px 9px 5px;line-height:1.2;letter-spacing:1px;clip-path:polygon(0 0,100% 0,100% 77%,92% 100%,0 100%);font-size:15px}
