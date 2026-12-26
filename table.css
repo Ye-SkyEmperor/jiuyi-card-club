@@ -1551,7 +1551,11 @@ body:not(.playable) #frame{visibility:hidden}
 .mjSymbol{display:inline-block;width:19px;height:27px;flex:none;filter:drop-shadow(0 1px 1px #10272945)}
 .gameTab .mjSymbol{transform:skewX(9deg);margin-right:11px}
 .mjMark .mjSymbol{width:36px;height:50px}
-.mjAbout b{display:block;font-size:22px;letter-spacing:2px}
+.mjTotals{min-width:0;flex:1;white-space:nowrap}
+.mjTotals b,.mjTotals small{display:block;overflow:hidden;text-overflow:ellipsis}
+.mjTotals b{font-size:19px;letter-spacing:1px}
+.mjTotals strong{color:var(--yellow);font-size:23px;margin-left:4px;font-variant-numeric:tabular-nums}
+
 .mjAbout small{display:block;color:#c4dad5;font-size:15px;margin-top:3px}
 .mjAbout em{font-style:normal;margin-left:auto;font-size:17px}
 .mjAbout>.ico{width:17px;margin-left:5px;color:#ffeb3a}
