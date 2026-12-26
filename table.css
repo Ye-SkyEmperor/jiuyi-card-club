@@ -1,8 +1,8 @@
 @font-face{font-family:Port;src:url(r/338f75092dc53d9aafc8.woff2) format("woff2");font-weight:100 1000;font-display:swap}
-@font-face{font-family:SC;src:url(r/3ccbc829ffa871bbbedc.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:SC;src:url(r/3dc372d2cc9ddebb42aa.woff2) format("woff2");font-weight:650;font-display:swap}
-@font-face{font-family:SC;src:url(r/b21cb34c8f207cafc14a.woff2) format("woff2");font-weight:800;font-display:swap}
-@font-face{font-family:SC;src:url(r/fc7a11ea066fac2a9d37.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:SC;src:url(r/9fcb6aa8fd29152e5b37.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:SC;src:url(r/b97a911f1daab4f4aa31.woff2) format("woff2");font-weight:650;font-display:swap}
+@font-face{font-family:SC;src:url(r/da7ae5cc3cf6fa6ead52.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:SC;src:url(r/d67a3bf20ac0c717cb09.woff2) format("woff2");font-weight:900;font-display:swap}
 :root{--yellow:#ffec1e;--lime:#a4e454;--rose:#e61068;--ink:#15191e;--paper:#f4f5f2;--muted:#889095;--font:Port,SC,"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#101519;color:var(--ink);overscroll-behavior:none;font:500 19px/1.36 var(--font);-webkit-text-size-adjust:none}
@@ -1570,8 +1570,8 @@ body:not(.playable) #frame{visibility:hidden}
 .mjBar{position:absolute;top:22px;left:27px;right:27px;display:flex;justify-content:space-between;pointer-events:none;z-index:2}
 .mjBar>div{display:flex;align-items:center;gap:9px;pointer-events:auto}
 .mjBar .mjIcon{background:#071f20ca;box-shadow:inset 0 0 0 1px #def9e143;width:45px;height:45px;clip-path:polygon(0 0,100% 0,100% 82%,82% 100%,0 100%);font-size:20px;color:#eff8e9}
-.mjTableTitle{display:flex;align-items:center;gap:12px;padding-left:7px}
-.mjTableTitle b{font-weight:900;font-size:25px;letter-spacing:2px}
+.mjTableTitle{align-items:center;padding-left:7px}
+.mjTableTitle b{font-weight:900;font-size:22px;letter-spacing:2px}
 .mjView{font-size:16px;font-weight:680;padding:0 9px 0 12px;height:39px;gap:7px;letter-spacing:1px;background:#f4df9c1c;border:1px solid #e8d99170;color:#ffedb6}
 .mjView svg{width:18px}
 .mjSeat{position:absolute;display:flex;align-items:center;filter:drop-shadow(0 4px 6px #001b1b55);pointer-events:none}
@@ -1647,7 +1647,7 @@ body:not(.playable) #frame{visibility:hidden}
 @media(hover:hover){.gameTab:not(.selected):hover{background:#e7f2ed}.mjIcon:hover,.mjTool:hover{color:var(--yellow);filter:brightness(1.14)}.mjPiece:hover:not(.raised,:disabled){transform:translateY(-5px)}.mjDisplay:hover{filter:brightness(1.22)}}
 @media(prefers-reduced-motion:reduce){.switchIn,.switchIn .mjFan{animation:none}.mjPiece{transition:none}}
 /* Live table */
-.mjTableTitle small{font-size:16px;color:#edd292;white-space:nowrap}
+.mjTableTitle small{font-size:15px;color:#edd292;white-space:nowrap}
 .mjMode{background:#0a2c2bde;padding:0 14px;height:44px;gap:7px;border:1px solid #dae7c655;color:#f4f9e6;font-size:18px}
 .mjMode.enabled{color:#0b2e24;background:var(--yellow)}
 .mjSeat.moving{filter:drop-shadow(0 0 9px #ffe65588)}
@@ -1714,8 +1714,6 @@ body:not(.playable) #frame{visibility:hidden}
  .mjBar{top:19px}
  .mjBar .mjIcon{height:51px;width:51px}
  .mjBar .mjMode,.mjBar .mjView{height:51px}
- .tight .mjBar>div:last-child{gap:6px}
- .tight .mjBar .mjMode{padding-inline:7px}
  .mjActions button{height:54px;font-size:19px}
  .mjCue .mjRead{height:50px;vertical-align:middle}
  .mjControls .mjPrefs .choicegroup button{height:45px}
@@ -1725,6 +1723,22 @@ body:not(.playable) #frame{visibility:hidden}
  .mjProof .mjForm{height:46px}
  .mjCoach .mjPlanList button{height:53px}
 }
+/* Keep the pace switch next to the other live table controls. */
+.mjBar .mjTableTitle{display:grid;grid-template-columns:auto auto auto;grid-template-rows:auto auto;gap:0 8px;line-height:1.12}
+.mjBar .mjTableTitle b{grid-area:1 / 1;text-align:center;white-space:nowrap}
+.mjBar .mjTableTitle small{grid-area:2 / 1;text-align:center}
+.mjBar .mjTableTitle .mjView{grid-row:1/3}
+.mjBar .mjTempo{color:#f9e7b7;border-color:#dab7758c;flex-direction:column;line-height:1;gap:3px;width:60px;padding:0;background:#113b35}
+.mjTempo span{font-size:13px;color:#d3e9da;font-weight:600}
+.mjTempo b{font-size:17px;letter-spacing:1px}
+.mjBar>div:last-child{gap:7px}
+.mjBar>div:last-child .mjMode:not(.mjTempo){padding-inline:10px}
+.tight .mjBar>div:last-child{gap:4px}
+.tight .mjBar>div:last-child .mjMode{width:52px;min-width:52px;padding:0;letter-spacing:0}
+.tight .mjBar .mjMode .ico{display:none}
+.tight .mjBar .mjTableTitle{padding-left:0;column-gap:5px}
+.tight .mjBar .mjTableTitle .mjView{padding-inline:6px}
+.tight .mjBar .mjTableTitle .mjView svg{width:15px}
 /* Shared hand review for live decisions, results and worked examples. */
 .mjRead{gap:5px;font-size:16px;color:#ffefa0;height:36px;background:#0b332ccc;border:1px solid #c5ad62;padding:0 12px}
 .mjRead .ico{width:16px}
@@ -1795,16 +1809,8 @@ body:not(.playable) #frame{visibility:hidden}
 .mjRowScore small{font-size:15px;color:#48645b;white-space:nowrap}
 .mjFinish .panelfoot button{min-width:128px;padding:0 18px}
 .mjFinish .panelfoot [data-do=mjbill]{background:#135347}
-.mjTableTitle{gap:8px}
 .mjTableTitle .mjView{gap:4px;padding:0 9px}
-.tight .mjTableTitle .mjView{font-size:16px;padding:0 8px}
 .tight .mjTableTitle b{font-size:21px;letter-spacing:1px}
-.tight .mjTableTitle small{font-size:15px;letter-spacing:0}
-/* Keep both counters in the first column, clear of the dealer portrait. */
-.tight .mjTableTitle:has(small){display:grid;grid-template-columns:auto auto auto;grid-template-rows:auto auto;gap:0 8px;line-height:1.12}
-.tight .mjTableTitle b{grid-column:1;grid-row:1}
-.tight .mjTableTitle small{grid-row:2;grid-column:1;text-align:center}
-.tight .mjTableTitle .mjView{grid-row:1/3}
 .mjBill,.mjStand,.mjArchive{width:920px;font-family:Port,"Microsoft YaHei",system-ui,sans-serif}
 .mjStand{width:625px}
 .mjArchive{width:805px}
@@ -2016,6 +2022,103 @@ body:not(.playable) #frame{visibility:hidden}
 .jadeHome~#panels .titlefoot,.mahjong~#panels .titlefoot{background:#edf6ee}
 .jadeHome .rankname em,.jadeHome~#panels .rankname em,.mahjong .rankname em,.mahjong~#panels .rankname em{background:#062e25}
 .jadeHome~#panels .titlecard.sealed b,.mahjong~#panels .titlecard.sealed b{color:#daeae0}
+/* Operator selection. Keep the seat marker and favourite star opposite the
+   style chip, and reserve the entire lower edge for the operator's name. */
+.mjStyleTile,.mjFamily{display:inline-flex;align-items:center;font-style:normal;font-weight:800;color:var(--family);background:#052922f5;border-left:3px solid var(--family);letter-spacing:.03em;line-height:1.25;white-space:nowrap}
+.mjStyleTile{position:absolute;top:0;right:0;font-size:13px;padding:3px 5px 3px 4px;box-shadow:0 2px 4px #03221932}
+.mjRosterPanel .quickStar{left:4px;right:auto}
+.mjRosterPanel .quickTile .taken{background:#192e27}
+.mjRosterPanel .quickTile:enabled.reserved{cursor:pointer}
+.mjRosterPanel .quickTile:enabled.reserved:hover:after{border:2px solid var(--yellow)}
+.mjRosterPanel .quickTile b{padding:17px 5px 5px}
+.jadeHome~#panels .mjRosterPanel .quickTile.chosen b{background:linear-gradient(transparent,#032d20ee 65%);color:#ffe597}
+.mjRosterPanel .quickFoot{padding-left:14px}
+.mjRosterPanel .quickFoot .filterBtn{min-width:108px}
+.mjRosterPanel .filterBtn+.filterBtn{margin-left:8px}
+.mjRosterPanel .familyList{right:133px}
+.mjRosterPanel .viewToggle{background:#062c26;border-color:#749c8b}
+.mjRosterPanel .viewToggle button{color:#deede6;min-height:40px}
+.jadeHome~#panels .mjRosterPanel .viewToggle .active{background:var(--yellow);color:var(--ink)}
+.mjRosterPanel .oneRandom{padding:0 10px;gap:4px;min-height:40px}
+.mjRosterPanel .oneRandom+.viewToggle{margin-left:12px}
+.mjFamily{font-size:16px;padding:4px 10px 4px 8px}
+.threeOpponents .seatNote .mjFamily{position:absolute;bottom:40px;left:10px;font-size:14px;padding:3px 6px 3px 5px}
+.threeOpponents .seatNote{padding-top:54px}
+.threeOpponents .seatNote>b{letter-spacing:0}
+#panels :is(.mjRosterPanel,.mjDossier,.mjTheater,.threeOpponents) button:focus-visible{outline-color:#36b697}
+#panels :is(.mjRosterPanel,.mjDossier,.mjTheater,.threeOpponents) .quickHead button:focus-visible,#panels .mjSamples button:focus-visible{outline-color:var(--yellow)}
+.mjReading button{flex:1}
+.mjReading .mjSymbol{width:17px;height:24px}
+.mjPersonSetting span{font-size:14px;margin-right:auto;color:#406a5e;font-weight:620}
+.mjSeat button.mjPortrait{display:block;pointer-events:auto;touch-action:manipulation}
+.mjSeat button.mjPortrait:is(:hover,:focus-visible){background:#ffeb9a;filter:brightness(1.13)}
+.mjSeat button.mjPortrait:active{filter:brightness(.87)}
+/* Files use the same reading order and controls as the other lobby. */
+.mjDossier{width:904px;color:var(--ink);background:linear-gradient(120deg,#d7ebdb,#eff7f1)}
+.mahjong~#panels .quickHead,.mjVoices .vcHead{background:linear-gradient(112deg,#062f27 0 67%,#135945 67.2% 73%,#073e32 73.2%);border-bottom-color:var(--yellow)}
+.mjDossier .quickHead span{color:#c1dcd1}
+.mjDossier .detailMid{height:402px}
+.mjDossier .fileArt{width:322px}
+.mjDossier .fileArt:after{background:linear-gradient(transparent 47%,#0a242263 66%,#031a17f7)}
+.mjDossier .intel{padding:19px 22px 16px}
+.mjDossier .summaryStyle{gap:13px}
+.mjDossier .summaryStyle em{font-size:19px;font-weight:770;font-style:normal;color:var(--jade);letter-spacing:.02em}
+.mjDossier .intel p{line-height:1.45;color:#345e51;font-size:17px;margin-top:8px}
+.mjDossier .traits{gap:4px;margin:13px 0 15px}
+.mjDossier .traits div{background:#ffffffde;padding-right:10px;gap:13px}
+.mjDossier .traits div>b{color:#0e5543;background:#cee6da;border-color:#12795e;min-width:64px;font-size:17px}
+.mjDossier .traits div>span{color:#183830;line-height:1.35;font-size:16.5px}
+.mjDossier .fileTools button{background:#d5e7dc;color:#173c31;min-height:44px;font-size:17px}
+.mjDossier .fileTools button.mjShowBtn{background:#105843;color:#fff;flex:1.24}
+.mjDossier .fileTools button.mjShowBtn .ico{color:#ffdf8b}
+.mjDossier .fileTools button.mjShowBtn:hover{background:#073f32}
+.mjDossier .detailFoot{background:#daeae0;border-color:#b5d2c4}
+.mjDossier .detailFoot button:not(.yellow){background:#f4faf5;color:#18493d}
+.mjDossier .mjSeatInfo{font-weight:740;font-size:17px;padding:0 8px}
+.mahjong~#panels .mjDossier .yellow{background:var(--jade);color:#fff}
+#panels .mjDossier .yellow:disabled{background:#b7d2c3;color:#2f584e;opacity:1}
+/* The board and archive share the original call and victory figures. */
+.mjTheater{width:898px;position:relative;background:#eef6f0;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%);color:var(--ink)}
+.mjTheater .quickHead span{letter-spacing:.03em;color:#d1e9da;font-weight:720;font-size:19px;border-left:1px solid #79a793;padding-left:16px;margin-left:16px}
+.mjTheater .quickHead b{margin-left:auto;padding:4px 10px;font-size:15px;letter-spacing:.1em;border:1px solid #edcf81;color:#ffe095;background:#072f25}
+.mjTheater .quickHead .quickClose{margin-left:9px}
+.mjStage{height:318px;position:relative;overflow:hidden;isolation:isolate;background:repeating-linear-gradient(-45deg,#ecffed08 0 1px,transparent 1px 4px),radial-gradient(ellipse at 50% 42%,#287964,#105444 58%,#052722 98%);box-shadow:inset 0 0 0 5px #062923,inset 0 0 0 6px #b49665,inset 0 0 0 10px #0c3933}
+.mjStage .mjCompass{inset:50% auto auto 50%;transform:translate(-50%,-50%)}
+.mjStage .mjReeds{width:34%;bottom:-44px}
+.mjStage:before{content:"";position:absolute;inset:15px;border:1px solid #d8efba35}
+.mjSample{--width:890px}
+.mjSample .mjFinale{cursor:default;pointer-events:none;background:transparent}
+.mjSample .mjVictory{width:96%;height:276px}
+.mjSample .mjVictorArt{mask-image:linear-gradient(110deg,#000 0 74%,transparent 88%)}
+.mjSample .mjWinner b{font-size:27px}
+.mjSample .mjWinInfo{gap:17px}
+.mjSample .mjWinTitle i{width:52px;height:73px}
+.mjSample .mjWinScore b{font-size:23px}
+.mjSample .mjWinLine{font-size:16px;letter-spacing:1px}
+.mjSample .mjSlash{transform:translateX(-120%)}
+.mjSample .mjCall{top:50%}
+.mjSample .mjCallPlate{height:148px;gap:28px;padding:0 45px 0 34px}
+.mjSample .mjCallPlate .photo{width:101px;height:112px}
+.mjSample .mjCallName small{font-size:19px}
+.mjSample .mjFocus>i{width:65px;height:91px}
+.mjSamples,.mjDemoFoot{display:flex;align-items:center;gap:9px;padding:0 18px}
+.mjSamples{height:74px}
+.mjSamples button{flex:1;min-height:48px;color:#194c3f;background:#d4e6d9;font-weight:810;font-size:20px}
+.mjSamples button.active{color:white;background:var(--pine);box-shadow:inset 0 -4px var(--yellow)}
+.mjSamples button:hover:not(.active),.mjDemoFoot button:hover:not(.yellow){background:#fff5cf}
+.mjDemoFoot{height:74px;border-top:1px solid #bcd5c7;background:#deece2}
+.mjDemoFoot span{font-size:17px;color:#2f5748;font-weight:670;margin-right:auto}
+.mjDemoFoot button{height:46px;min-width:126px;gap:8px;font-size:17px;background:#f7fbf8;color:var(--pine)}
+.mjDemoFoot .yellow{background:var(--jade);color:white}
+.mjDemoFoot button:disabled{opacity:.66}
+.mjVoices .vcIcon,.mjVoices .vcGold .vcIcon{background:linear-gradient(132deg,#10322d,#28604d 66%,#0e4636 66%)}
+.mjVoices .vcIcon i{width:32px;height:45px;display:block;filter:drop-shadow(0 3px 3px #05221d64)}
+.mjVoices .vcIcon i+i{margin-left:-3px}
+.mjVoices .vcGold .vcIcon i{width:26px;height:37px}
+.mjVoices .vcFinish .vcIcon i{width:36px;height:51px}
+.mjVoices .vcSlots .vcKind b{font-size:19px;letter-spacing:0}
+.mjVoices .vcTop,.mjVoices .vcPlay,.mjVoices .vcToggle.on{background:#0b493c}
+.mjVoices .vcSlots .vcHint{font-size:15px;color:#376350}
 /* GitHub Pages edition */
 .noticeLink{margin-left:23px;padding:3px 10px 3px 19px;gap:10px;border-left:1px solid #a2afb6;font-size:17px;min-height:40px;letter-spacing:1px;color:#27343d}
 .noticeLink span{background:#242e37;color:white;padding:4px 9px 5px;line-height:1.2;letter-spacing:1px;clip-path:polygon(0 0,100% 0,100% 77%,92% 100%,0 100%);font-size:15px}
