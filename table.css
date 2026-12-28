@@ -2571,6 +2571,70 @@ body:not(.playable) #frame{visibility:hidden}
 .pointsSettings{padding:6px 27px 13px}
 .pointsSettings .setting:last-child{border:0}
 .pointsHome .pointsGoal{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:360px}
+/* All four game covers use the same row, including the 1010-unit compact frame. */
+.lobbyGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.65%}
+.lobbyCard{min-width:0}
+.libraryHome .gameCaption{position:relative;padding:0 16px;height:99px}
+.libraryHome .gameCaption b{font-size:24px}
+.libraryHome .gameCaption small{white-space:nowrap;line-height:1.45}
+.libraryHome .lobbyCurrent,.libraryHome .lobbyChoose{position:absolute;right:14px;top:19px;line-height:26px}
+.libraryHome .lobbyChoose{padding:2px 0}
+.libraryHome .lobbyCurrent{padding:2px 8px}
+.tight .libraryHome .gameCaption{padding:0 11px}
+.tight .libraryHome .lobbyCurrent,.tight .libraryHome .lobbyChoose{right:10px;font-size:14px}
+.tight .libraryHome .lobbyCurrent{padding:1px 6px}
+.tight .libraryHome .gameCaption b{font-size:22px}
+.libraryHome .coverddz .coverArt,.libraryHome .covermj .coverArt{transform:scale(.85)}
+.tight .libraryHome .coverddz .coverArt,.tight .libraryHome .covermj .coverArt{transform:scale(.78)}
+#scene.b21Home .logoink{letter-spacing:-1px;font-size:91px}
+#scene.b21Home .logoink:before{left:67%;width:36%}
+.cover21 .gameCover{background:radial-gradient(ellipse at 43% 6%,#8f7bd4,#57419c 61%,#372968 100%)}
+.cover21 .coverArt{width:min(100%,calc(302px + var(--tableY)*.66));aspect-ratio:320/220;filter:drop-shadow(1px 6px 5px #150f395e)}
+.cover21 .coverArt>.b21Pair,.cover21 .coverArt>.b21Chip{position:absolute;display:block;transform:none}
+.cover21 .b21Pair{inset:0}
+.b21Pair .pc{position:absolute;top:12%;width:34%;height:70.7%;left:19%;transform:rotate(-17deg);box-shadow:0 2px 3px #2a1c4a55,inset 0 0 0 1px #969fa3,inset 0 -3px #acb6bb}
+.b21Pair .pc+.pc{left:45%;top:11%;transform:rotate(15deg)}
+.b21Pair .pc .face>g>g[transform="translate(44 70) scale(.65)"]{transform:translate(39px,73px) scale(.54)}
+.cover21 .coverArt>.b21Chip{width:30%;height:auto;left:45%;top:48%;filter:drop-shadow(0px 2px 2px #29143288)}
+#scene.b21Home .hero-foot{padding:0;right:4%;bottom:35px;border:none;background:none}
+.b21Seats{display:flex;gap:15px;align-items:center;background:linear-gradient(115deg,#1d2541f5,#101927f2);padding:12px 16px 12px 12px;color:#fff;border-bottom:3px solid var(--yellow);box-shadow:0 8px 20px #10233141}
+.b21Seats:hover{background:#252c40}
+.b21Seat{display:flex;align-items:center;gap:12px;text-align:left}
+.b21Seat .photo.avatar{width:68px;height:68px;border:1px solid #8397a7}
+.b21Seat small{display:block;font-size:15px;letter-spacing:2px;font-weight:700;color:#d2e3f1;margin-bottom:2px}
+.b21Seat:first-child small{color:var(--yellow)}
+.b21Seat b{display:block;font-size:21px;font-weight:800;white-space:nowrap;min-width:72px;line-height:1.3}
+.b21Seats i{font:bold italic 21px Arial;color:#ffea69;padding:0 5px}
+.b21Seats>.ico{font-size:19px;color:#ffec72}
+.tight .b21Seats{gap:10px;padding-right:11px}
+.tight .b21Seat{gap:8px}
+.tight .b21Seat b{font-size:19px;min-width:60px}
+.tight .b21Seat .photo.avatar{width:60px;height:60px}
+.b21Home .pointsGoal{font-size:18px}
+.b21Home .homelinks .paper{white-space:nowrap}
+.b21Help .pointsRules>div{min-height:73px}
+.b21Settings{width:790px}
+.b21Settings .pointsSettings{padding:16px 20px 12px}
+.b21Settings .setting .smallLink{padding:0 12px;font-size:17px}
+.b21Settings .choicegroup button{min-width:54px}
+.b21Settings .panelfoot span{color:#506171;font-size:17px}
+.b21Record{width:644px}
+.b21Summary{padding:16px 28px}
+.b21Score{display:flex;padding:14px 0;gap:10px}
+.b21Score+.b21Score{border-top:1px solid #cbd5dc}
+.b21Score>div{flex:1}
+.b21Score b,.b21Score small{display:block;line-height:1.4}
+.b21Score small{font-size:16px;color:#516576;font-weight:600}
+.b21Score b{color:#162b3c;font-size:27px}
+.b21Saved b{font-size:19px;margin-top:4px}
+#blackjack21{position:fixed;inset:0;z-index:240;display:flex;align-items:center;justify-content:center;background:#0c1d23;color:#f4f8fb;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#blackjack21 iframe{border:0;display:block;width:100%;height:100%;opacity:0;pointer-events:none}
+#blackjack21.loaded iframe{opacity:1;pointer-events:auto}
+#blackjack21 .b21boot{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
+.b21boot strong,.b21boot span{display:block}
+.b21boot strong{font-size:clamp(27px,4vw,46px)}
+.b21boot span{font-size:16px;margin:14px auto 22px}
+.b21boot button{min-height:45px;padding:0 20px;color:#162426;background:#ffeb31;margin:auto;font-size:17px;font-weight:750}
 #panels .quickBoard.dealerPicker{
   top:0;right:0;bottom:0;left:0;margin:auto;width:944px;max-width:96%;height:92%;max-height:566px;
 }
@@ -2608,17 +2672,42 @@ body:not(.playable) #frame{visibility:hidden}
   background:#f1f5f7;border:1px solid #a7b8c4;gap:8px;height:42px;min-width:108px;font-size:16px;
 }
 .dealerPages button:disabled{opacity:.42;pointer-events:none}
+
+/* The live table can stay upright. Keep fourteen slots per page, including
+   when rotating the device in the middle of a filtered selection. */
+#frame.portrait24 #panels .quickBoard.dealerPicker{width:95%;height:95%;max-width:620px;max-height:904px}
+.portrait24 .dealerPicker .quickHead{min-height:55px;padding-left:15px}
+.portrait24 .dealerPicker .quickHead h2{font-size:21px}
+.portrait24 .dealerPicker .quickHead span{font-size:15px;letter-spacing:0;color:#d4e0e8}
+.portrait24 .dealerFilters{height:111px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:47px 48px;align-content:center;gap:5px;padding:0 10px}
+.portrait24 .dealerFilters .quickTabs{width:100%}
+.portrait24 .dealerJobs{display:grid;grid-template-columns:1.47fr repeat(6,minmax(0,1fr));gap:3px}
+.portrait24 .dealerJobs button{padding:0;min-width:0;background:#dfe6eb}
+.portrait24 .dealerJobs button[aria-pressed="true"]{background:#192734}
+.portrait24 .dealerOptions{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));margin:0 10px;gap:7px}
+.portrait24 .dealerOption .quickTile b{font-size:16px;padding:19px 5px 6px}
+.portrait24 .dealerOption .quickTile b.long{font-size:14px}
+.portrait24 .dealerPicker .quickFoot{height:58px;padding:0 11px;margin-top:9px}
+.portrait24 .dealerPicker .quickFoot>span{display:none}
+.portrait24 .dealerPicker .quickFoot b{max-width:33%;font-size:17px}
+.portrait24 .dealerPages output{width:64px;font-size:17px}
+.portrait24 .dealerPages button{min-width:87px;gap:4px;font-size:16px}
 /* Keep the desk and printed cards in the same landscape frame as the other games. */
 .table.p24Table .desk:after{left:14%;right:-4%;top:5.5%;bottom:-3%}
 .p24Portrait,.p24Edge,.p24Dealer,.p24Deck,.p24Top,.p24Origin,.p24Play{position:absolute}
 .p24Portrait{inset:0 auto 0 0;width:28%;clip-path:polygon(0 0,100% 0,78.57143% 100%,0 100%);background:var(--op-bg);overflow:hidden}
+.p24Crop{position:absolute;inset:0;overflow:hidden}
 .p24Portrait img{position:absolute;left:44%;top:37%;width:auto;max-width:none}
 .p24Portrait .personal24{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
 .p24Portrait:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#07101df5 0,#0c18248c 17%,transparent 38%),linear-gradient(168deg,#09121c60,transparent 30%)}
 .p24Edge{top:0;left:22%;width:6.14%;height:100%;clip-path:polygon(97.5% 0,100% 0,2.5% 100%,0 100%);background:linear-gradient(#ffed20 0 14%,#dce8efa8 14% 80%,#ffe858 80%)}
-.p24Dealer{left:2.2%;bottom:7.5%;max-width:19.4%;line-height:1.2}
-.p24Dealer span{display:inline-block;background:var(--yellow);color:#141d22;transform:skewX(-9deg);font-size:15px;letter-spacing:1px;padding:4px 11px;font-weight:800}
-.p24Dealer b{display:block;font-size:28px;letter-spacing:.03em;margin-top:8px;text-shadow:0 2px 6px #05090b80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p24Portrait:active:not(:disabled){transform:none}
+.p24Dealer{left:2.2%;bottom:7.5%;max-width:19.4%;line-height:1.2;flex-direction:column;align-items:flex-start;text-align:left;color:#fff;z-index:7}
+.p24Dealer:focus-visible{outline-offset:5px}
+.p24Dealer .ico{margin-right:6px;transform:skewX(9deg)}
+.p24Dealer:hover span,.p24Dealer:focus-visible span{background:#fff}
+.p24Dealer span{display:inline-flex;align-items:center;background:var(--yellow);color:#141d22;transform:skewX(-9deg);font-size:15px;letter-spacing:1px;padding:4px 11px;font-weight:800}
+.p24Dealer b{display:block;max-width:100%;font-size:28px;letter-spacing:.03em;margin-top:8px;text-shadow:0 2px 6px #05090b80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .p24Deck{top:52%;left:22.4%;transform:rotate(-14deg);filter:drop-shadow(1px 8px 6px #07101c90)}
 .p24Deck .pc.back{background:white;box-shadow:0 2px #4e5558,0 4px #eee,0 6px #3c4a51,0 8px white}
 .p24Top{left:2%;top:4%;display:flex;gap:9px}
@@ -2721,7 +2810,9 @@ body:not(.playable) #frame{visibility:hidden}
 .p24PortraitMode .p24Edge{left:-31%;right:-31%;width:auto;top:20%;height:81%;clip-path:none;background:url(r/c40d192794a7023ec77a.svg) center/100% 100% no-repeat;pointer-events:none}
 .p24PortraitMode .p24Top{top:12px;left:12px;align-items:flex-start;flex-direction:column;gap:6px}
 .p24PortraitMode .p24Top .headbutton{height:46px;min-width:84px;padding:0 13px;font-size:18px}
-.p24PortraitMode .p24Dealer{left:13px;top:max(118px,calc(21% - 56px));bottom:auto;max-width:32%}
+.p24PortraitMode .p24Dealer{left:14px;top:max(118px,calc(21% - 56px));bottom:auto;max-width:32%}
+.p24PortraitMode .p24Dealer span{min-height:28px}
+.p24PortraitMode .p24Dealer b{text-shadow:0 1px 5px #04090d,0 1px 3px #04090d}
 .p24PortraitMode .p24Dealer b{font-size:22px;margin-top:5px}
 .p24PortraitMode .p24Dealer span{font-size:14px}
 .p24PortraitMode .p24Deck{top:24.5%;left:50%;transform:translate(-50%,-50%) rotate(-12deg)}
