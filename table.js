@@ -1,5 +1,5 @@
 'use strict';
-const SiteInfo={"cache":"liuqi-card-club-1b43df6b4aa73b","files":["club.svg","disclaimer.html","fonts.txt","index.html","r/05870d18f15d50e270e3.webp","r/05a2860db67a9a1085da.webp","r/05cc4550c758b74f70cb.webp","r/06630c908fda9babe3e6.webp","r/06d9dd9eaeefba6ed18f.webp","r/075120317c1c5b25ae6e.webp","r/0b3040678b8c5ba147aa.webp","r/0d9d87beb26bed0e6eac.webp","r/119b79ba53eb1e48018f.webp","r/129254dd04daf7d2b2b4.webp","r/133804c038cd05c598b3.webp","r/15d33d07e797d6a62f9d.webp","r/17c4697109b912830123.webp","r/185bfddbb924f6006147.webp","r/1a814e62aee35337e810.webp","r/1b70345ee97160f1b0cc.webp","r/1b73ec354be808a71248.webp","r/1e376695c2fc7328e6e0.webp","r/1f6515936f3363c1f404.webp","r/2037ae03beedde29046c.webp","r/24b231d3150b7e9d6efa.webp","r/2530fe01e1798b35c289.webp","r/26fe0f20240aaf4c663e.webp","r/273683d363139349d6e0.webp","r/285ee1f8e812eb6f07b7.webp","r/28c93f1fd094af09e6b1.webp","r/2ab89f629eaf0bd379bd.webp","r/2aeb87cd774fc3ca6680.webp","r/2afcc5cbb8c122ecf7bf.webp","r/2c94482bf6a8c8624caa.webp","r/2e5a8ec6140243342e39.webp","r/2f08878540c9ff232812.mp3","r/30622a4a689e2ed202ad.svg","r/338f75092dc53d9aafc8.woff2","r/34b07758f64c8c2eacaf.bin","r/3623639a84d2391bc79b.webp","r/386b908c26422d7fb0e4.webp","r/3a1c110a6480ba5b8e20.webp","r/3ac84f5f425538904deb.webp","r/3b22abf615922df01f0c.webp","r/3c4ee7954f0529159c3b.webp","r/3f0a34b15cc3053f991d.webp","r/41ce30eaa3b8a1c54524.webp","r/424b8c5acad02b123c1b.woff2","r/42aaa24d3b64a5d68f14.svg","r/453751fc9ac954f0cfc2.webp","r/4e0ca76500ac266dca77.webp","r/4e66cc6fe7475054a384.webp","r/517fb6e701d60de5f0ca.webp","r/5508ef1b49a0191140db.webp","r/57f15971904867d2a29d.webp","r/58971a12e3377b7c0a24.webp","r/5c1ef8a7554a8bc9cbb2.woff2","r/60b609b2eea5099cffbb.webp","r/6386e2f1fe24a447c49b.webp","r/68e96e5b3c519f365329.webp","r/6a6f8334e6f9b2b1ec2c.webp","r/6bd9487060f3f6ecc622.webp","r/70472b5c46687ae085ee.webp","r/70c73d083f5ca527bbaf.webp","r/7342da453b363cb3ccb7.webp","r/75b79ae5e3594d8f0430.webp","r/76160a69cfb4221c839c.bin","r/7673e2ebd8a007b773c7.webp","r/7917ab6b1bdc0ef3c032.webp","r/79594fe256d3f6fbfa9f.webp","r/7cfb43094b050b7a2171.webp","r/7edb63bedf5df608f8ad.ogg","r/7f982df69b91d0deb6f4.webp","r/80d58c69a9a055bcd3d1.webp","r/88238afeab45a9a50c22.webp","r/88702f26b1f27e51181b.webp","r/8c73250fbbb8c1b7a670.webp","r/8d90bf4ee8df02b5444e.webp","r/8f8529223a6feb4a46df.webp","r/91ffb590adfae094223e.webp","r/94b44ade8c4120fd2cb3.webp","r/965474212c7f7ed1660e.bin","r/97786f3ce91be5de7bba.webp","r/9baa3f4ca1d702614e0e.webp","r/9cb0e3d0524dfaa0841d.webp","r/9d64b51f42364aec9001.webp","r/9e3e88b33e4da8037ec2.webp","r/a0327bcb24a1be30d7a3.webp","r/a2478e08b4b789c265e9.webp","r/a5c05d57cf4674703014.webp","r/a5c3d0bfff210c71e5d9.webp","r/a82f29294c6d349e8be1.webp","r/a9275af8b9d11b8d4925.webp","r/aafe06b59303ea701c26.webp","r/aba862a57e3c8cef3736.webp","r/ae0ba93c02f2219e0b7b.webp","r/af12734f4372a25d87dc.webp","r/b39bf21350fe762adc5c.webp","r/b57923bff599074acaa1.webp","r/b761ba2170aeb7a1fa4a.webp","r/b7de47852920bcb141ae.webp","r/bc93c0b6c734f2d3b5f4.webp","r/c195df8792928dffabb1.webp","r/c2cb894f34599d757f64.webp","r/c40d192794a7023ec77a.svg","r/c7298c4155d1844f4523.webp","r/c808d39f0a4fc571a5c0.webp","r/c85ed08d4116f5444a0c.webp","r/c93def9f4ae38b42fb8d.woff2","r/ccabac2443fa57a7d17f.webp","r/ce7300834b2bd5102ca1.webp","r/d3ceb827550f07da97c1.bin","r/d421ff6ea8f2f053ebf4.webp","r/d4cfd01251c03794e413.webp","r/d5287086865d9de549bf.webp","r/d5c43b44e87185489787.woff2","r/d613d927d7c41b5d31a0.webp","r/d7028ccaa65f4ce2cac3.webp","r/d85182a99e8bfdb65881.webp","r/d9deeed74275a7c0aea0.webp","r/dd5613d962381f52b1d0.webp","r/e2255e10fecebc7bdc0e.webp","r/e5b3b921ede4c089c0c7.mp3","r/e8dbbc03b682b34efc1e.webp","r/e8f07adf10d498d4550d.webp","r/ea211c569c4f6e61c7ad.webp","r/ed8944d25868a5c9c4a9.webp","r/edcc1ddf3170d3a3baf6.webp","r/f16025df1ce195cdf090.webp","r/f50b6e286edaff625516.webp","r/f5cded0287307c90a544.webp","r/f76bef3f95d340166ba1.webp","r/f896a1e7a8ff7d4b600a.webp","r/ff260911c81ed9b21e48.webp","table.css","table.js"],"media":{"cut0.webp":"r/2afcc5cbb8c122ecf7bf.webp","cut1.webp":"r/0d9d87beb26bed0e6eac.webp","cut10.webp":"r/3623639a84d2391bc79b.webp","cut11.webp":"r/d5287086865d9de549bf.webp","cut12.webp":"r/f76bef3f95d340166ba1.webp","cut13.webp":"r/57f15971904867d2a29d.webp","cut14.webp":"r/94b44ade8c4120fd2cb3.webp","cut15.webp":"r/68e96e5b3c519f365329.webp","cut16.webp":"r/1b73ec354be808a71248.webp","cut17.webp":"r/7342da453b363cb3ccb7.webp","cut18.webp":"r/88238afeab45a9a50c22.webp","cut19.webp":"r/ae0ba93c02f2219e0b7b.webp","cut2.webp":"r/f50b6e286edaff625516.webp","cut20.webp":"r/ccabac2443fa57a7d17f.webp","cut21.webp":"r/6a6f8334e6f9b2b1ec2c.webp","cut22.webp":"r/a82f29294c6d349e8be1.webp","cut23.webp":"r/80d58c69a9a055bcd3d1.webp","cut24.webp":"r/91ffb590adfae094223e.webp","cut25.webp":"r/9cb0e3d0524dfaa0841d.webp","cut26.webp":"r/d85182a99e8bfdb65881.webp","cut27.webp":"r/d7028ccaa65f4ce2cac3.webp","cut28.webp":"r/05a2860db67a9a1085da.webp","cut29.webp":"r/17c4697109b912830123.webp","cut3.webp":"r/26fe0f20240aaf4c663e.webp","cut30.webp":"r/3ac84f5f425538904deb.webp","cut31.webp":"r/119b79ba53eb1e48018f.webp","cut32.webp":"r/c85ed08d4116f5444a0c.webp","cut33.webp":"r/af12734f4372a25d87dc.webp","cut34.webp":"r/75b79ae5e3594d8f0430.webp","cut35.webp":"r/2037ae03beedde29046c.webp","cut36.webp":"r/f896a1e7a8ff7d4b600a.webp","cut4.webp":"r/7f982df69b91d0deb6f4.webp","cut5.webp":"r/3b22abf615922df01f0c.webp","cut6.webp":"r/075120317c1c5b25ae6e.webp","cut7.webp":"r/b761ba2170aeb7a1fa4a.webp","cut8.webp":"r/3c4ee7954f0529159c3b.webp","cut9.webp":"r/129254dd04daf7d2b2b4.webp","face0.webp":"r/05870d18f15d50e270e3.webp","face1.webp":"r/7673e2ebd8a007b773c7.webp","face10.webp":"r/4e66cc6fe7475054a384.webp","face11.webp":"r/70c73d083f5ca527bbaf.webp","face12.webp":"r/2ab89f629eaf0bd379bd.webp","face13.webp":"r/3a1c110a6480ba5b8e20.webp","face14.webp":"r/60b609b2eea5099cffbb.webp","face15.webp":"r/1b70345ee97160f1b0cc.webp","face16.webp":"r/24b231d3150b7e9d6efa.webp","face17.webp":"r/f5cded0287307c90a544.webp","face18.webp":"r/2c94482bf6a8c8624caa.webp","face19.webp":"r/bc93c0b6c734f2d3b5f4.webp","face2.webp":"r/06630c908fda9babe3e6.webp","face20.webp":"r/c7298c4155d1844f4523.webp","face21.webp":"r/0b3040678b8c5ba147aa.webp","face22.webp":"r/7cfb43094b050b7a2171.webp","face23.webp":"r/b7de47852920bcb141ae.webp","face24.webp":"r/a0327bcb24a1be30d7a3.webp","face25.webp":"r/b57923bff599074acaa1.webp","face26.webp":"r/58971a12e3377b7c0a24.webp","face27.webp":"r/a9275af8b9d11b8d4925.webp","face28.webp":"r/ea211c569c4f6e61c7ad.webp","face29.webp":"r/517fb6e701d60de5f0ca.webp","face3.webp":"r/15d33d07e797d6a62f9d.webp","face30.webp":"r/453751fc9ac954f0cfc2.webp","face31.webp":"r/aafe06b59303ea701c26.webp","face32.webp":"r/6bd9487060f3f6ecc622.webp","face33.webp":"r/2aeb87cd774fc3ca6680.webp","face34.webp":"r/06d9dd9eaeefba6ed18f.webp","face35.webp":"r/f16025df1ce195cdf090.webp","face36.webp":"r/97786f3ce91be5de7bba.webp","face4.webp":"r/1e376695c2fc7328e6e0.webp","face5.webp":"r/386b908c26422d7fb0e4.webp","face6.webp":"r/ff260911c81ed9b21e48.webp","face7.webp":"r/8f8529223a6feb4a46df.webp","face8.webp":"r/4e0ca76500ac266dca77.webp","face9.webp":"r/3f0a34b15cc3053f991d.webp","op0.webp":"r/79594fe256d3f6fbfa9f.webp","op1.webp":"r/ce7300834b2bd5102ca1.webp","op10.webp":"r/1f6515936f3363c1f404.webp","op11.webp":"r/8d90bf4ee8df02b5444e.webp","op12.webp":"r/2530fe01e1798b35c289.webp","op13.webp":"r/1a814e62aee35337e810.webp","op14.webp":"r/70472b5c46687ae085ee.webp","op15.webp":"r/185bfddbb924f6006147.webp","op16.webp":"r/28c93f1fd094af09e6b1.webp","op17.webp":"r/dd5613d962381f52b1d0.webp","op18.webp":"r/9d64b51f42364aec9001.webp","op19.webp":"r/b39bf21350fe762adc5c.webp","op2.webp":"r/9baa3f4ca1d702614e0e.webp","op20.webp":"r/d421ff6ea8f2f053ebf4.webp","op21.webp":"r/edcc1ddf3170d3a3baf6.webp","op22.webp":"r/aba862a57e3c8cef3736.webp","op23.webp":"r/41ce30eaa3b8a1c54524.webp","op24.webp":"r/d4cfd01251c03794e413.webp","op25.webp":"r/e2255e10fecebc7bdc0e.webp","op26.webp":"r/273683d363139349d6e0.webp","op27.webp":"r/285ee1f8e812eb6f07b7.webp","op28.webp":"r/8c73250fbbb8c1b7a670.webp","op29.webp":"r/c808d39f0a4fc571a5c0.webp","op3.webp":"r/a5c3d0bfff210c71e5d9.webp","op30.webp":"r/a2478e08b4b789c265e9.webp","op31.webp":"r/d613d927d7c41b5d31a0.webp","op32.webp":"r/5508ef1b49a0191140db.webp","op33.webp":"r/05cc4550c758b74f70cb.webp","op34.webp":"r/c195df8792928dffabb1.webp","op35.webp":"r/9e3e88b33e4da8037ec2.webp","op36.webp":"r/2e5a8ec6140243342e39.webp","op4.webp":"r/a5c05d57cf4674703014.webp","op5.webp":"r/e8dbbc03b682b34efc1e.webp","op6.webp":"r/88702f26b1f27e51181b.webp","op7.webp":"r/c2cb894f34599d757f64.webp","op8.webp":"r/6386e2f1fe24a447c49b.webp","op9.webp":"r/133804c038cd05c598b3.webp","seat0.webp":"r/ed8944d25868a5c9c4a9.webp","seat1.webp":"r/e8f07adf10d498d4550d.webp","seat2.webp":"r/d9deeed74275a7c0aea0.webp","port.ogg":"r/7edb63bedf5df608f8ad.ogg","port.mp3":"r/e5b3b921ede4c089c0c7.mp3","foley.mp3":"r/2f08878540c9ff232812.mp3"},"speech":{"voice_00_bomb.ogg":["r/76160a69cfb4221c839c.bin",0,26221],"voice_00_rocket.ogg":["r/76160a69cfb4221c839c.bin",26221,35322],"voice_01_bomb.ogg":["r/76160a69cfb4221c839c.bin",61543,15315],"voice_01_rocket.ogg":["r/76160a69cfb4221c839c.bin",76858,28047],"voice_02_bomb.ogg":["r/76160a69cfb4221c839c.bin",104905,25707],"voice_02_rocket.ogg":["r/76160a69cfb4221c839c.bin",130612,45169],"voice_03_bomb.ogg":["r/76160a69cfb4221c839c.bin",175781,22616],"voice_03_rocket.ogg":["r/76160a69cfb4221c839c.bin",198397,39539],"voice_04_bomb.ogg":["r/76160a69cfb4221c839c.bin",237936,30839],"voice_04_rocket.ogg":["r/76160a69cfb4221c839c.bin",268775,28349],"voice_05_bomb.ogg":["r/76160a69cfb4221c839c.bin",297124,11920],"voice_05_rocket.ogg":["r/76160a69cfb4221c839c.bin",309044,39543],"voice_06_bomb.ogg":["r/76160a69cfb4221c839c.bin",348587,18013],"voice_06_rocket.ogg":["r/76160a69cfb4221c839c.bin",366600,33186],"voice_07_bomb.ogg":["r/76160a69cfb4221c839c.bin",399786,18180],"voice_07_rocket.ogg":["r/76160a69cfb4221c839c.bin",417966,27065],"voice_08_bomb.ogg":["r/76160a69cfb4221c839c.bin",445031,20175],"voice_08_rocket.ogg":["r/76160a69cfb4221c839c.bin",465206,22273],"voice_09_bomb.ogg":["r/76160a69cfb4221c839c.bin",487479,28771],"voice_09_rocket.ogg":["r/76160a69cfb4221c839c.bin",516250,42634],"voice_10_bomb.ogg":["r/76160a69cfb4221c839c.bin",558884,20699],"voice_10_rocket.ogg":["r/76160a69cfb4221c839c.bin",579583,52921],"voice_11_bomb.ogg":["r/76160a69cfb4221c839c.bin",632504,17998],"voice_11_rocket.ogg":["r/76160a69cfb4221c839c.bin",650502,37330],"voice_12_bomb.ogg":["r/76160a69cfb4221c839c.bin",687832,16989],"voice_12_rocket.ogg":["r/76160a69cfb4221c839c.bin",704821,49048],"voice_13_bomb.ogg":["r/76160a69cfb4221c839c.bin",753869,28066],"voice_13_rocket.ogg":["r/76160a69cfb4221c839c.bin",781935,40364],"voice_14_bomb.ogg":["r/76160a69cfb4221c839c.bin",822299,22810],"voice_14_rocket.ogg":["r/76160a69cfb4221c839c.bin",845109,35230],"voice_15_bomb.ogg":["r/76160a69cfb4221c839c.bin",880339,25509],"voice_15_rocket.ogg":["r/76160a69cfb4221c839c.bin",905848,31891],"voice_16_bomb.ogg":["r/76160a69cfb4221c839c.bin",937739,19281],"voice_16_rocket.ogg":["r/76160a69cfb4221c839c.bin",957020,33723],"voice_17_bomb.ogg":["r/76160a69cfb4221c839c.bin",990743,17258],"voice_17_rocket.ogg":["r/76160a69cfb4221c839c.bin",1008001,28780],"voice_18_bomb.ogg":["r/76160a69cfb4221c839c.bin",1036781,16962],"voice_18_rocket.ogg":["r/76160a69cfb4221c839c.bin",1053743,23679],"voice_19_bomb.ogg":["r/76160a69cfb4221c839c.bin",1077422,26152],"voice_19_rocket.ogg":["r/76160a69cfb4221c839c.bin",1103574,36948],"voice_20_bomb.ogg":["r/76160a69cfb4221c839c.bin",1140522,26294],"voice_20_rocket.ogg":["r/76160a69cfb4221c839c.bin",1166816,43870],"voice_21_bomb.ogg":["r/76160a69cfb4221c839c.bin",1210686,23682],"voice_21_rocket.ogg":["r/76160a69cfb4221c839c.bin",1234368,27772],"voice_22_bomb.ogg":["r/76160a69cfb4221c839c.bin",1262140,31354],"voice_22_rocket.ogg":["r/76160a69cfb4221c839c.bin",1293494,38083],"voice_23_bomb.ogg":["r/76160a69cfb4221c839c.bin",1331577,24249],"voice_23_rocket.ogg":["r/76160a69cfb4221c839c.bin",1355826,29955],"voice_24_bomb.ogg":["r/76160a69cfb4221c839c.bin",1385781,16977],"voice_24_rocket.ogg":["r/76160a69cfb4221c839c.bin",1402758,22606],"voice_25_bomb.ogg":["r/76160a69cfb4221c839c.bin",1425364,34402],"voice_25_rocket.ogg":["r/76160a69cfb4221c839c.bin",1459766,19903],"voice_26_bomb.ogg":["r/76160a69cfb4221c839c.bin",1479669,16139],"voice_26_rocket.ogg":["r/76160a69cfb4221c839c.bin",1495808,20288],"voice_27_bomb.ogg":["r/76160a69cfb4221c839c.bin",1516096,20720],"voice_27_rocket.ogg":["r/76160a69cfb4221c839c.bin",1536816,24053],"voice_28_bomb.ogg":["r/76160a69cfb4221c839c.bin",1560869,32830],"voice_28_rocket.ogg":["r/76160a69cfb4221c839c.bin",1593699,44215],"voice_29_bomb.ogg":["r/76160a69cfb4221c839c.bin",1637914,19668],"voice_29_rocket.ogg":["r/76160a69cfb4221c839c.bin",1657582,26353],"voice_30_bomb.ogg":["r/76160a69cfb4221c839c.bin",1683935,14919],"voice_30_rocket.ogg":["r/76160a69cfb4221c839c.bin",1698854,27188],"voice_31_bomb.ogg":["r/76160a69cfb4221c839c.bin",1726042,24894],"voice_31_rocket.ogg":["r/76160a69cfb4221c839c.bin",1750936,36376],"voice_32_bomb.ogg":["r/76160a69cfb4221c839c.bin",1787312,20117],"voice_32_rocket.ogg":["r/76160a69cfb4221c839c.bin",1807429,29846],"voice_33_bomb.ogg":["r/76160a69cfb4221c839c.bin",1837275,20630],"voice_33_rocket.ogg":["r/76160a69cfb4221c839c.bin",1857905,33403],"voice_34_bomb.ogg":["r/76160a69cfb4221c839c.bin",1891308,15559],"voice_34_rocket.ogg":["r/76160a69cfb4221c839c.bin",1906867,22642],"voice_35_bomb.ogg":["r/76160a69cfb4221c839c.bin",1929509,31052],"voice_35_rocket.ogg":["r/76160a69cfb4221c839c.bin",1960561,41178],"voice_36_bomb.ogg":["r/76160a69cfb4221c839c.bin",2001739,20990],"voice_36_rocket.ogg":["r/76160a69cfb4221c839c.bin",2022729,29587],"voice_00_finish.ogg":["r/d3ceb827550f07da97c1.bin",0,25477],"voice_01_finish.ogg":["r/d3ceb827550f07da97c1.bin",25477,24295],"voice_02_finish.ogg":["r/d3ceb827550f07da97c1.bin",49772,32121],"voice_03_finish.ogg":["r/d3ceb827550f07da97c1.bin",81893,29039],"voice_04_finish.ogg":["r/d3ceb827550f07da97c1.bin",110932,23101],"voice_05_finish.ogg":["r/d3ceb827550f07da97c1.bin",134033,12370],"voice_06_finish.ogg":["r/d3ceb827550f07da97c1.bin",146403,21138],"voice_07_finish.ogg":["r/d3ceb827550f07da97c1.bin",167541,24108],"voice_08_finish.ogg":["r/d3ceb827550f07da97c1.bin",191649,13939],"voice_09_finish.ogg":["r/d3ceb827550f07da97c1.bin",205588,29076],"voice_10_finish.ogg":["r/d3ceb827550f07da97c1.bin",234664,36052],"voice_11_finish.ogg":["r/d3ceb827550f07da97c1.bin",270716,13806],"voice_12_finish.ogg":["r/d3ceb827550f07da97c1.bin",284522,35289],"voice_13_finish.ogg":["r/d3ceb827550f07da97c1.bin",319811,35984],"voice_14_finish.ogg":["r/d3ceb827550f07da97c1.bin",355795,21670],"voice_15_finish.ogg":["r/d3ceb827550f07da97c1.bin",377465,31596],"voice_16_finish.ogg":["r/d3ceb827550f07da97c1.bin",409061,15451],"voice_17_finish.ogg":["r/d3ceb827550f07da97c1.bin",424512,15347],"voice_18_finish.ogg":["r/d3ceb827550f07da97c1.bin",439859,17067],"voice_19_finish.ogg":["r/d3ceb827550f07da97c1.bin",456926,21669],"voice_20_finish.ogg":["r/d3ceb827550f07da97c1.bin",478595,12360],"voice_21_finish.ogg":["r/d3ceb827550f07da97c1.bin",490955,13955],"voice_22_finish.ogg":["r/d3ceb827550f07da97c1.bin",504910,31582],"voice_23_finish.ogg":["r/d3ceb827550f07da97c1.bin",536492,19962],"voice_24_finish.ogg":["r/d3ceb827550f07da97c1.bin",556454,20131],"voice_25_finish.ogg":["r/d3ceb827550f07da97c1.bin",576585,21583],"voice_26_finish.ogg":["r/d3ceb827550f07da97c1.bin",598168,13315],"voice_27_finish.ogg":["r/d3ceb827550f07da97c1.bin",611483,12989],"voice_28_finish.ogg":["r/d3ceb827550f07da97c1.bin",624472,39447],"voice_29_finish.ogg":["r/d3ceb827550f07da97c1.bin",663919,25269],"voice_30_finish.ogg":["r/d3ceb827550f07da97c1.bin",689188,19652],"voice_31_finish.ogg":["r/d3ceb827550f07da97c1.bin",708840,16828],"voice_32_finish.ogg":["r/d3ceb827550f07da97c1.bin",725668,20059],"voice_33_finish.ogg":["r/d3ceb827550f07da97c1.bin",745727,24285],"voice_34_finish.ogg":["r/d3ceb827550f07da97c1.bin",770012,13307],"voice_35_finish.ogg":["r/d3ceb827550f07da97c1.bin",783319,30442],"voice_36_finish.ogg":["r/d3ceb827550f07da97c1.bin",813761,25760],"voice_00_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",0,17517],"voice_00_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",17517,27597],"voice_01_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",45114,10797],"voice_01_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",55911,20541],"voice_02_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",76452,19197],"voice_02_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",95649,37005],"voice_03_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",132654,13485],"voice_03_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",146139,29949],"voice_04_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",176088,22557],"voice_04_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",198645,19869],"voice_05_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",218514,6765],"voice_05_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",225279,28941],"voice_06_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",254220,12141],"voice_06_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",266361,24573],"voice_07_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",290934,14157],"voice_07_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",305091,25581],"voice_08_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",330672,14493],"voice_08_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",345165,14493],"voice_09_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",359658,19533],"voice_09_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",379191,32301],"voice_10_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",411492,13149],"voice_10_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",424641,52797],"voice_11_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",477438,11133],"voice_11_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",488571,29613],"voice_12_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",518184,11805],"voice_12_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",529989,37005],"voice_13_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",566994,20205],"voice_13_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",587199,29277],"voice_14_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",616476,18861],"voice_14_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",635337,28941],"voice_15_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",664278,19533],"voice_15_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",683811,21885],"voice_16_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",705696,15501],"voice_16_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",721197,27933],"voice_17_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",749130,11805],"voice_17_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",760935,21885],"voice_18_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",782820,11469],"voice_18_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",794289,17517],"voice_19_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",811806,19533],"voice_19_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",831339,29277],"voice_20_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",860616,20877],"voice_20_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",881493,34989],"voice_21_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",916482,17181],"voice_21_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",933663,19869],"voice_22_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",953532,33309],"voice_22_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",986841,32637],"voice_23_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1019478,16173],"voice_23_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1035651,19869],"voice_24_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1055520,15501],"voice_24_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1071021,23229],"voice_25_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1094250,27597],"voice_25_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1121847,15837],"voice_26_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1137684,9117],"voice_26_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1146801,13821],"voice_27_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1160622,12813],"voice_27_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1173435,15837],"voice_28_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1189272,23565],"voice_28_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1212837,45405],"voice_29_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1258242,14157],"voice_29_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1272399,17517],"voice_30_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1289916,9117],"voice_30_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1299033,25581],"voice_31_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1324614,18861],"voice_31_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1343475,30285],"voice_32_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1373760,13485],"voice_32_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1387245,20877],"voice_33_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1408122,12813],"voice_33_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1420935,26589],"voice_34_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1447524,10125],"voice_34_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1457649,20541],"voice_35_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1478190,20877],"voice_35_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1499067,30957],"voice_36_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1530024,15165],"voice_36_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1545189,26253],"voice_00_finish.mp3":["r/965474212c7f7ed1660e.bin",0,32276],"voice_01_finish.mp3":["r/965474212c7f7ed1660e.bin",32276,28436],"voice_02_finish.mp3":["r/965474212c7f7ed1660e.bin",60712,43796],"voice_03_finish.mp3":["r/965474212c7f7ed1660e.bin",104508,84500],"voice_04_finish.mp3":["r/965474212c7f7ed1660e.bin",189008,25748],"voice_05_finish.mp3":["r/965474212c7f7ed1660e.bin",214756,11924],"voice_06_finish.mp3":["r/965474212c7f7ed1660e.bin",226680,27668],"voice_07_finish.mp3":["r/965474212c7f7ed1660e.bin",254348,32660],"voice_08_finish.mp3":["r/965474212c7f7ed1660e.bin",287008,14228],"voice_09_finish.mp3":["r/965474212c7f7ed1660e.bin",301236,92180],"voice_10_finish.mp3":["r/965474212c7f7ed1660e.bin",393416,157460],"voice_11_finish.mp3":["r/965474212c7f7ed1660e.bin",550876,32660],"voice_12_finish.mp3":["r/965474212c7f7ed1660e.bin",583536,140180],"voice_13_finish.mp3":["r/965474212c7f7ed1660e.bin",723716,116180],"voice_14_finish.mp3":["r/965474212c7f7ed1660e.bin",839896,88340],"voice_15_finish.mp3":["r/965474212c7f7ed1660e.bin",928236,96980],"voice_16_finish.mp3":["r/965474212c7f7ed1660e.bin",1025216,17300],"voice_17_finish.mp3":["r/965474212c7f7ed1660e.bin",1042516,21524],"voice_18_finish.mp3":["r/965474212c7f7ed1660e.bin",1064040,17684],"voice_19_finish.mp3":["r/965474212c7f7ed1660e.bin",1081724,29588],"voice_20_finish.mp3":["r/965474212c7f7ed1660e.bin",1111312,13076],"voice_21_finish.mp3":["r/965474212c7f7ed1660e.bin",1124388,15380],"voice_22_finish.mp3":["r/965474212c7f7ed1660e.bin",1139768,42644],"voice_23_finish.mp3":["r/965474212c7f7ed1660e.bin",1182412,36500],"voice_24_finish.mp3":["r/965474212c7f7ed1660e.bin",1218912,27284],"voice_25_finish.mp3":["r/965474212c7f7ed1660e.bin",1246196,28436],"voice_26_finish.mp3":["r/965474212c7f7ed1660e.bin",1274632,13076],"voice_27_finish.mp3":["r/965474212c7f7ed1660e.bin",1287708,12692],"voice_28_finish.mp3":["r/965474212c7f7ed1660e.bin",1300400,52628],"voice_29_finish.mp3":["r/965474212c7f7ed1660e.bin",1353028,38420],"voice_30_finish.mp3":["r/965474212c7f7ed1660e.bin",1391448,33812],"voice_31_finish.mp3":["r/965474212c7f7ed1660e.bin",1425260,18836],"voice_32_finish.mp3":["r/965474212c7f7ed1660e.bin",1444096,22292],"voice_33_finish.mp3":["r/965474212c7f7ed1660e.bin",1466388,33428],"voice_34_finish.mp3":["r/965474212c7f7ed1660e.bin",1499816,11924],"voice_35_finish.mp3":["r/965474212c7f7ed1660e.bin",1511740,37268],"voice_36_finish.mp3":["r/965474212c7f7ed1660e.bin",1549008,32660]},"mb":49};
+const SiteInfo={"cache":"liuqi-card-club-73b366c1967bcf","files":["club.svg","disclaimer.html","fonts.txt","index.html","r/05870d18f15d50e270e3.webp","r/05a2860db67a9a1085da.webp","r/05cc4550c758b74f70cb.webp","r/06630c908fda9babe3e6.webp","r/06d9dd9eaeefba6ed18f.webp","r/075120317c1c5b25ae6e.webp","r/0b3040678b8c5ba147aa.webp","r/0d9d87beb26bed0e6eac.webp","r/119b79ba53eb1e48018f.webp","r/129254dd04daf7d2b2b4.webp","r/133804c038cd05c598b3.webp","r/15d33d07e797d6a62f9d.webp","r/17c4697109b912830123.webp","r/185bfddbb924f6006147.webp","r/1a814e62aee35337e810.webp","r/1b70345ee97160f1b0cc.webp","r/1b73ec354be808a71248.webp","r/1e376695c2fc7328e6e0.webp","r/1f6515936f3363c1f404.webp","r/2037ae03beedde29046c.webp","r/24b231d3150b7e9d6efa.webp","r/2530fe01e1798b35c289.webp","r/26fe0f20240aaf4c663e.webp","r/273683d363139349d6e0.webp","r/285ee1f8e812eb6f07b7.webp","r/28c93f1fd094af09e6b1.webp","r/2ab89f629eaf0bd379bd.webp","r/2aeb87cd774fc3ca6680.webp","r/2afcc5cbb8c122ecf7bf.webp","r/2c94482bf6a8c8624caa.webp","r/2e5a8ec6140243342e39.webp","r/2f08878540c9ff232812.mp3","r/30622a4a689e2ed202ad.svg","r/338f75092dc53d9aafc8.woff2","r/34b07758f64c8c2eacaf.bin","r/3623639a84d2391bc79b.webp","r/386b908c26422d7fb0e4.webp","r/3a1c110a6480ba5b8e20.webp","r/3ac84f5f425538904deb.webp","r/3b22abf615922df01f0c.webp","r/3c4ee7954f0529159c3b.webp","r/3f0a34b15cc3053f991d.webp","r/41ce30eaa3b8a1c54524.webp","r/42aaa24d3b64a5d68f14.svg","r/453751fc9ac954f0cfc2.webp","r/4e0ca76500ac266dca77.webp","r/4e66cc6fe7475054a384.webp","r/517fb6e701d60de5f0ca.webp","r/52be4d8d266c57012994.woff2","r/5508ef1b49a0191140db.webp","r/57f15971904867d2a29d.webp","r/58971a12e3377b7c0a24.webp","r/60b609b2eea5099cffbb.webp","r/6386e2f1fe24a447c49b.webp","r/68e96e5b3c519f365329.webp","r/6a6f8334e6f9b2b1ec2c.webp","r/6bd9487060f3f6ecc622.webp","r/70472b5c46687ae085ee.webp","r/70c73d083f5ca527bbaf.webp","r/7342da453b363cb3ccb7.webp","r/75b79ae5e3594d8f0430.webp","r/76160a69cfb4221c839c.bin","r/7673e2ebd8a007b773c7.webp","r/7917ab6b1bdc0ef3c032.webp","r/79594fe256d3f6fbfa9f.webp","r/7cfb43094b050b7a2171.webp","r/7edb63bedf5df608f8ad.ogg","r/7f982df69b91d0deb6f4.webp","r/7f9e93dcf911c5619a97.woff2","r/80d58c69a9a055bcd3d1.webp","r/88238afeab45a9a50c22.webp","r/88702f26b1f27e51181b.webp","r/8c73250fbbb8c1b7a670.webp","r/8d90bf4ee8df02b5444e.webp","r/8f8529223a6feb4a46df.webp","r/91ffb590adfae094223e.webp","r/94b44ade8c4120fd2cb3.webp","r/965474212c7f7ed1660e.bin","r/97786f3ce91be5de7bba.webp","r/9baa3f4ca1d702614e0e.webp","r/9cb0e3d0524dfaa0841d.webp","r/9d64b51f42364aec9001.webp","r/9e3e88b33e4da8037ec2.webp","r/a0327bcb24a1be30d7a3.webp","r/a2478e08b4b789c265e9.webp","r/a5c05d57cf4674703014.webp","r/a5c3d0bfff210c71e5d9.webp","r/a82f29294c6d349e8be1.webp","r/a9275af8b9d11b8d4925.webp","r/aafe06b59303ea701c26.webp","r/aba862a57e3c8cef3736.webp","r/ae0ba93c02f2219e0b7b.webp","r/af12734f4372a25d87dc.webp","r/b39bf21350fe762adc5c.webp","r/b57923bff599074acaa1.webp","r/b761ba2170aeb7a1fa4a.webp","r/b7de47852920bcb141ae.webp","r/bc93c0b6c734f2d3b5f4.webp","r/c195df8792928dffabb1.webp","r/c2cb894f34599d757f64.webp","r/c40d192794a7023ec77a.svg","r/c718a654d8b2854c73fd.woff2","r/c7298c4155d1844f4523.webp","r/c808d39f0a4fc571a5c0.webp","r/c85ed08d4116f5444a0c.webp","r/ccabac2443fa57a7d17f.webp","r/ce7300834b2bd5102ca1.webp","r/d3ceb827550f07da97c1.bin","r/d421ff6ea8f2f053ebf4.webp","r/d4cfd01251c03794e413.webp","r/d5287086865d9de549bf.webp","r/d613d927d7c41b5d31a0.webp","r/d7028ccaa65f4ce2cac3.webp","r/d85182a99e8bfdb65881.webp","r/d9deeed74275a7c0aea0.webp","r/dd5613d962381f52b1d0.webp","r/e2255e10fecebc7bdc0e.webp","r/e5b3b921ede4c089c0c7.mp3","r/e8dbbc03b682b34efc1e.webp","r/e8f07adf10d498d4550d.webp","r/ea211c569c4f6e61c7ad.webp","r/ed8944d25868a5c9c4a9.webp","r/edcc1ddf3170d3a3baf6.webp","r/f16025df1ce195cdf090.webp","r/f4396589e9b740108543.woff2","r/f50b6e286edaff625516.webp","r/f5cded0287307c90a544.webp","r/f76bef3f95d340166ba1.webp","r/f896a1e7a8ff7d4b600a.webp","r/ff260911c81ed9b21e48.webp","reader.js","table.css","table.js"],"media":{"cut0.webp":"r/2afcc5cbb8c122ecf7bf.webp","cut1.webp":"r/0d9d87beb26bed0e6eac.webp","cut10.webp":"r/3623639a84d2391bc79b.webp","cut11.webp":"r/d5287086865d9de549bf.webp","cut12.webp":"r/f76bef3f95d340166ba1.webp","cut13.webp":"r/57f15971904867d2a29d.webp","cut14.webp":"r/94b44ade8c4120fd2cb3.webp","cut15.webp":"r/68e96e5b3c519f365329.webp","cut16.webp":"r/1b73ec354be808a71248.webp","cut17.webp":"r/7342da453b363cb3ccb7.webp","cut18.webp":"r/88238afeab45a9a50c22.webp","cut19.webp":"r/ae0ba93c02f2219e0b7b.webp","cut2.webp":"r/f50b6e286edaff625516.webp","cut20.webp":"r/ccabac2443fa57a7d17f.webp","cut21.webp":"r/6a6f8334e6f9b2b1ec2c.webp","cut22.webp":"r/a82f29294c6d349e8be1.webp","cut23.webp":"r/80d58c69a9a055bcd3d1.webp","cut24.webp":"r/91ffb590adfae094223e.webp","cut25.webp":"r/9cb0e3d0524dfaa0841d.webp","cut26.webp":"r/d85182a99e8bfdb65881.webp","cut27.webp":"r/d7028ccaa65f4ce2cac3.webp","cut28.webp":"r/05a2860db67a9a1085da.webp","cut29.webp":"r/17c4697109b912830123.webp","cut3.webp":"r/26fe0f20240aaf4c663e.webp","cut30.webp":"r/3ac84f5f425538904deb.webp","cut31.webp":"r/119b79ba53eb1e48018f.webp","cut32.webp":"r/c85ed08d4116f5444a0c.webp","cut33.webp":"r/af12734f4372a25d87dc.webp","cut34.webp":"r/75b79ae5e3594d8f0430.webp","cut35.webp":"r/2037ae03beedde29046c.webp","cut36.webp":"r/f896a1e7a8ff7d4b600a.webp","cut4.webp":"r/7f982df69b91d0deb6f4.webp","cut5.webp":"r/3b22abf615922df01f0c.webp","cut6.webp":"r/075120317c1c5b25ae6e.webp","cut7.webp":"r/b761ba2170aeb7a1fa4a.webp","cut8.webp":"r/3c4ee7954f0529159c3b.webp","cut9.webp":"r/129254dd04daf7d2b2b4.webp","face0.webp":"r/05870d18f15d50e270e3.webp","face1.webp":"r/7673e2ebd8a007b773c7.webp","face10.webp":"r/4e66cc6fe7475054a384.webp","face11.webp":"r/70c73d083f5ca527bbaf.webp","face12.webp":"r/2ab89f629eaf0bd379bd.webp","face13.webp":"r/3a1c110a6480ba5b8e20.webp","face14.webp":"r/60b609b2eea5099cffbb.webp","face15.webp":"r/1b70345ee97160f1b0cc.webp","face16.webp":"r/24b231d3150b7e9d6efa.webp","face17.webp":"r/f5cded0287307c90a544.webp","face18.webp":"r/2c94482bf6a8c8624caa.webp","face19.webp":"r/bc93c0b6c734f2d3b5f4.webp","face2.webp":"r/06630c908fda9babe3e6.webp","face20.webp":"r/c7298c4155d1844f4523.webp","face21.webp":"r/0b3040678b8c5ba147aa.webp","face22.webp":"r/7cfb43094b050b7a2171.webp","face23.webp":"r/b7de47852920bcb141ae.webp","face24.webp":"r/a0327bcb24a1be30d7a3.webp","face25.webp":"r/b57923bff599074acaa1.webp","face26.webp":"r/58971a12e3377b7c0a24.webp","face27.webp":"r/a9275af8b9d11b8d4925.webp","face28.webp":"r/ea211c569c4f6e61c7ad.webp","face29.webp":"r/517fb6e701d60de5f0ca.webp","face3.webp":"r/15d33d07e797d6a62f9d.webp","face30.webp":"r/453751fc9ac954f0cfc2.webp","face31.webp":"r/aafe06b59303ea701c26.webp","face32.webp":"r/6bd9487060f3f6ecc622.webp","face33.webp":"r/2aeb87cd774fc3ca6680.webp","face34.webp":"r/06d9dd9eaeefba6ed18f.webp","face35.webp":"r/f16025df1ce195cdf090.webp","face36.webp":"r/97786f3ce91be5de7bba.webp","face4.webp":"r/1e376695c2fc7328e6e0.webp","face5.webp":"r/386b908c26422d7fb0e4.webp","face6.webp":"r/ff260911c81ed9b21e48.webp","face7.webp":"r/8f8529223a6feb4a46df.webp","face8.webp":"r/4e0ca76500ac266dca77.webp","face9.webp":"r/3f0a34b15cc3053f991d.webp","op0.webp":"r/79594fe256d3f6fbfa9f.webp","op1.webp":"r/ce7300834b2bd5102ca1.webp","op10.webp":"r/1f6515936f3363c1f404.webp","op11.webp":"r/8d90bf4ee8df02b5444e.webp","op12.webp":"r/2530fe01e1798b35c289.webp","op13.webp":"r/1a814e62aee35337e810.webp","op14.webp":"r/70472b5c46687ae085ee.webp","op15.webp":"r/185bfddbb924f6006147.webp","op16.webp":"r/28c93f1fd094af09e6b1.webp","op17.webp":"r/dd5613d962381f52b1d0.webp","op18.webp":"r/9d64b51f42364aec9001.webp","op19.webp":"r/b39bf21350fe762adc5c.webp","op2.webp":"r/9baa3f4ca1d702614e0e.webp","op20.webp":"r/d421ff6ea8f2f053ebf4.webp","op21.webp":"r/edcc1ddf3170d3a3baf6.webp","op22.webp":"r/aba862a57e3c8cef3736.webp","op23.webp":"r/41ce30eaa3b8a1c54524.webp","op24.webp":"r/d4cfd01251c03794e413.webp","op25.webp":"r/e2255e10fecebc7bdc0e.webp","op26.webp":"r/273683d363139349d6e0.webp","op27.webp":"r/285ee1f8e812eb6f07b7.webp","op28.webp":"r/8c73250fbbb8c1b7a670.webp","op29.webp":"r/c808d39f0a4fc571a5c0.webp","op3.webp":"r/a5c3d0bfff210c71e5d9.webp","op30.webp":"r/a2478e08b4b789c265e9.webp","op31.webp":"r/d613d927d7c41b5d31a0.webp","op32.webp":"r/5508ef1b49a0191140db.webp","op33.webp":"r/05cc4550c758b74f70cb.webp","op34.webp":"r/c195df8792928dffabb1.webp","op35.webp":"r/9e3e88b33e4da8037ec2.webp","op36.webp":"r/2e5a8ec6140243342e39.webp","op4.webp":"r/a5c05d57cf4674703014.webp","op5.webp":"r/e8dbbc03b682b34efc1e.webp","op6.webp":"r/88702f26b1f27e51181b.webp","op7.webp":"r/c2cb894f34599d757f64.webp","op8.webp":"r/6386e2f1fe24a447c49b.webp","op9.webp":"r/133804c038cd05c598b3.webp","seat0.webp":"r/ed8944d25868a5c9c4a9.webp","seat1.webp":"r/e8f07adf10d498d4550d.webp","seat2.webp":"r/d9deeed74275a7c0aea0.webp","port.ogg":"r/7edb63bedf5df608f8ad.ogg","port.mp3":"r/e5b3b921ede4c089c0c7.mp3","foley.mp3":"r/2f08878540c9ff232812.mp3"},"speech":{"voice_00_bomb.ogg":["r/76160a69cfb4221c839c.bin",0,26221],"voice_00_rocket.ogg":["r/76160a69cfb4221c839c.bin",26221,35322],"voice_01_bomb.ogg":["r/76160a69cfb4221c839c.bin",61543,15315],"voice_01_rocket.ogg":["r/76160a69cfb4221c839c.bin",76858,28047],"voice_02_bomb.ogg":["r/76160a69cfb4221c839c.bin",104905,25707],"voice_02_rocket.ogg":["r/76160a69cfb4221c839c.bin",130612,45169],"voice_03_bomb.ogg":["r/76160a69cfb4221c839c.bin",175781,22616],"voice_03_rocket.ogg":["r/76160a69cfb4221c839c.bin",198397,39539],"voice_04_bomb.ogg":["r/76160a69cfb4221c839c.bin",237936,30839],"voice_04_rocket.ogg":["r/76160a69cfb4221c839c.bin",268775,28349],"voice_05_bomb.ogg":["r/76160a69cfb4221c839c.bin",297124,11920],"voice_05_rocket.ogg":["r/76160a69cfb4221c839c.bin",309044,39543],"voice_06_bomb.ogg":["r/76160a69cfb4221c839c.bin",348587,18013],"voice_06_rocket.ogg":["r/76160a69cfb4221c839c.bin",366600,33186],"voice_07_bomb.ogg":["r/76160a69cfb4221c839c.bin",399786,18180],"voice_07_rocket.ogg":["r/76160a69cfb4221c839c.bin",417966,27065],"voice_08_bomb.ogg":["r/76160a69cfb4221c839c.bin",445031,20175],"voice_08_rocket.ogg":["r/76160a69cfb4221c839c.bin",465206,22273],"voice_09_bomb.ogg":["r/76160a69cfb4221c839c.bin",487479,28771],"voice_09_rocket.ogg":["r/76160a69cfb4221c839c.bin",516250,42634],"voice_10_bomb.ogg":["r/76160a69cfb4221c839c.bin",558884,20699],"voice_10_rocket.ogg":["r/76160a69cfb4221c839c.bin",579583,52921],"voice_11_bomb.ogg":["r/76160a69cfb4221c839c.bin",632504,17998],"voice_11_rocket.ogg":["r/76160a69cfb4221c839c.bin",650502,37330],"voice_12_bomb.ogg":["r/76160a69cfb4221c839c.bin",687832,16989],"voice_12_rocket.ogg":["r/76160a69cfb4221c839c.bin",704821,49048],"voice_13_bomb.ogg":["r/76160a69cfb4221c839c.bin",753869,28066],"voice_13_rocket.ogg":["r/76160a69cfb4221c839c.bin",781935,40364],"voice_14_bomb.ogg":["r/76160a69cfb4221c839c.bin",822299,22810],"voice_14_rocket.ogg":["r/76160a69cfb4221c839c.bin",845109,35230],"voice_15_bomb.ogg":["r/76160a69cfb4221c839c.bin",880339,25509],"voice_15_rocket.ogg":["r/76160a69cfb4221c839c.bin",905848,31891],"voice_16_bomb.ogg":["r/76160a69cfb4221c839c.bin",937739,19281],"voice_16_rocket.ogg":["r/76160a69cfb4221c839c.bin",957020,33723],"voice_17_bomb.ogg":["r/76160a69cfb4221c839c.bin",990743,17258],"voice_17_rocket.ogg":["r/76160a69cfb4221c839c.bin",1008001,28780],"voice_18_bomb.ogg":["r/76160a69cfb4221c839c.bin",1036781,16962],"voice_18_rocket.ogg":["r/76160a69cfb4221c839c.bin",1053743,23679],"voice_19_bomb.ogg":["r/76160a69cfb4221c839c.bin",1077422,26152],"voice_19_rocket.ogg":["r/76160a69cfb4221c839c.bin",1103574,36948],"voice_20_bomb.ogg":["r/76160a69cfb4221c839c.bin",1140522,26294],"voice_20_rocket.ogg":["r/76160a69cfb4221c839c.bin",1166816,43870],"voice_21_bomb.ogg":["r/76160a69cfb4221c839c.bin",1210686,23682],"voice_21_rocket.ogg":["r/76160a69cfb4221c839c.bin",1234368,27772],"voice_22_bomb.ogg":["r/76160a69cfb4221c839c.bin",1262140,31354],"voice_22_rocket.ogg":["r/76160a69cfb4221c839c.bin",1293494,38083],"voice_23_bomb.ogg":["r/76160a69cfb4221c839c.bin",1331577,24249],"voice_23_rocket.ogg":["r/76160a69cfb4221c839c.bin",1355826,29955],"voice_24_bomb.ogg":["r/76160a69cfb4221c839c.bin",1385781,16977],"voice_24_rocket.ogg":["r/76160a69cfb4221c839c.bin",1402758,22606],"voice_25_bomb.ogg":["r/76160a69cfb4221c839c.bin",1425364,34402],"voice_25_rocket.ogg":["r/76160a69cfb4221c839c.bin",1459766,19903],"voice_26_bomb.ogg":["r/76160a69cfb4221c839c.bin",1479669,16139],"voice_26_rocket.ogg":["r/76160a69cfb4221c839c.bin",1495808,20288],"voice_27_bomb.ogg":["r/76160a69cfb4221c839c.bin",1516096,20720],"voice_27_rocket.ogg":["r/76160a69cfb4221c839c.bin",1536816,24053],"voice_28_bomb.ogg":["r/76160a69cfb4221c839c.bin",1560869,32830],"voice_28_rocket.ogg":["r/76160a69cfb4221c839c.bin",1593699,44215],"voice_29_bomb.ogg":["r/76160a69cfb4221c839c.bin",1637914,19668],"voice_29_rocket.ogg":["r/76160a69cfb4221c839c.bin",1657582,26353],"voice_30_bomb.ogg":["r/76160a69cfb4221c839c.bin",1683935,14919],"voice_30_rocket.ogg":["r/76160a69cfb4221c839c.bin",1698854,27188],"voice_31_bomb.ogg":["r/76160a69cfb4221c839c.bin",1726042,24894],"voice_31_rocket.ogg":["r/76160a69cfb4221c839c.bin",1750936,36376],"voice_32_bomb.ogg":["r/76160a69cfb4221c839c.bin",1787312,20117],"voice_32_rocket.ogg":["r/76160a69cfb4221c839c.bin",1807429,29846],"voice_33_bomb.ogg":["r/76160a69cfb4221c839c.bin",1837275,20630],"voice_33_rocket.ogg":["r/76160a69cfb4221c839c.bin",1857905,33403],"voice_34_bomb.ogg":["r/76160a69cfb4221c839c.bin",1891308,15559],"voice_34_rocket.ogg":["r/76160a69cfb4221c839c.bin",1906867,22642],"voice_35_bomb.ogg":["r/76160a69cfb4221c839c.bin",1929509,31052],"voice_35_rocket.ogg":["r/76160a69cfb4221c839c.bin",1960561,41178],"voice_36_bomb.ogg":["r/76160a69cfb4221c839c.bin",2001739,20990],"voice_36_rocket.ogg":["r/76160a69cfb4221c839c.bin",2022729,29587],"voice_00_finish.ogg":["r/d3ceb827550f07da97c1.bin",0,25477],"voice_01_finish.ogg":["r/d3ceb827550f07da97c1.bin",25477,24295],"voice_02_finish.ogg":["r/d3ceb827550f07da97c1.bin",49772,32121],"voice_03_finish.ogg":["r/d3ceb827550f07da97c1.bin",81893,29039],"voice_04_finish.ogg":["r/d3ceb827550f07da97c1.bin",110932,23101],"voice_05_finish.ogg":["r/d3ceb827550f07da97c1.bin",134033,12370],"voice_06_finish.ogg":["r/d3ceb827550f07da97c1.bin",146403,21138],"voice_07_finish.ogg":["r/d3ceb827550f07da97c1.bin",167541,24108],"voice_08_finish.ogg":["r/d3ceb827550f07da97c1.bin",191649,13939],"voice_09_finish.ogg":["r/d3ceb827550f07da97c1.bin",205588,29076],"voice_10_finish.ogg":["r/d3ceb827550f07da97c1.bin",234664,36052],"voice_11_finish.ogg":["r/d3ceb827550f07da97c1.bin",270716,13806],"voice_12_finish.ogg":["r/d3ceb827550f07da97c1.bin",284522,35289],"voice_13_finish.ogg":["r/d3ceb827550f07da97c1.bin",319811,35984],"voice_14_finish.ogg":["r/d3ceb827550f07da97c1.bin",355795,21670],"voice_15_finish.ogg":["r/d3ceb827550f07da97c1.bin",377465,31596],"voice_16_finish.ogg":["r/d3ceb827550f07da97c1.bin",409061,15451],"voice_17_finish.ogg":["r/d3ceb827550f07da97c1.bin",424512,15347],"voice_18_finish.ogg":["r/d3ceb827550f07da97c1.bin",439859,17067],"voice_19_finish.ogg":["r/d3ceb827550f07da97c1.bin",456926,21669],"voice_20_finish.ogg":["r/d3ceb827550f07da97c1.bin",478595,12360],"voice_21_finish.ogg":["r/d3ceb827550f07da97c1.bin",490955,13955],"voice_22_finish.ogg":["r/d3ceb827550f07da97c1.bin",504910,31582],"voice_23_finish.ogg":["r/d3ceb827550f07da97c1.bin",536492,19962],"voice_24_finish.ogg":["r/d3ceb827550f07da97c1.bin",556454,20131],"voice_25_finish.ogg":["r/d3ceb827550f07da97c1.bin",576585,21583],"voice_26_finish.ogg":["r/d3ceb827550f07da97c1.bin",598168,13315],"voice_27_finish.ogg":["r/d3ceb827550f07da97c1.bin",611483,12989],"voice_28_finish.ogg":["r/d3ceb827550f07da97c1.bin",624472,39447],"voice_29_finish.ogg":["r/d3ceb827550f07da97c1.bin",663919,25269],"voice_30_finish.ogg":["r/d3ceb827550f07da97c1.bin",689188,19652],"voice_31_finish.ogg":["r/d3ceb827550f07da97c1.bin",708840,16828],"voice_32_finish.ogg":["r/d3ceb827550f07da97c1.bin",725668,20059],"voice_33_finish.ogg":["r/d3ceb827550f07da97c1.bin",745727,24285],"voice_34_finish.ogg":["r/d3ceb827550f07da97c1.bin",770012,13307],"voice_35_finish.ogg":["r/d3ceb827550f07da97c1.bin",783319,30442],"voice_36_finish.ogg":["r/d3ceb827550f07da97c1.bin",813761,25760],"voice_00_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",0,17517],"voice_00_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",17517,27597],"voice_01_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",45114,10797],"voice_01_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",55911,20541],"voice_02_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",76452,19197],"voice_02_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",95649,37005],"voice_03_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",132654,13485],"voice_03_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",146139,29949],"voice_04_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",176088,22557],"voice_04_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",198645,19869],"voice_05_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",218514,6765],"voice_05_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",225279,28941],"voice_06_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",254220,12141],"voice_06_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",266361,24573],"voice_07_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",290934,14157],"voice_07_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",305091,25581],"voice_08_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",330672,14493],"voice_08_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",345165,14493],"voice_09_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",359658,19533],"voice_09_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",379191,32301],"voice_10_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",411492,13149],"voice_10_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",424641,52797],"voice_11_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",477438,11133],"voice_11_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",488571,29613],"voice_12_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",518184,11805],"voice_12_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",529989,37005],"voice_13_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",566994,20205],"voice_13_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",587199,29277],"voice_14_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",616476,18861],"voice_14_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",635337,28941],"voice_15_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",664278,19533],"voice_15_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",683811,21885],"voice_16_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",705696,15501],"voice_16_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",721197,27933],"voice_17_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",749130,11805],"voice_17_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",760935,21885],"voice_18_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",782820,11469],"voice_18_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",794289,17517],"voice_19_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",811806,19533],"voice_19_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",831339,29277],"voice_20_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",860616,20877],"voice_20_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",881493,34989],"voice_21_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",916482,17181],"voice_21_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",933663,19869],"voice_22_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",953532,33309],"voice_22_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",986841,32637],"voice_23_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1019478,16173],"voice_23_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1035651,19869],"voice_24_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1055520,15501],"voice_24_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1071021,23229],"voice_25_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1094250,27597],"voice_25_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1121847,15837],"voice_26_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1137684,9117],"voice_26_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1146801,13821],"voice_27_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1160622,12813],"voice_27_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1173435,15837],"voice_28_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1189272,23565],"voice_28_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1212837,45405],"voice_29_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1258242,14157],"voice_29_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1272399,17517],"voice_30_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1289916,9117],"voice_30_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1299033,25581],"voice_31_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1324614,18861],"voice_31_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1343475,30285],"voice_32_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1373760,13485],"voice_32_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1387245,20877],"voice_33_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1408122,12813],"voice_33_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1420935,26589],"voice_34_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1447524,10125],"voice_34_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1457649,20541],"voice_35_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1478190,20877],"voice_35_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1499067,30957],"voice_36_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1530024,15165],"voice_36_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1545189,26253],"voice_00_finish.mp3":["r/965474212c7f7ed1660e.bin",0,32276],"voice_01_finish.mp3":["r/965474212c7f7ed1660e.bin",32276,28436],"voice_02_finish.mp3":["r/965474212c7f7ed1660e.bin",60712,43796],"voice_03_finish.mp3":["r/965474212c7f7ed1660e.bin",104508,84500],"voice_04_finish.mp3":["r/965474212c7f7ed1660e.bin",189008,25748],"voice_05_finish.mp3":["r/965474212c7f7ed1660e.bin",214756,11924],"voice_06_finish.mp3":["r/965474212c7f7ed1660e.bin",226680,27668],"voice_07_finish.mp3":["r/965474212c7f7ed1660e.bin",254348,32660],"voice_08_finish.mp3":["r/965474212c7f7ed1660e.bin",287008,14228],"voice_09_finish.mp3":["r/965474212c7f7ed1660e.bin",301236,92180],"voice_10_finish.mp3":["r/965474212c7f7ed1660e.bin",393416,157460],"voice_11_finish.mp3":["r/965474212c7f7ed1660e.bin",550876,32660],"voice_12_finish.mp3":["r/965474212c7f7ed1660e.bin",583536,140180],"voice_13_finish.mp3":["r/965474212c7f7ed1660e.bin",723716,116180],"voice_14_finish.mp3":["r/965474212c7f7ed1660e.bin",839896,88340],"voice_15_finish.mp3":["r/965474212c7f7ed1660e.bin",928236,96980],"voice_16_finish.mp3":["r/965474212c7f7ed1660e.bin",1025216,17300],"voice_17_finish.mp3":["r/965474212c7f7ed1660e.bin",1042516,21524],"voice_18_finish.mp3":["r/965474212c7f7ed1660e.bin",1064040,17684],"voice_19_finish.mp3":["r/965474212c7f7ed1660e.bin",1081724,29588],"voice_20_finish.mp3":["r/965474212c7f7ed1660e.bin",1111312,13076],"voice_21_finish.mp3":["r/965474212c7f7ed1660e.bin",1124388,15380],"voice_22_finish.mp3":["r/965474212c7f7ed1660e.bin",1139768,42644],"voice_23_finish.mp3":["r/965474212c7f7ed1660e.bin",1182412,36500],"voice_24_finish.mp3":["r/965474212c7f7ed1660e.bin",1218912,27284],"voice_25_finish.mp3":["r/965474212c7f7ed1660e.bin",1246196,28436],"voice_26_finish.mp3":["r/965474212c7f7ed1660e.bin",1274632,13076],"voice_27_finish.mp3":["r/965474212c7f7ed1660e.bin",1287708,12692],"voice_28_finish.mp3":["r/965474212c7f7ed1660e.bin",1300400,52628],"voice_29_finish.mp3":["r/965474212c7f7ed1660e.bin",1353028,38420],"voice_30_finish.mp3":["r/965474212c7f7ed1660e.bin",1391448,33812],"voice_31_finish.mp3":["r/965474212c7f7ed1660e.bin",1425260,18836],"voice_32_finish.mp3":["r/965474212c7f7ed1660e.bin",1444096,22292],"voice_33_finish.mp3":["r/965474212c7f7ed1660e.bin",1466388,33428],"voice_34_finish.mp3":["r/965474212c7f7ed1660e.bin",1499816,11924],"voice_35_finish.mp3":["r/965474212c7f7ed1660e.bin",1511740,37268],"voice_36_finish.mp3":["r/965474212c7f7ed1660e.bin",1549008,32660]},"mb":49};
 'use strict';
 const WebAssets=(()=>{
  const assets=SiteInfo.media;
@@ -1062,6 +1062,468 @@ function hints(g,who=0){
  return plannedMoves(v,1,()=>0).map(m=>materialize(v.hand,m));
 }
 return {view,call,analyze,evaluate,choose,hints};
+});;
+/* Six Seven Club · posterior over joint hidden allocations. No host/RNG access. */
+(function(root,make){
+ if(typeof module!=='undefined'&&module.exports)module.exports=make(require('./rules.js'),require('./styles.js'));
+ else root.CardReader=make(root.DDZ,root.PlayStyle);
+})(this,function(D,Styles){
+'use strict';
+const {rank,counts,empty,list}=D, sum=a=>a.reduce((x,y)=>x+y,0);
+const choose=[[1],[1,1],[1,2,1],[1,3,3,1],[1,4,6,4,1]];
+const ranges=[1,2], descending=a=>a.slice().sort((x,y)=>y-x);
+// This is the ONLY boundary with live state. An opponent can be a length-only
+// object. Even for a replay, do not copy deck order, seed or hidden kitty.
+function visible(g,behavior=true){
+ const shown=g.boss>=0,history=g.history.map(h=>({who:h.who,cards:descending(h.cards),trick:h.trick}));
+ const hand=descending(g.hands[0]),sizes=[hand.length,g.hands[1].length,g.hands[2].length];
+ return {hand,sizes,boss:g.boss,kitty:shown?descending(g.kitty):[],mode:g.mode,level:g.level,
+   bidders:g.bids.map(b=>({who:b.who,value:b.value})),history,
+   style:behavior&&g.personal?[null,g.seats[1],g.seats[2]]:null,behavior:!!behavior};
+}
+function table(v){
+ const spent=new Set(v.history.flatMap(h=>h.cards)),shown=new Set([...spent,...v.hand]);
+ const held=[[],[],[]];
+ if(v.boss>=0)held[v.boss]=v.kitty.filter(x=>!spent.has(x));
+ const known=held.map(counts),pool=[],outside=empty();
+ for(let id=0;id<54;id++)if(!shown.has(id)){
+   outside[rank(id)]++;
+   if(!v.kitty.includes(id))pool.push(id);
+ }
+ const free=counts(pool),slots=ranges.map(p=>v.sizes[p]-held[p].length);
+ const limits=[null];
+ for(const p of ranges){
+   const have=slots[p-1],other=slots[2-p];
+   limits.push(free.map((n,r)=>[known[p][r]+Math.max(0,n-other),known[p][r]+Math.min(have,n)]));
+ }
+ return {outside,held,known,free,pool,slots,limits};
+}
+function longest(c,n){
+ let a=0,m=0;
+ for(let i=0;i<12;i++){a=c[i]>=n?a+1:0;if(a>m)m=a}
+ return m;
+}
+// Only the existence and lengths of these groups enter Brain.call / Styles.shift.
+function bidLikelihood(c,e){
+ const {v,b}=e, easy=v.level===0;
+ let center,width,cuts,limit;
+ if(easy){
+   center=c[14]*2.1+c[13]*1.5+c[12]+c[11]*.55+c[10]*.2+c.filter(n=>n===4).length*2.7+Styles.shift(v,c);
+   width=4.2;cuts=[0,2.85,4.2,5.8];limit=v.caller<0?2.85:v.bidRound===2?4.7:3.65+v.rob*.35;
+ }else{
+   center=c[14]*2.25+c[13]*1.45+c[12]*1.05+c[11]*.48+c[10]*.2;
+   for(let r=0;r<13;r++)center+=c[r]===4?3.3:c[r]===3?.5:0;
+   if(c[13]&&c[14])center+=.85;
+   const line=longest(c,1),pairs=longest(c,2),plane=longest(c,3),groups=[];
+   if(line>=5)groups.push({type:'line',n:line});
+   if(pairs>=3)groups.push({type:'pairs',n:pairs*2});
+   if(plane>=2)groups.push({type:'plane',n:plane*3});
+   if(line>=6)center+=.55;
+   if(plane>=2||pairs>=3)center+=.65;
+   center+=Styles.shift(v,c,groups);
+   width=v.level===1?1.6:.8;cuts=[0,3.15,4.45,6.2];limit=v.caller<0?3.2:v.bidRound===2?5.45:4.25+v.rob*.45;
+ }
+ const below=t=>Math.max(0,Math.min(1,.5+(t-center)/width));
+ if(v.mode==='rob')return b.value?1-below(limit):below(limit);
+ return b.value?(b.value===3?1:below(cuts[b.value+1]))-below(cuts[b.value]):below(cuts[v.highBid+1]);
+}
+// Each event retains counts of cards played by that seat FROM this point
+// on. Adding them to a candidate reconstructs what it held at that instant.
+function evidence(v){
+ const sizes=v.sizes.slice(),tail=[empty(),empty(),empty()],out=[];
+ let last=null;
+ const publicLog=v.history.map((a,i)=>{
+   if(a.cards.length)last=Object.assign(D.classify(a.cards),{who:a.who,at:i});
+   return {...a,play:a.cards.length?last:null,top:last};
+ });
+ for(let i=publicLog.length-1;i>=0;i--){
+   const a=publicLog[i],p=a.who;
+   sizes[p]+=a.cards.length;
+   for(const id of a.cards)tail[p][rank(id)]++;
+   if(!p)continue;
+   const prev=publicLog[i-1],top=prev&&a.trick===prev.trick?prev.top:null;
+   if(!a.play&&!top)continue;
+   const ally=!!top&&v.boss!==p&&v.boss!==top.who;
+   const enemy=p===v.boss?Math.min(sizes[0],sizes[3-p]):sizes[v.boss];
+   const style=v.style?Styles.get(v.style[p]):null;
+   out.push({p,kind:a.play?'move':'pass',index:i,trick:a.trick,top,ally,enemy,
+     passed:!!prev&&!prev.play,leaderSize:top?sizes[top.who]:0,move:a.play,used:a.cards,
+     size:sizes[p],level:v.level,style:style&&style.key!=='standard'?style:null,tail:tail[p].slice()});
+ }
+ for(const id of v.kitty)tail[v.boss][rank(id)]--;
+ let caller=-1,rob=0,highBid=0;
+ v.bidders.forEach((b,i)=>{
+   const p=b.who;
+   if(p)out.push({p,kind:'bid',index:i,b,tail:tail[p].slice(),
+     v:{mode:v.mode,p,level:v.level,highBid,caller,rob,bidRound:v.mode==='rob'&&i>=3?2:1,operator:v.style?v.style[p]:undefined}});
+   if(b.value){if(caller<0)caller=p;else if(v.mode==='rob')rob++;highBid=b.value}
+ });
+ return out;
+}
+function split(m,c){
+ let why=0;
+ for(let i=0;i<m.use.length;i+=2){
+   const r=m.use[i],n=m.use[i+1];
+   if(r>=13&&c[13]&&c[14])return 6;
+   if(c[r]===4&&n<4)return 5;
+   if(c[r]===3&&n<3)why=Math.max(why,4);
+   else if(c[r]===2&&n<2)why=Math.max(why,1);
+   if(r>=12||n>2)continue;
+   for(let k=1;k<=2;k++)if(c[r]>=k&&c[r]-n<k&&m.type!==(k===1?'line':'pairs')){
+     let lo=r,hi=r;
+     while(lo>0&&c[lo-1]>=k)lo--;
+     while(hi<11&&c[hi+1]>=k)hi++;
+     const len=k===1?5:3;
+     if(hi-lo+1>=len&&hi-r<len&&r-lo<len)why=Math.max(why,k+1);
+   }
+ }
+ return why;
+}
+// Disjoint explanations describe what a reply would have cost, never its
+// hidden intent. Keep a small likelihood for unusual decisions. Return the
+// chance of this pass, not the chance of owning a card.
+function passModel(c,e){
+ const can=D.enumerate(c,e.top);
+ if(!can.length)return {prob:1,why:0};
+ const {ally,enemy,size,style,level,top}=e;
+ const easy=level===0,urgent=enemy<=2,keep=size>6&&enemy>4;
+ let best=Infinity,pick=null,cost=0,plain=false;
+ for(const m of can){
+   if(m.n===size)return {prob:.012,why:ally?1:D.heavy(m)?2:10};
+   if(D.heavy(m))continue;
+   plain=true;
+   const k=split(m,c);
+   const rating=m.high*(easy?1.15:.84)+(m.high>=12?(m.high-11)*2.1:0)+
+    (k>=5?16:k===4?2:k===1?1.3:k?.25:0)*(easy?1.85:1.07);
+   if(rating<best){best=rating;pick=m;cost=k}
+ }
+ if(ally){
+   const defer=e.passed||easy||top.high>=8||e.leaderSize<=3||!plain||pick.high>=11||pick.n>=4;
+   return {prob:defer?1:Math.min(1,.89+(style?style.support*.09:0)),why:1};
+ }
+ if(!plain){
+   const n=can[0].n;
+   let prob=size-n<=2||urgent?.04:easy?.97:keep?.97:.72;
+   if(style&&!urgent&&size-n>2)prob-=style.fuse*.16;
+   return {prob:Math.min(1,Math.max(.025,prob)),why:2};
+ }
+ const r=pick.high,high=r>=11;
+ let prob=0;
+ if(cost>=5&&(easy?size>5&&enemy>1:keep))prob=1;
+ else if(easy&&size>5&&enemy>1)prob=1-(high?.47:1)*(r>top.high+4?.6:1);
+ else if(level===1&&enemy>3&&size>=7)prob=1-(r>=12&&pick.n<=2?.69:1)*(r>=10&&r-top.high>5?.68:1);
+ if(cost&&cost<5&&!urgent)prob=Math.max(prob,.08);
+ if(style&&!urgent){
+   if(cost&&cost<=4)prob-=style.breaks*.065;
+   if(high&&prob>0&&prob<1)prob-=style.press*.07;
+   if(style.key==='build'&&cost===4&&size>=8)prob=Math.max(prob,.52);
+ }
+ return {prob:Math.min(1,Math.max(level===2?.035:.02,prob)),why:cost?cost+2:high?9:10};
+}
+// A played card is hard evidence. Its timing is weak evidence only: a
+// player may overtake with a high card while still holding a cheaper one.
+function moveLog(c,e){
+ const {move:m,top,ally,style}=e;
+ if(e.size<=m.n+1||ally||D.heavy(m)||m.n>3||m.type==='rocket')return 0;
+ let val=0;
+ if(top&&top.type===m.type&&e.enemy>2){
+   for(let r=top.high+1;r<m.high;r++)if(c[r]===m.n){val-=e.level===0?.42:.75;break}
+ }
+ const n=c[m.high];
+ if(n>m.n)val-=n===4||m.high>12&&c[13]&&c[14]?1.6:(e.level===0?.54:.30)-(style?style.breaks*.12:0);
+ if(!top&&m.n===1&&e.size>6&&longest(c,1)>=5)val-=e.level===0?.03:.14;
+ return val;
+}
+
+// Count rank vectors only up to the current budget. When we can visit all
+// of them, each vector represents a product of binomial suit multiplicities.
+function space(t,max){
+ const n=t.slots[0],left=t.free,suffix=Array(16).fill(0),ways=[Array(n+1).fill(0)];ways[0][0]=1;
+ for(let i=14;i>=0;i--){
+   suffix[i]=suffix[i+1]+left[i];
+   const row=[],last=ways[ways.length-1];
+   for(let k=0;k<=n;k++){
+     let s=0;for(let j=0;j<=Math.min(k,left[i]);j++)s+=last[k-j];
+     row.push(Math.min(max+1,s));
+   }
+   ways.push(row);
+ }
+ const number=ways[15][n],a=t.known[1].slice();
+ function* visit(i,need,prior){
+   if(i===15){yield [a.slice(),prior];return}
+   for(let k=Math.max(0,need-suffix[i+1]);k<=Math.min(need,left[i]);k++){
+     a[i]=t.known[1][i]+k;
+     yield* visit(i+1,need-k,prior*choose[left[i]][k]);
+   }
+ }
+ return {number,all:()=>visit(0,n,1)};
+}
+function randomFor(key){
+ let h=2166136261;for(let i=0;i<key.length;i++)h=Math.imul(h^key.charCodeAt(i),16777619);
+ return ()=>{
+   let a=h=(h+0x6d2b79f5)|0;
+   a=Math.imul(a^(a>>>15),a|1);
+   a^=a+Math.imul(a^(a>>>7),a|61);
+   return ((a^(a>>>14))>>>0)/4294967296;
+ };
+}
+function handKey(c){
+ let k=0;for(let i=0;i<15;i++)k=5*k+c[i];return k;
+}
+function session(){return {key:'',perms:[],memo:new Map()}}
+function prepare(v,t,cache){
+ const original=[...t.pool,...v.history.flatMap(e=>e.who?e.cards.filter(id=>!v.kitty.includes(id)):[])].sort((a,b)=>a-b);
+ const key=JSON.stringify([original,v.boss,v.kitty,v.mode,v.level,v.style,v.behavior,v.bidders]);
+ if(key!==cache.key){
+   cache.key=key;cache.memo.clear();cache.perms.length=0;
+   // Keep the same draws across styles and behavioral settings. A decision
+   // can change likelihoods but can never change the random prior itself.
+   cache.random=randomFor(JSON.stringify(original));
+ }
+ // Project a persistent set of random orders onto today's unplayed deck.
+ // A newly exposed card only forces a replacement in incompatible deals.
+ const available=new Uint8Array(54);for(const id of t.pool)available[id]=1;
+ function draw(k){
+   if(!cache.perms[k]){
+     const deck=Uint8Array.from(original);
+     for(let i=deck.length-1;i>0;i--){
+       const j=Math.floor(cache.random()*(i+1)),tmp=deck[i];deck[i]=deck[j];deck[j]=tmp;
+     }
+     cache.perms.push(deck);
+   }
+   let need=t.slots[0];const c=t.known[1].slice();
+   for(const id of cache.perms[k]){
+     if(!need)break;
+     if(available[id]){c[rank(id)]++;need--}
+   }
+   return [c,1];
+ }
+ return draw;
+}
+function logsFor(e,cache,n){
+ // A cached judgement belongs to an exact public situation and a hypothesized
+ // rank vector THEN. Reuse it only when both match. Do not compound old weights.
+ const id=JSON.stringify([e.kind,e.p,e.index,e.size,e.enemy,e.top,e.ally,e.passed,e.leaderSize,e.move,e.b]);
+ let memo=cache.memo.get(id);
+ if(!memo){
+   if(cache.memo.size>=32)cache.memo.delete(cache.memo.keys().next().value);
+   memo=new Map();cache.memo.set(id,memo);
+ }
+ const cap=Math.max(200,Math.floor(40000/n));
+ const tmp=empty();
+ return (hand)=>{
+   for(let r=0;r<15;r++)tmp[r]=hand[r]+e.tail[r];
+   const k=handKey(tmp),cached=memo.get(k);
+   if(cached!==undefined)return cached;
+   let result;
+   if(e.kind==='bid'){
+     const p=bidLikelihood(tmp,e);
+     // Uncertain actions (including a possible old practice setting) never
+     // remove a legal hand. Bidding is evaluated BEFORE picking up the kitty.
+     result={log:Math.log(.012+.988*p)};
+   }else if(e.kind==='move')result={log:moveLog(tmp,e)};
+   else{
+     const m=passModel(tmp,e);
+     result={log:Math.log(m.prob),why:m.why};
+   }
+   if(memo.size<cap)memo.set(k,result);
+   return result;
+ };
+}
+function emptyStats(){
+ return {dist:list(15,()=>[0,0,0,0,0]),all:8191,any:0,combos:{big:0,small:0,rocket:0,bomb:0,heavy:0,two:0,twos:0,threeTwos:0,aces:0,line:0,pairs:0,plane:0,finish:0}};
+}
+const names=Object.keys(emptyStats().combos);
+function whole(c){
+ const a=[];
+ for(let r=0;r<15;r++)for(let j=0;j<c[r];j++)a.push(r>12?r+39:r*4+j);
+ return !!D.classify(a);
+}
+function collect(row,c,w,n){
+ const o=row.combos;
+ let line=0,pairs=0,trips=0,bomb=false,straight=false,sequence=false,plane=false;
+ for(let r=0;r<15;r++){
+   const a=c[r];row.dist[r][a]+=w;if(a===4)bomb=true;
+   if(r>=12)continue;
+   line=a?line+1:0;pairs=a>=2?pairs+1:0;trips=a>=3?trips+1:0;
+   if(line>=5)straight=true;if(pairs>=3)sequence=true;if(trips>=2)plane=true;
+ }
+ const rocket=c[13]&&c[14];
+ const flags=(c[14]?1:0)|(c[13]?2:0)|(rocket?4:0)|(bomb?8:0)|(bomb||rocket?16:0)|
+    (c[12]?32:0)|(c[12]>=2?64:0)|(c[12]>=3?128:0)|(c[11]>=2?256:0)|
+    (straight?512:0)|(sequence?1024:0)|(plane?2048:0)|(n&&n<=5&&whole(c)?4096:0);
+ row.all&=flags;row.any|=flags;
+ for(let i=0;i<names.length;i++)if(flags&(1<<i))o[names[i]]+=w;
+}
+// No behavior weighting: use exact hypergeometric marginals, even when a
+// complete joint enumeration would require millions of rank vectors.
+function plainMarginals(t,p,row){
+ const N=t.pool.length,H=t.slots[p-1],fixed=t.known[p];
+ const falling=(x,k)=>{let y=1;for(let i=0;i<k;i++)y*=x-i;return y};
+ for(let r=0;r<15;r++){
+   const n=t.free[r],d=row.dist[r];d.fill(0);
+   for(let j=0;j<=n;j++)d[j+fixed[r]]=choose[n][j]*falling(H,j)*falling(N-H,n-j)/falling(N,n);
+ }
+ const o=row.combos,dist=row.dist;
+ o.big=dist[14][1];o.small=dist[13][1];
+ o.rocket=!o.big||!o.small?0:fixed[13]||fixed[14]?o.big*o.small:falling(H,2)/falling(N,2);
+ o.two=1-dist[12][0];o.twos=sum(dist[12].slice(2));o.threeTwos=sum(dist[12].slice(3));o.aces=sum(dist[11].slice(2));
+ // Count ordinary ranks with at most three of each, then append the two
+ // jokers. This keeps P(any bomb) a true union rather than summing marginals.
+ let ways=Array(H+1).fill(0);ways[0]=1;
+ for(let r=0;r<13;r++){
+   const n=t.free[r],next=Array(H+1).fill(0);
+   for(let j=0;j<=n&&j+fixed[r]<4;j++)for(let h=j;h<=H;h++)next[h]+=choose[n][j]*ways[h-j];
+   ways=next;
+ }
+ let denom=1,clear=0,safe=0;
+ for(let i=1;i<=H;i++)denom=denom*(N-i+1)/i;
+ for(let a=0;a<=t.free[13];a++)for(let b=0;b<=t.free[14];b++){
+   const m=ways[H-a-b]||0;clear+=m;
+   if(!((fixed[13]+a)&&(fixed[14]+b)))safe+=m;
+ }
+ o.bomb=1-clear/denom;o.heavy=1-safe/denom;
+}
+// Hard bounds from public identities, sizes and impossible groups. A rare
+// event missed by random draws does not turn into a mathematical exclusion.
+function certainty(t,p,n){
+ const a=t.limits[p],slots=t.slots[p-1],known=t.known[p];
+ const at=(r,m)=>a[r][0]>=m?1:a[r][1]<m?0:-1;
+ const group=(i,j,k)=>{
+   let need=0;
+   for(let r=i;r<=j;r++){
+     if(a[r][1]<k)return 0;
+     need+=Math.max(0,k-known[r]);
+   }
+   if(need>slots)return 0;
+   return need===0?1:-1;
+ };
+ const run=(len,k)=>{
+   let maybe=0;
+   for(let i=0;i<=12-len;i++){const x=group(i,i+len-1,k);if(x===1)return 1;if(x===-1)maybe=-1}
+   return maybe;
+ };
+ const bomb=run(1,4)===0?at(12,4):at(12,4)===1?1:run(1,4);
+ const rocket=group(13,14,1);
+ return {big:at(14,1),small:at(13,1),rocket,bomb,heavy:bomb===1||rocket===1?1:bomb===0&&rocket===0?0:-1,
+   two:at(12,1),twos:at(12,2),threeTwos:at(12,3),aces:at(11,2),line:run(5,1),pairs:run(3,2),plane:run(2,3),finish:n===1?1:-1};
+}
+
+function* compute(v,budget,cache=session()){
+ if(v.boss<0)throw Error('unrevealed');
+ const t=table(v);
+ if(t.slots.some(n=>n<0)||sum(t.slots)!==t.pool.length)throw Error('counts');
+ budget=Math.max(1,Math.min(5000,budget|0));
+ const draw=prepare(v,t,cache),s=space(t,budget),exact=s.number<=budget;
+ const all=exact?s.all():null,count=exact?s.number:budget;
+ const evs=v.behavior?evidence(v):[],passes=[];
+ const checks=evs.map(e=>{
+   const evalAt=logsFor(e,cache,evs.length);
+   if(e.kind==='pass'){
+     const ref=passes.length;
+     passes.push({index:e.index,who:e.p,trick:e.trick,top:e.top,ally:e.ally,why:Array(11).fill(0),
+       prior:[0,0,0,0],without:0,after:[0,0,0,0],seen:0});
+     return {p:e.p,evalAt,ref};
+   }
+   return {p:e.p,evalAt,ref:-1};
+ });
+ const nPass=passes.length;
+ const rows=[],right=empty(),why=new Uint8Array(nPass*count),factors=new Float64Array(nPass*count);
+ let peak=-Infinity;
+ for(let i=0;i<count;i++){
+   const [left,mult]=exact?all.next().value:draw(i);
+   for(let r=0;r<15;r++)right[r]=t.outside[r]-left[r];
+   let log=0;
+   for(const op of checks){
+     const result=op.evalAt(op.p===1?left:right);
+     log+=result.log;
+     if(op.ref>=0){
+       const slot=nPass*i+op.ref;why[slot]=result.why;factors[slot]=result.log;
+     }
+   }
+   rows.push({left,mult,log});if(log>peak)peak=log;
+   if((i&15)===15)yield;
+ }
+ // Temper the whole likelihood only for severe sample collapse. The prior
+ // always retains the correct multiplicity. No duplicated evidence or
+ // repeated multiplication upon re-opening the panel.
+ let total=0,ess=0,power=1;
+ for(let attempt=0;attempt<5;attempt++){
+   let squares=0;total=0;
+   for(const a of rows){a.w=a.mult*Math.exp((a.log-peak)*power);total+=a.w;squares+=a.w*a.w}
+   ess=total*total/squares;
+   if(exact||ess>=Math.min(80,count*.07)||attempt===4)break;
+   power*=.72;
+ }
+ const seats=[null,emptyStats(),emptyStats()];
+ for(let i=0;i<count;i++){
+   const {left,w}=rows[i],q=w/total;
+   for(let r=0;r<15;r++)right[r]=t.outside[r]-left[r];
+   collect(seats[1],left,q,v.sizes[1]);collect(seats[2],right,q,v.sizes[2]);
+   for(let j=0;j<nPass;j++){
+     const e=passes[j],where=nPass*i+j,k=why[where];
+     e.why[k]+=q;e.seen|=1<<k;
+     // Remove just this pass from the posterior, keeping later public cards
+     // constant. This is not a claim to know the exact reasoning of a player.
+     const c=e.who===1?left:right,prior=q*Math.exp(-power*factors[where]);
+     e.without+=prior;
+     if(c[13]&&c[14]){e.prior[0]+=prior;e.after[0]+=q}
+     if(c[14]){e.prior[1]+=prior;e.after[1]+=q}
+     if(c[13]){e.prior[2]+=prior;e.after[2]+=q}
+     if(c.includes(4)){e.prior[3]+=prior;e.after[3]+=q}
+   }
+   if((i&63)===63)yield;
+ }
+ for(const e of passes){
+   e.prior=e.prior.map(x=>x/e.without);
+   delete e.without;
+ }
+ for(const p of ranges){
+   const a=seats[p];
+   a.certain=certainty(t,p,v.sizes[p]);
+   if(exact)names.forEach((k,i)=>{
+     if(k==='finish'&&v.sizes[p]>5)return;
+     a.certain[k]=a.all&(1<<i)?1:a.any&(1<<i)?-1:0;
+   });
+   delete a.all;delete a.any;
+   if(!v.behavior)plainMarginals(t,p,a);
+   for(const k of names)if(a.certain[k]>=0)a.combos[k]=a.certain[k];
+ }
+ return {count,exact,ess:Math.floor(ess+.000001),power,seats,passes};
+}
+function solve(v,budget,cache){
+ const work=compute(v,budget,cache);
+ let step;do{step=work.next()}while(!step.done);
+ return step.value;
+}
+// Cooperatively cancellable batches also work on WebViews without Workers.
+function pump(work,current,done,fail,ms,delay=0){
+ function slice(){
+   if(!current())return;
+   try{
+     const start=performance.now();
+     do{
+       const next=work.next();
+       if(next.done){done(next.value);return}
+     }while(performance.now()-start<ms);
+     setTimeout(slice,delay);
+   }catch(err){fail(err)}
+ }
+ setTimeout(slice,0);
+}
+function serve(scope){
+ const cache=session();
+ let id=0;
+ scope.onmessage=({data})=>{
+   id=data.id;
+   if(!data.view)return;
+   const start=performance.now();
+   pump(compute(data.view,data.budget,cache),()=>id===data.id,
+       result=>scope.postMessage({id,result,ms:performance.now()-start}),
+       ()=>scope.postMessage({id,error:true}),30);
+ };
+}
+return Object.freeze({visible,table,session,compute,solve,pump,serve,bidLikelihood});
 });;
 'use strict';
 const D=DDZ;
@@ -2869,10 +3331,14 @@ const NATIVE=false;
 const CLUB_VERSION=document.querySelector('meta[name="game-version"]').content;
 
 const storageKey='jiuyi-card-club.port.v1';
-const defaults={mode:'rob',level:0,speed:1,timed:true,music:true,voice:true,voiceLevel:1,sound:true,vibe:true,autoPass:false,intro:true,seatArt:1,smart:true,personal:true};
+const readingDefaults=Object.freeze({readOn:true,readHands:true,readActions:true,readRisk:false,readMode:0,readAhead:true,readAdapt:true});
+const defaults={mode:'rob',level:0,speed:1,timed:true,music:true,voice:true,voiceLevel:1,sound:true,vibe:true,autoPass:false,intro:true,seatArt:1,smart:true,personal:true,...readingDefaults};
 function read(key,def){try{const s=localStorage.getItem(key);return s==null?def:JSON.parse(s)}catch(e){return def}}
 const db=read(storageKey,{});
 const prefs=Object.assign({},defaults,db.prefs);
+for(const [key,def] of Object.entries(readingDefaults)){
+ if(key==='readMode'?![0,1,2,3].includes(prefs[key]):typeof prefs[key]!=='boolean')prefs[key]=def;
+}
 // Settings are for the next deal. An unfinished formal game owns its difficulty.
 const aiRules=1;
 if(db.aiRules!==aiRules||![0,1,2].includes(prefs.level))prefs.level=0;
@@ -3024,6 +3490,7 @@ function mainAction(a,arg){
    if(a==='start')return mj.table?resumeMahjong():startMahjong();
  }
  if(a==='profile'&&Seats.exists(+arg))return open('profile',+arg);
+ if(a==='readseat'&&active==='match'&&g&&g.stage==='play'&&prefs.readOn&&prefs.readHands)return open('count',+arg);
  if(a==='titles')return open('titles');
  if(a==='ledger'&&g)return open('ledger');
  if(a==='promoted')return dismissPromotion();
@@ -3076,6 +3543,8 @@ window.goBack=function(){
 window.gameVisible=function(visible){
  if(visible===!unseen)return;
  unseen=!visible;
+ if(unseen)ReadEngine.stop();
+ else if(active==='match'&&g)ReaderUI.resume();
  if(unseen){if(panel==='mjpreview')MJPreview.stop();MJMotion.stop(true);suspendClock();save();AudioFx.suspend()}
  else{if(panel==='mjpreview')MJPreview.start(panelArg);AudioFx.sync();resumeClock()}
  VoiceFx.sync();
@@ -5104,6 +5573,7 @@ let task=null, clockRef=0, drag=null;
 let chosen=new Set(),suggestions=null, hintIndex=0, currentHand=[],layout={},maxRemaining=0;
 let handKey='',prevPlayed=null,stickerTimer=0;
 function cancelAll(keepVoice=false){
+ ReadEngine.stop();
  if(active==='mahjong'||mj.mode)MJMotion.stop(true);
  CutIn.clear(keepVoice);
  if(task)clearTimeout(task.id);
@@ -5343,7 +5813,7 @@ function updateSeat(node,p){
  if(!node.firstElementChild){
    node.innerHTML='<div class="seatinfo'+(p===0?' self':'')+'">'+portrait(id)+
     '<div class="tag"><b>'+esc(pname(p))+'</b><div class="badge"></div></div>'+
-    '<div class="leftnum">'+icon('cards')+'<b></b></div></div>'+
+    '<div class="leftnum">'+icon('cards')+'<b></b></div>'+(p?button('readseat:'+p,'','readSeatBtn','查看'+pname(p)+'手牌推测','hidden'):'')+'</div>'+
     (p&&g.personal?Personality.tableTag(id):'')+(p?'<div class="alarm" hidden></div>':'');
  }
  const hot=(!motion&&g.turn===p)||(motion==='draw'&&g.starter===p)||motion==='crown'&&boss;
@@ -5457,11 +5927,11 @@ function drawTable(){
  if(!g)return;
  const withHand=motion!=='ready'&&motion!=='draw';
  scene.className='table';
- const stageKey=g.seats.join('-')+'|'+g.personal+'|'+prefs.seatArt+'|'+W+'x'+H;
+ const stageKey=g.seats.join('-')+'|'+g.personal+'|'+prefs.seatArt+'|'+W+'x'+H+'|'+prefs.readOn;
  if(!$('centerboard')||scene.dataset.desk!==stageKey){
    scene.dataset.desk=stageKey;handKey='';
    const topline='<div class="gamehead"><div>'+button('pause',icon('leave')+'离场','headbutton leave')+
-    iconBtn('history','history','出牌记录','headbutton')+iconBtn('count','count','记牌器','headbutton')+'</div>'+
+    iconBtn('history','history','出牌记录','headbutton')+ReaderUI.tableButton()+'</div>'+
     '<div>'+button('rules',icon('cards')+'牌型表','headbutton')+BrowserUI.fullButton('headbutton')+iconBtn('help','help','规则','headbutton')+iconBtn('settings','settings','设置','headbutton')+'</div></div>';
    scene.innerHTML='<div class="desk fill" data-do="surface"></div><div class="lightfield"></div>'+side(1)+side(2)+
    '<div class="tabletop" id="bonus"></div><div class="tabletop" id="centerboard"></div>'+topline+'<button type="button" class="gamemode" id="mult" data-do="ledger" aria-label="查看本局积分倍率"></button>'+
@@ -5469,6 +5939,7 @@ function drawTable(){
    '<div id="picknotice" hidden></div><div id="actions"></div><div id="stickers"></div>';
  }
  refreshSide(1);refreshSide(2);refreshBonus();
+ ReaderUI.table();
  const counter=$('mult'),oldRate=counter.dataset.rate;
  replaceChanged(counter,rateWidget(g));
  counter.dataset.rate=String(g.mult);
@@ -5596,7 +6067,7 @@ function open(name,arg=null){
  dismissPromotion();
  if(name==='personal')draft=null;
  if(panel)stack.push({panel,arg:panelArg,tab,scroll:$('scrollbody')?$('scrollbody').scrollTop:0});
- panel=name;panelArg=arg;tab=0;panels.hidden=false;suspendClock();releaseDrag();
+ panel=name;panelArg=arg;tab=name==='count'&&(arg===1||arg===2)?arg:0;panels.hidden=false;suspendClock();releaseDrag();
  if(active==='match')paintChoice();
  paintPanel();
 }
@@ -5628,7 +6099,7 @@ function settingsBody(){
  selectLine('speed','节奏',['舒缓','标准','快速'])+selectLine('seatArt','牌桌形象',['持牌','立绘'])+
  switcher('personal','干员牌风')+
  '<div class="setnote">'+note+'</div></div>'+
- '<div class="setcol"><h3>操作与声音</h3><div class="switchgrid">'+
+ '<div class="setcol"><h3 class="readHeading">操作与声音'+ReaderUI.entry()+'</h3><div class="switchgrid">'+
  switcher('intro','开场动画')+switcher('timed','回合计时')+switcher('autoPass','无牌自动过')+switcher('smart','智能滑选')+
  switcher('music','背景音乐')+switcher('sound','游戏音效')+BrowserUI.extraSetting()+switcher('voice','干员语音')+'</div>'+
  '<div class="setnote">计时开启后，夺权 15 秒，出牌 20 秒</div></div></div>'+
@@ -5657,6 +6128,7 @@ function rulesBody(){
 }
 function helpBody(){
  const info=[
+ ['智能读牌','点牌桌左上角「读牌」看两家还剩哪些牌，点对家头像直接看该家推测。底牌亮出后才开始推算。「行为分析」可查看一次不出时，可能是接不住，还是要拆组或用炸。预估只依据你看到的牌和公开动作。设置中可以切换计算精度或关闭读牌。'],
  ['离线游玩','首次联网进入大厅，在存档中选择保存到本机。显示已就绪后，请用同一浏览器访问原网址。清理网站数据前请导出进度。'],
  ['浏览器操作','手机横握游玩。电脑可以用鼠标拖选手牌，按 Enter 开始、继续对局或出牌，空格键切换提示，退格键清空选牌。数字 1 夺权，数字 1 至 3 叫分，P 或 0 放弃或不出。Esc 返回，支持全屏时按 F 切换。'],
  ['离线存档','可在大厅或设置中导出 JSON 存档。换设备时，打开同一版网页并导入存档即可继续。浏览器与安卓安装版各自保存进度。'],
@@ -5688,6 +6160,7 @@ function question(title,content,action,yes){
  return pane(title,'','<p class="question">'+content+'</p><div class="panelfoot">'+button('backpanel','取消','plain')+button(action,yes,'yellow')+'</div>','compact');
 }
 function countBody(){
+ if(prefs.readOn)return ReaderUI.body();
  const known=Brain.view(g,0).outside.slice().reverse();
  return pane('记牌器','UNSEEN CARDS','<p class="note">下方数字表示手牌和已出牌之外还剩多少张。</p><div class="counter">'+known.map((n,i)=>'<div class="'+(!n?'empty':'')+'"><span>'+D.ranks[14-i]+'</span><b>'+n+'</b></div>').join('')+'</div>'+
  '<div class="panelfoot">'+button('history','查看牌谱','plain')+button('backpanel','返回牌桌','yellow')+'</div>','counterbox');
@@ -5782,6 +6255,9 @@ function paintPanel(){
   case 'records':html=recordsBody();break;
   case 'history':case 'oldgame':html=historyBody();break;
   case 'count':html=countBody();break;
+  case 'readprefs':html=ReaderUI.settings();break;
+  case 'readdist':html=ReaderUI.detail(panelArg);break;
+  case 'readpass':html=ReaderUI.eventDetail(panelArg);break;
   case 'pause':html=pauseBody();break;
   case 'chat':html=pane('快捷表情','QUICK CHAT','<div class="sayings">'+greetings.map((s,i)=>button('say:'+i,rabbit()+s)).join('')+'</div>','chatbox');break;
   case 'rights':html=ClubSite.terms();break;
@@ -5808,6 +6284,7 @@ function paintPanel(){
 }
 function panelAction(a,arg){
  if(a==='cacheclub'&&panel==='websave')return ClubSite.offline();
+ if(a.startsWith('read')||panel==='readprefs'&&(a==='toggle'||a==='set'))return ReaderUI.action(a,arg);
  if(QuickPick.owns(panel)&&a!=='backpanel')return QuickPick.action(a,arg);
  if(a==='voices')return VoiceUI.show(panel==='cutpreview'?panelArg:panel==='mjpreview'?panelArg.id:mj.mode?mjSampleSeat():(active==='match'?g.seats[0]:lineup[0]));
  if(panel==='voices'&&a!=='backpanel')return VoiceUI.action(a,arg);
@@ -5853,6 +6330,335 @@ function panelAction(a,arg){
     if(active==='home')render();
  }
 };
+'use strict';
+// A single worker per active game, a single current result and no saved inference.
+const ReadEngine=(()=>{
+ const inline='';
+ const modes=['自动','节能','标准','精细'];
+ const budgets=[400,800,1200,2000,3000],base=[2,0,2,4],manual=[4000,500,1500,5000];
+ let actor=null,url=null,serial=0,entry=null,local=null,unavailable=false,watch=0;
+ let automatic=2,fast=0,ceiling=4,quiet=0;
+ function amount(mode,deep,adapt){
+   const limit=adapt?ceiling:4;
+   if(deep)return Math.min(manual[mode],adapt&&ceiling<4?Math.max(500,budgets[limit]*1.25):5000);
+   const ix=Math.min(limit,mode===0?automatic:base[mode]);
+   return mode===3&&ix===4?3600:budgets[ix];
+ }
+ // Use measured elapsed cost, not user agent guesses. A long update lowers
+ // the next budget immediately. Promotion needs several fast updates.
+ function tune(ms,job,exact){
+   if(exact||job.deep)return;
+   if(ms>100){
+     ceiling=Math.max(0,Math.min(ceiling,budgets.findIndex(n=>n>=Math.min(3000,job.budget))-1));
+     automatic=Math.max(0,automatic-(ms>180?2:1));fast=quiet=0;
+   }else{
+     fast=ms<42?fast+1:0;
+     quiet=ms<65?quiet+1:0;
+     if(fast>=3){automatic=Math.min(4,automatic+1);fast=0}
+     if(quiet>=6){ceiling=Math.min(4,ceiling+1);quiet=0}
+   }
+ }
+ function closeWorker(){
+   clearTimeout(watch);
+   if(actor)actor.terminate();actor=null;
+   if(url)URL.revokeObjectURL(url);url=null;
+ }
+ function stop(){
+   serial++;entry=null;local=null;closeWorker();
+ }
+ function eligible(){
+   return prefs.readOn&&(prefs.readHands||prefs.readActions)&&active==='match'&&!mj.mode&&
+     !unseen&&g&&g.stage==='play'&&g.boss>=0;
+ }
+ function fallback(job){
+   if(!job||job.id!==serial||!job.pending)return;
+   if(job.local)return fail(job);
+   closeWorker();unavailable=true;job.local=true;local=local||CardReader.session();
+   if(prefs.readAdapt&&!job.deep)job.budget=Math.min(job.budget,800);
+   const start=performance.now();
+   CardReader.pump(CardReader.compute(job.view,job.budget,local),()=>job.id===serial,
+      result=>receive({id:job.id,result,ms:performance.now()-start}),()=>fail(job),3,2);
+ }
+ function fail(job){
+   if(job.id!==serial)return;
+   job.pending=false;job.error=true;ReaderUI.refresh();
+ }
+ function receive(data){
+   const job=entry;
+   if(!job||job.id!==data.id||job.id!==serial||!job.pending)return;
+   clearTimeout(watch);
+   if(data.error)return fallback(job);
+   job.pending=false;job.result=data.result;job.ms=data.ms;
+   tune(job.ms,job,job.result.exact);ReaderUI.refresh();
+ }
+ function dispatch(job){
+   if(unavailable||typeof Worker==='undefined')return fallback(job);
+   try{
+     if(!actor){
+       if(inline)url=URL.createObjectURL(new Blob([inline],{type:'text/javascript'}));
+       const target=actor=new Worker(url||'./reader.js?v=5a0f530631ca');
+       target.onmessage=e=>{if(actor===target)receive(e.data)};
+       target.onerror=e=>{e.preventDefault();if(actor===target)fallback(entry)};
+       target.onmessageerror=()=>{if(actor===target)fallback(entry)};
+     }
+     actor.postMessage({id:job.id,view:job.view,budget:job.budget});
+     clearTimeout(watch);
+     watch=setTimeout(()=>fallback(job),job.deep?5000:2400);
+   }catch(err){fallback(job)}
+ }
+ function request(deep=false,force=false){
+   if(!eligible()){if(entry)stop();return null}
+   const view=CardReader.visible(g,prefs.readActions);
+   const key=JSON.stringify([view,prefs.readMode,prefs.readAdapt]);
+   const same=entry&&entry.key===key;
+   if(same&&!force&&(!deep||entry.deep||entry.result?.exact))return entry;
+   const budget=amount(prefs.readMode,deep,prefs.readAdapt);
+   const job=entry={key,id:++serial,view,budget,pending:true,deep,result:same?entry.result:null};
+   dispatch(job);return job;
+ }
+ function ahead(){
+   if(!eligible()){if(entry)stop();return null}
+   if(prefs.readAhead)return request();
+   // Manual mode does not surface a previous trick's answer on the table.
+   if(entry&&JSON.stringify(entry.view)!==JSON.stringify(CardReader.visible(g,prefs.readActions)))stop();
+   return entry;
+ }
+ return Object.freeze({modes,stop,request,ahead,eligible,peek:()=>entry,
+   budget:()=>amount(prefs.readMode,false,prefs.readAdapt)});
+})();;
+'use strict';
+const ReaderUI=(()=>{
+ const sides=['我方','左家','右家'],mode=()=>ReadEngine.modes[prefs.readMode];
+ const tabsText=['剩余牌张','左家推测','右家推测','行为分析'];
+ const types=[['big','大王'],['small','小王'],['rocket','王炸'],['two','至少一张 2'],['twos','一对 2 以上'],['threeTwos','三张 2 以上'],['aces','一对 A 以上'],['bomb','普通炸弹'],['heavy','任一炸弹'],['line','顺子'],['pairs','连对'],['plane','飞机']];
+ const why=['没有能压的牌','能接，队友在领牌','只能用炸弹或王炸','可能要拆对子','可能要拆顺子','可能要拆连对','可能要拆三张','可能要拆四张','可能要拆王炸','能接，需动用大牌','有其他跟牌选择'];
+ const fmt=(x,hard=-1)=>{
+   if(hard===1||hard===0)return (hard*100)+'%';
+   if(x<=.0005)return '约 0%';
+   if(x>=.9995)return '约 100%';
+   return (x*100).toFixed(1).replace(/\.0$/,'')+'%';
+ };
+ const pct=(s,k)=>fmt(s.combos[k],s.certain[k]);
+ const tone=(s,k)=>s.certain[k]===1?'sure':s.certain[k]===0?'gone':'';
+ const num=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+ const sideName=p=>sides[p]+' · '+esc(pname(p));
+ const badge=p=>g.boss<0?'待定':camp(g,p);
+ const styleName=p=>!prefs.readActions?'仅按余牌':!g.personal?'标准牌风':PlayStyle.get(g.seats[p]).type+'型';
+ const actionBtns=()=>button('history',icon('history')+'查看牌谱','plain')+button('backpanel','返回牌桌','yellow');
+ const entry=()=>button('readprefs',icon('count')+'智能读牌　'+(prefs.readOn?mode():'关')+icon('chev'),'readEntry');
+ const tableButton=()=>prefs.readOn?button('count',icon('count')+'读牌','headbutton readHead','智能记牌器'):iconBtn('count','count','记牌器','headbutton');
+ const isPane=()=>['count','readdist','readpass'].includes(panel);
+ function settings(){
+   const i=prefs.readMode;
+   const note=['按每次计算耗时调整，约 400 至 3,000 组','常规 400 组，深入分析 500 组','常规 1,200 组，深入分析 1,500 组','常规 3,600 组，深入分析 5,000 组'][i];
+   return pane('智能读牌设置','READING SETTINGS',
+    '<div class="readSettings"><div class="readMain">'+switcher('readOn','智能读牌辅助','关闭后保留基础记牌器')+
+    '<div class="readMode">'+selectLine('readMode','计算精度',ReadEngine.modes)+'<small>'+note+'</small></div></div>'+
+    '<div class="readSetGrid">'+switcher('readHands','手牌概率推测','展示两家的点数分布与牌型')+
+    switcher('readActions','干员行为分析','结合叫分、夺权、出牌与牌风')+
+    switcher('readAhead','后台预计算','关闭后仅打开面板时计算')+
+    switcher('readAdapt','低性能自动降级','耗时过长时暂时减少样本')+
+    switcher('readRisk','牌型风险提示','在对家余牌数下方显示风险色条')+
+    '<div class="readManual"><b>深入分析</b><span>手动触发</span><small>仅在点击时增加推算样本</small></div></div>'+
+    '<div class="readLegend">'+['低炸率','可能有炸','较可能有炸','可能一手出完'].map((x,k)=>'<span class="risk'+k+'">'+x+'</span>').join('')+'</div></div>'+
+    '<div class="panelfoot"><small>仅影响斗地主读牌，立即生效。对家出牌和积分规则保持原样。</small>'+button('backpanel','完成','yellow')+'</div>','readBox readSettingsBox');
+ }
+ function message(text,sub='',act=''){
+   return '<div class="readMessage">'+icon('count')+'<b>'+text+'</b><p>'+sub+'</p>'+act+'</div>';
+ }
+ function loading(job){
+   if(g.boss<0)return message('等待底牌公开','底牌归属确定后，再计算两家的手牌概率。');
+   if(job?.error)return message('本次推算中断','剩余牌张仍可查看。',button('readretry','重新推算','plain'));
+   return message('正在推算手牌','仅使用自己的手牌、公开底牌和牌谱。');
+ }
+ function status(job){
+   if(g.boss<0)return '底牌尚未公开';
+   if(!job)return '基础计数';
+   if(job.error)return '推算中断';
+   if(job.pending)return mode()+' · '+(job.deep?'深入分析中':'正在推算');
+   const a=job.result;
+   return mode()+' · '+(a.exact?'穷举 '+num(a.count)+' 种分配':(job.deep?'深入 ':'采样 ')+num(a.count)+' 组')+
+    (!a.exact&&(a.ess<64||a.power<.7)?' · 参考有限':'')+(job.local?' · 分批':'');
+ }
+ function footer(job){
+   const more=job&&job.result&&!job.pending&&!job.result.exact&&!job.deep&&!job.error;
+   return '<div class="panelfoot"><small role="status">'+status(job)+'</small>'+
+     (job?.error?button('readretry','重试','dark'):more?button('readdeep',icon('stats')+'深入分析','dark'):'')+
+     actionBtns()+'</div>';
+ }
+ function knownText(t,p){
+   const ids=t.held[p];
+   return ids.length?'已知底牌　'+ids.map(id=>D.label(id)).join('  '):p===g.boss?'底牌已出完':'';
+ }
+ function summary(p,job,t){
+   const s=job?.result?.seats[p],shown=s&&prefs.readHands,go=prefs.readHands&&g.boss>=0;
+   const face=portrait(g.seats[p])+'<span class="readSideInfo"><small>'+sides[p]+' · '+badge(p)+'</small><b>'+esc(pname(p))+'</b></span>'+
+     '<span class="readNumber"><b>'+g.hands[p].length+'</b> 张</span>';
+   const detail=shown?'<span class="readSummaryOdds"><span>大王 <b>'+pct(s,'big')+'</b></span><span>有炸 <b>'+pct(s,'heavy')+'</b></span></span>':
+     '<span class="readHint">'+(g.boss<0?'等待底牌':!prefs.readHands?'推测已关闭':job?.error?'请重试':'正在推算')+'</span>';
+   const top=face+detail+(go?icon('chev'):'');
+   return go?button('tab:'+p,top,'readSummary','查看'+pname(p)+'手牌推测'):'<div class="readSummary">'+top+'</div>';
+ }
+ function overview(job){
+   const v=job?.view||CardReader.visible(g,false),t=CardReader.table(v);
+   const n=t.outside.reduce((x,y)=>x+y,0),p=v.boss;
+   const msg=p<0?'包括 3 张未公开的底牌':p===0?'我方底牌已计入手牌':sides[p]+' · '+knownText(t,p);
+   return '<div class="readLimit"><span>牌桌剩余 <b>'+n+'</b> 张</span><span>'+msg+'</span></div>'+
+    '<div class="counter readCounter">'+t.outside.map((n,r)=>{
+      const cap=r>=13?1:4;
+      return '<div class="'+(!n?'empty':'')+'"><span>'+D.ranks[r]+'</span><b>'+n+'</b><i>'+
+        D.list(cap,k=>'<em class="'+(k<n?'isOut':'')+'"></em>').join('')+'</i></div>';
+    }).reverse().join('')+'</div>'+
+    '<div class="readPair">'+summary(1,job,t)+summary(2,job,t)+'</div>'+
+    '<p class="readCaption">'+(g.boss<0?'扣除我方手牌。底牌公开后，可以查看两家的推测。':
+      '已扣除我方手牌和所有已出牌。'+(prefs.readHands?'点任一家查看牌型与点数分布。有炸包含王炸。':'可在读牌设置中开启手牌概率推测。'))+'</p>';
+ }
+ function identity(p,t,extra=''){
+   return '<div class="readIdentity">'+portrait(g.seats[p])+'<div><b>'+sideName(p)+'</b><small>'+badge(p)+'　·　剩 '+g.hands[p].length+' 张　·　'+styleName(p)+'</small></div>'+
+     '<span>'+knownText(t,p)+'</span>'+extra+'</div>';
+ }
+ function meter(s,k,name){
+   const width=Math.max(0,Math.min(100,100*s.combos[k]));
+   return '<div class="readMeter '+tone(s,k)+'"><span>'+name+'</span><i><em style="width:'+width.toFixed(2)+'%"></em></i><b>'+pct(s,k)+'</b></div>';
+ }
+ function seat(p,job){
+   if(!prefs.readHands)return message('手牌推测已关闭','在读牌设置中开启后，可查看两家的牌型与点数分布。',entry());
+   if(!job?.result)return loading(job);
+   const s=job.result.seats[p],latest=job.result.passes.find(e=>e.who===p);
+   const openDist=button('readdist:'+p,'详细牌张概率'+icon('chev'),'readLink');
+   const hint=latest?button('readpass:'+latest.index,icon('history')+'第 '+latest.trick+' 轮未跟 · 能跟 '+passFmt(latest,job.result.exact,true)+icon('chev'),'readLast'):'';
+   return identity(p,CardReader.table(job.view),openDist)+
+     '<div class="readGrid">'+types.map(([k,n])=>meter(s,k,n)).join('')+'</div>'+
+     '<div class="readNote">'+hint+'<span>牌型可重叠，按至少能组成一组计算。</span></div>';
+ }
+ function distribution(s,t,p){
+   const body=s.dist.map((dist,r)=>{
+     const [lo,hi]=t.limits[p][r],best=Math.max(...dist);
+     return '<div class="readDR"><b>'+D.ranks[r]+'</b><span>'+t.outside[r]+'</span>'+
+       dist.map((x,n)=>n<lo||n>hi?'<span class="readNA">—</span>':'<span class="'+(lo===hi?'readLock':Math.abs(best-x)<1e-10?'readBest':'')+'">'+fmt(x,lo===hi?1:-1)+'</span>').join('')+'</div>';
+   }).reverse().join('');
+   return '<div class="readDTable"><div class="readDR readTH"><b>点数</b><span>外剩</span>'+[0,1,2,3,4].map(n=>'<span>'+n+' 张</span>').join('')+'</div>'+body+'</div>';
+ }
+ function detail(p){
+   const job=ReadEngine.request(),result=job?.result;
+   const content=!result?loading(job):distribution(result.seats[p],CardReader.table(job.view),p);
+   return pane(sides[p]+' · '+esc(pname(p))+'　牌张概率','RANK DISTRIBUTION',
+     '<div class="readKey"><b>外剩为两家合计</b><span>— 不可能</span><span class="readBest">最可能</span><span class="readLock">已确认</span>'+
+     button('readswap:'+ (3-p),'切到'+sides[3-p]+icon('swap'),'readSwitch')+'</div>'+
+     '<div id="scrollbody" class="scrollbody readDist">'+content+'</div>'+
+     '<div class="panelfoot"><small>'+status(job)+'　·　每行合计约 100%</small>'+button('backpanel','返回推测','yellow')+'</div>','readBox readDetail');
+ }
+
+ const topName=e=>D.names[e.top.type]+(e.top.type==='rocket'?'':' '+D.ranks[e.top.high]+(e.top.n>=5?'（'+e.top.n+' 张）':''));
+ function passFmt(e,exact,can=false){
+   const hard=e.top.type==='rocket'||exact&&e.seen===1?1:exact&&!(e.seen&1)?0:-1;
+   return fmt(can?1-e.why[0]:e.why[0],hard<0?-1:can?1-hard:hard);
+ }
+ function evidenceLevel(e,a){
+   if(e.top.type==='rocket'||a.exact&&(e.seen===1||!(e.seen&1)))return '已确认';
+   const strength=Math.max(e.why[0],1-e.why[0]);
+   if(!a.exact&&(a.ess<64||a.power<.7)||strength<.65)return '低可信';
+   return strength>=.85?'高可信':'中可信';
+ }
+ function influence(e){
+   const list=['王炸','大王','小王','普通炸弹'];
+   const j=list.findIndex((_,i)=>Math.abs(e.after[i]-e.prior[i])>=.02);
+   if(j<0||!prefs.readHands)return e.ally?'队友领牌时，不出对手牌的提示较弱。':'单次不出对大牌和炸弹的推测影响较小。';
+   return '计入这次不出后，目前持有'+list[j]+'的估计由 '+fmt(e.prior[j])+' 调整为 '+fmt(e.after[j])+'。';
+ }
+ function analysis(job){
+   if(!prefs.readActions)return message('行为分析已关闭','启用后可将夺权、叫分、跟牌和让牌纳入推测。',entry());
+   if(!job?.result)return loading(job);
+   const a=job.result;
+   const bids=g.bids.map((b,i)=>[b,i]).filter(([b])=>b.who).map(([b,i])=>sides[b.who]+' '+esc(D.bidLabel(g,i))).join('　/　');
+   const head='<div class="readLogTitle"><b>不出记录 · '+a.passes.length+' 次</b><span>'+lvName[g.level]+'难度　·　'+(g.personal?'已计入干员牌风':'标准牌风')+'　·　按最新牌谱回推</span></div>';
+   const rows=a.passes.map(e=>button('readpass:'+e.index,
+    '<span class="readRound">第 '+e.trick+' 轮</span>'+portrait(g.seats[e.who])+
+    '<span class="readLogWho"><b>'+sideName(e.who)+'</b><small>未跟'+sides[e.top.who]+'的'+topName(e)+'</small></span>'+
+    '<span class="readLogOdds">无法跟牌 <b>'+passFmt(e,a.exact)+'</b></span>'+
+    '<span class="readLogOdds">能跟 <b>'+passFmt(e,a.exact,true)+'</b></span>'+
+    '<span class="readFinding">'+evidenceLevel(e,a)+'</span>'+icon('chev'),'readLogRow')).join('');
+   return head+'<div class="readBids">'+(g.mode==='rob'?'夺权':'叫分')+'　'+(bids||'两家未表态')+'</div>'+
+     (rows||message('暂时没有对家不出的记录','对家不跟牌后，这里会列出当时能否接牌，以及可能需要拆开的牌型。'));
+ }
+ function eventDetail(index){
+   const job=ReadEngine.request(),a=job?.result,e=a?.passes.find(x=>x.index===index);
+   if(!e)return pane('不出分析','PASS ANALYSIS',loading(job),'readBox');
+   const p=e.who,style=PlayStyle.get(g.seats[p]);
+   const copy=e.ally?'队友领牌时，主动让牌很常见。':e.top.type==='rocket'?'王炸是最大的牌型。':
+    g.personal?style.type+'型 · '+(e.why[2]+e.why[7]+e.why[8]>.25?style.bombing:style.split)+'。':'根据标准牌风和当局难度推断。';
+   const rows=e.why.map((x,k)=>[x,k]).filter(([x])=>x>0).sort((a,b)=>b[0]-a[0]).map(([x,k])=>
+     '<div class="readWhy"><b>'+why[k]+'</b><i><em style="width:'+(100*x).toFixed(2)+'%"></em></i>'+
+     '<strong>'+fmt(x,(a.exact||e.top.type==='rocket')&&e.seen===(1<<k)?1:-1)+'</strong></div>').join('');
+   return pane('第 '+e.trick+' 轮 · 不出分析','PASS ANALYSIS',
+    '<div id="scrollbody" class="scrollbody readEvent"><div class="readEventWho">'+portrait(g.seats[p])+
+    '<div><b>'+sideName(p)+' 没有跟'+sides[e.top.who]+'的'+topName(e)+'</b><small>'+copy+'</small></div>'+
+    '<span>能跟 · '+evidenceLevel(e,a)+'<b>'+passFmt(e,a.exact,true)+'</b></span></div>'+
+    '<p class="readExplain">'+influence(e)+'</p>'+rows+
+    '<p class="readCaption">按最新公开牌谱回推，每组手牌只归一类。可信度表示能否接牌的判断有多明确，无法断定主动让牌的意图。</p></div>'+
+    '<div class="panelfoot"><small>'+status(job)+'</small>'+button('history','查看牌谱','plain')+button('backpanel','返回','yellow')+'</div>','readBox readDetail');
+ }
+ function body(){
+   const job=ReadEngine.request();
+   const items=tabsText.map((t,i)=>button('tab:'+i,t,tab===i?'active':'','','aria-pressed="'+(tab===i)+'"')).join('');
+   const content=tab===0?overview(job):tab===3?analysis(job):seat(tab,job);
+   return pane('智能记牌器','CARD READER',
+    '<div class="tabs readTabs">'+items+button('readprefs',icon('settings')+'读牌设置','readOptions')+'</div>'+
+    '<div class="scrollbody readScroll" id="scrollbody">'+content+'</div>'+footer(job),'readBox readPanel');
+ }
+ function refresh(){
+   updateTable(ReadEngine.peek());
+   if(!isPane()||!prefs.readOn)return;
+   const old=$('scrollbody'),pos=old?.scrollTop||0;
+   const focus=document.activeElement?.dataset?.do;
+   paintPanel();
+   if(pos&&$('scrollbody'))$('scrollbody').scrollTop=pos;
+   if(focus)Array.from(panels.querySelectorAll('button')).find(b=>b.dataset.do===focus)?.focus({preventScroll:true});
+ }
+ function updateTable(job){
+   if(active!=='match'||!g)return;
+   const usable=prefs.readOn&&prefs.readHands&&g.stage==='play'&&!motion;
+   const counter=scene.querySelector('[data-do="count"]');
+   if(counter&&counter.classList.contains('readHead')!==prefs.readOn)counter.outerHTML=tableButton();
+   for(const p of [1,2]){
+     const node=$('tag'+p),btn=node?.querySelector('.readSeatBtn');
+     if(!btn)continue;
+     btn.hidden=!usable;
+     const mark=node.querySelector('.leftnum');
+     delete mark.dataset.risk;
+     btn.setAttribute('aria-label','查看'+pname(p)+'手牌推测');
+     const s=job?.result?.seats[p];
+     if(!usable||!prefs.readRisk||!s)continue;
+     const risk=g.hands[p].length<=5&&s.combos.finish>=.5?3:s.combos.heavy>=.4?2:s.combos.heavy>=.15?1:0;
+     mark.dataset.risk=String(risk);
+     btn.setAttribute('aria-label',pname(p)+'，'+['低炸率','可能有炸','较可能有炸','可能一手出完'][risk]+'，查看手牌推测');
+   }
+ }
+ function table(){
+   const job=ReadEngine.ahead();updateTable(job);
+ }
+ function resume(){
+   if(isPane())refresh();else table();
+ }
+ function action(a,arg){
+   if(a==='readprefs')return open('readprefs');
+   if(a==='readdist'||a==='readpass')return open(a,+arg);
+   if(a==='readswap'){panelArg=+arg;return paintPanel()}
+   if(a==='readdeep'||a==='readretry'){ReadEngine.request(a==='readdeep',a==='readretry');return refresh()}
+   if(panel!=='readprefs')return;
+   if(a==='set'&&/^readMode-[0-3]$/.test(arg))prefs.readMode=Number(arg.slice(-1));
+   else if(a==='toggle'&&typeof readingDefaults[arg]==='boolean'){
+     prefs[arg]=!prefs[arg];
+     if(arg==='readRisk'&&prefs.readRisk)prefs.readHands=prefs.readAhead=true;
+     if(!prefs.readHands||!prefs.readAhead)prefs.readRisk=false;
+   }else return;
+   save();ReadEngine.stop();
+   if(active==='match')table();
+   if(!prefs.readOn)tab=0;
+   paintPanel();
+ }
+ return Object.freeze({body,detail,eventDetail,entry,tableButton,action,refresh,settings,table,resume});
+})();;
 'use strict';
 // Portable data contains only play progress. Never execute anything from the file.
 // Reconstruct each deal from its seed and decisions using the same engine as live play.
@@ -5942,10 +6748,11 @@ const WebSave=(()=>{
    check(x.aiRules===aiRules&&x.rosterVersion===Seats.VERSION&&p&&t&&t.pointVersion===Club.VERSION);
    const opts={};
    for(const key of Object.keys(defaults)){
-     const v=key==='personal'&&p[key]===undefined?true:p[key];
+     const optional=key==='personal'||Object.prototype.hasOwnProperty.call(readingDefaults,key);
+     const v=optional&&p[key]===undefined?defaults[key]:p[key];
      if(key==='mode')check(['rob','score'].includes(v));
      else if(typeof defaults[key]==='boolean')check(typeof v==='boolean');
-     else check(natural(v,key==='seatArt'?1:2));
+     else check(natural(v,key==='seatArt'?1:key==='readMode'?3:2));
      opts[key]=v;
    }
    check(same(x.lineup,Seats.load(x)));
@@ -5994,7 +6801,7 @@ const WebSave=(()=>{
        Object.assign(prefs,data.prefs);
        favorites.clear();for(const i of data.favorites)favorites.add(i);
      }else{
-       for(const key of ['mode','level','speed','timed','autoPass','intro','seatArt','smart','personal'])prefs[key]=data.prefs[key];
+       for(const key of ['mode','level','speed','timed','autoPass','intro','seatArt','smart','personal',...Object.keys(readingDefaults)])prefs[key]=data.prefs[key];
      }
      if(g&&g.practice&&g.stage!=='end')g.personal=prefs.personal;
      for(const k of Object.keys(stats))delete stats[k];

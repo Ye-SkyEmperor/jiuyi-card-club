@@ -1,0 +1,1093 @@
+/* 六七牌社 · pure rules and state transitions. Card id is unique, strength ignores suit. */
+(function(root, factory){
+  if(typeof module!=='undefined' && module.exports) module.exports=factory(require('./progress.js'));
+  else root.DDZ=factory(root.Club);
+})(this, function(Club){
+'use strict';
+const ranks=['3','4','5','6','7','8','9','10','J','Q','K','A','2','小王','大王'];
+const SUITS=['♠','♥','♣','♦'];
+const names={single:'单牌',pair:'对子',triple:'三张',t1:'三带一',t2:'三带一对',q1:'四带两张',q2:'四带两对',line:'顺子',pairs:'连对',plane:'飞机',p1:'飞机带单',p2:'飞机带对',bomb:'炸弹',rocket:'王炸'};
+const rank=id=>id<52?id>>2:id-39;
+const label=id=>(id<52?SUITS[id%4]:'')+ranks[rank(id)];
+const sort=(cards)=>cards.slice().sort((a,b)=>rank(b)-rank(a)||(a%4)-(b%4));
+const list=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
+const empty=()=>new Array(15).fill(0);
+function counts(cards){const c=empty();for(const id of cards)c[rank(id)]++;return c}
+const shape=(type,high,n)=>({type,high,n});
+const heavy=m=>m.type==='bomb'||m.type==='rocket';
+function beats(a,b){
+  if(!a)return false;
+  if(!b)return true;
+  if(b.type==='rocket')return false;
+  if(a.type==='rocket')return true;
+  if(a.type==='bomb'&&b.type!=='bomb')return true;
+  return a.type===b.type && a.n===b.n && a.high>b.high;
+}
+function classify(cards){
+  const n=cards.length;
+  if(!n||n>20||new Set(cards).size!==n||cards.some(v=>!Number.isInteger(v)||v<0||v>53))return null;
+  const c=counts(cards), by=[[],[],[],[],[]],active=[];
+  for(let r=0;r<15;r++)if(c[r]){active.push(r);by[c[r]].push(r)}
+  const k=active.length,top=active[k-1],single=by[1],pair=by[2],tri=by[3],quad=by[4];
+  if(k===1)return shape(['','single','pair','triple','bomb'][n],top,n);
+  if(n===2&&c[13]&&c[14])return shape('rocket',14,n);
+  if(k===2&&tri.length===1&&n<=5)return shape(n===4?'t1':'t2',tri[0],n);
+  if(k===3&&quad.length===1&&(single.length===2||pair.length===2))
+    return shape(single.length?'q1':'q2',quad[0],n);
+  if(top<12 && top-active[0]===k-1){
+    if(k>=5&&single.length===k)return shape('line',top,n);
+    if(k>=3&&pair.length===k)return shape('pairs',top,n);
+    if(k>=2&&tri.length===k)return shape('plane',top,n);
+  }
+  if(tri.length>=2 && !quad.length && tri[tri.length-1]<12 && tri[tri.length-1]-tri[0]===tri.length-1){
+    if(single.length+pair.length*2===tri.length)return shape('p1',tri[tri.length-1],n);
+    if(!single.length&&pair.length===tri.length)return shape('p2',tri[tri.length-1],n);
+  }
+  return null;
+}
+// Exact enumeration by rank multiplicity. Equivalent suit permutations are collapsed.
+function enumerate(c, target){
+  const moves=[], take=empty();
+  function put(type,high,n){
+    const m=shape(type,high,n);
+    if(!beats(m,target))return;
+    const use=[];
+    for(let j=0;j<15;j++)if(take[j])use.push(j,take[j]);
+    m.use=use;
+    moves.push(m);
+  }
+  function needs(type){return !target||target.type===type}
+  function attachments(type,high,n,count,stride,allowPair){
+    if(!needs(type)||target&&(n!==target.n||high<=target.high))return;
+    const pool=[];
+    for(let j=0;j<15;j++)if(!take[j]&&c[j]>=stride)pool.push(j);
+    function visit(at,left){
+      if(!left){put(type,high,n);return}
+      if((pool.length-at)*(allowPair?2:1)<left)return;
+      for(let i=at;i<pool.length;i++){
+        const j=pool[i];
+        take[j]=stride;
+        visit(i+1,left-1);
+        if(allowPair&&left>=2&&c[j]>=2){take[j]=2;visit(i+1,left-2)}
+        take[j]=0;
+      }
+    }
+    visit(0,count);
+  }
+  if(target&&target.type==='rocket')return moves;
+  if(c[13]&&c[14]){take[13]=take[14]=1;put('rocket',14,2);take[13]=take[14]=0}
+  for(let r=0;r<15;r++){
+    const size=c[r];
+    if(!size)continue;
+    if(needs('single')){take[r]=1;put('single',r,1)}
+    if(size>=2&&needs('pair')){take[r]=2;put('pair',r,2)}
+    if(size>=3){
+      take[r]=3;
+      if(needs('triple'))put('triple',r,3);
+      attachments('t1',r,4,1,1,false);
+      attachments('t2',r,5,1,2,false);
+    }
+    if(size===4){
+      take[r]=4;put('bomb',r,4);
+      attachments('q1',r,6,2,1,false);
+      attachments('q2',r,8,2,2,false);
+    }
+    take[r]=0;
+  }
+  for(let mult=1;mult<=3;mult++){
+    const type=['','line','pairs','plane'][mult],min=[0,5,3,2][mult];
+    if(target&&!needs(type)&&!(mult===3&&(needs('p1')||needs('p2'))))continue;
+    for(let start=0;start<=12-min;start++){
+      for(let r=start;r<12&&c[r]>=mult;r++){
+        take[r]=mult;
+        const len=r-start+1;
+        if(len<min)continue;
+        if(needs(type))put(type,r,len*mult);
+        if(mult===3){
+          if(len<=5)attachments('p1',r,len*4,len,1,true);
+          if(len<=4)attachments('p2',r,len*5,len,2,false);
+        }
+      }
+      take.fill(0);
+    }
+  }
+  return moves;
+}
+function fits(c,m){
+  for(let i=0;i<m.use.length;i+=2)if(c[m.use[i]]<m.use[i+1])return false;
+  return true;
+}
+function adjust(c,m,sign){
+  for(let i=0;i<m.use.length;i+=2)c[m.use[i]]+=sign*m.use[i+1];
+}
+function materialize(hand,m,prefer){
+  const want=empty(), out=[];
+  for(let i=0;i<m.use.length;i+=2)want[m.use[i]]=m.use[i+1];
+  const ordered=prefer?hand.slice().sort((a,b)=>Number(prefer.has(b))-Number(prefer.has(a))):hand;
+  for(const id of ordered)if(want[rank(id)]>0){want[rank(id)]--;out.push(id)}
+  return orderedPlay(out,m);
+}
+function orderedPlay(cards,m){
+  let core=0;
+  if(['t1','t2','q1','q2'].includes(m.type))core=1;
+  if(m.type==='p1'||m.type==='p2')core=m.n/(m.type==='p1'?4:5);
+  const order=sort(cards);
+  if(!core)return order;
+  const isCore=id=>rank(id)<=m.high&&rank(id)>m.high-core;
+  return order.filter(isCore).concat(order.filter(id=>!isCore(id)));
+}
+function shuffle(random=Math.random){
+  const cards=list(54,i=>i);
+  for(let i=53;i>0;i--){const j=Math.floor(random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]]}
+  return cards;
+}
+function deal(options={},random=Math.random){
+  const deck=shuffle(random),starter=Math.floor(random()*3);
+  return {version:1,stage:'bid',hands:list(3,i=>sort(deck.slice(i*17,i*17+17))),kitty:deck.slice(51),turn:starter,starter,
+    mode:options.mode==='score'?'score':'rob',level:[1,2].includes(options.level)?options.level:0,
+    bids:[],caller:-1,leading:-1,highBid:0,rob:0,boss:-1,base:1,mult:1,bombs:0,
+    top:null,leader:-1,passes:0,plays:[0,0,0],trick:1,history:[],winner:-1,result:null,revision:0};
+}
+// The first three decisions already follow the table clockwise (bottom, left, right).
+// Rebuild the contenders from the log so an in-progress saved auction needs no extra state.
+function robQueue(g){
+  const candidates=g.bids.slice(0,3).filter(b=>b.value).map(b=>b.who);
+  for(const b of g.bids.slice(3)){
+    if(b.value)return [b.who]; // a second positive decision wins immediately
+    candidates.shift();
+  }
+  return candidates;
+}
+function bidRound(g,index=g.bids.length){
+  return g.mode==='rob'&&index>=3?2:1;
+}
+function bidLabel(g,index){
+  const b=g.bids[index];
+  if(g.mode==='score')return b.text;
+  if(!b.value)return '放弃';
+  // v1.0.1 recorded the same label for every positive bid.
+  return index===g.bids.findIndex(x=>x.value)?'抢夺上位':'夺权';
+}
+function bidOptions(g){
+  if(g.stage!=='bid')return [];
+  if(g.mode==='score'){
+    const out=[{value:0,text:'不叫'}];
+    for(let score=g.highBid+1;score<=3;score++)out.push({value:score,text:score+' 分'});
+    return out;
+  }
+  return [{value:0,text:'放弃'},{value:1,text:g.caller<0?'抢夺上位':'夺权'}];
+}
+function bid(g,who,value){
+  if(g.stage!=='bid'||g.turn!==who)return false;
+  const choice=bidOptions(g).find(b=>b.value===value);
+  if(!choice)return false;
+  if(value){
+    if(g.caller<0)g.caller=who;
+    else if(g.mode==='rob')g.rob++;
+    g.leading=who;g.highBid=value;
+  }
+  g.bids.push({who,value,text:choice.text});g.revision++;
+  Club.refresh(g);
+  if(g.bids.length<3&&g.highBid!==3){g.turn=(who+1)%3;return true}
+  if(g.caller<0){g.stage='redeal';return true}
+  if(g.mode==='rob'){
+    const remaining=robQueue(g);
+    if(remaining.length>1){g.turn=remaining[0];return true}
+    g.leading=remaining[0];
+  }
+  g.boss=g.leading;g.turn=g.boss;g.base=g.highBid;g.stage='play';
+  g.hands[g.boss]=sort(g.hands[g.boss].concat(g.kitty));
+  return true;
+}
+function check(g,who,cards){
+  if(g.stage!=='play'||who!==g.turn)return '还没轮到你';
+  if(!cards.length)return g.top?'':'首出必须出牌';
+  if(cards.some(id=>g.hands[who].indexOf(id)<0))return '牌已不在手中';
+  const m=classify(cards);
+  if(!m)return '牌型不成立';
+  if(!beats(m,g.top)){
+    if(g.top.type==='rocket')return '王炸最大';
+    if(g.top.type!==m.type||m.n!==g.top.n)return '请出'+g.top.n+'张的'+names[g.top.type]+'或炸弹';
+    return '点数要更大';
+  }
+  return '';
+}
+function settle(g,who){
+  const bossWins=who===g.boss;
+  let spring='';
+  if(bossWins&&g.plays.every((n,i)=>i===g.boss||n===0))spring='春天';
+  else if(!bossWins&&g.plays[g.boss]===1)spring='反春';
+  g.result=Club.calculate(g,bossWins,spring);
+  g.mult=g.result.accounting.mult;
+  g.winner=who;g.stage='end';g.turn=who;
+}
+function play(g,who,cards){
+  if(!Array.isArray(cards)||check(g,who,cards))return false;
+  g.revision++;
+  if(!cards.length){
+    g.history.push({who,cards:[],trick:g.trick});
+    g.passes++;
+    if(g.passes===2){g.turn=g.leader;g.passes=0;g.top=null;g.trick++}
+    else g.turn=(who+1)%3;
+    return true;
+  }
+  const m=classify(cards);
+  const used=new Set(cards);
+  g.hands[who]=g.hands[who].filter(x=>!used.has(x));
+  g.leader=who;g.passes=0;g.plays[who]++;
+  g.top=Object.assign(m,{who,cards:orderedPlay(cards,m),trick:g.trick});
+  if(heavy(m)){g.bombs++;Club.refresh(g)}
+  g.history.push(g.top);
+  if(!g.hands[who].length)settle(g,who);else g.turn=(who+1)%3;
+  return true;
+}
+function validate(g){
+  try {
+    if(!g||g.version!==1||!['bid','play','end','redeal'].includes(g.stage)||![0,1,2].includes(g.turn)||g.hands.length!==3||g.kitty.length!==3)return false;
+    const played=[].concat(...g.history.map(x=>x.cards));
+    const deck=[].concat(...g.hands,played,g.boss===-1?g.kitty:[]);
+    if(deck.length!==54||new Set(deck).size!==54||deck.some(id=>!Number.isInteger(id)||id<0||id>=54))return false;
+    if(g.top&&(!classify(g.top.cards)||g.top.who!==g.leader))return false;
+    if(g.stage==='play')return g.hands.every(a=>a.length>0)&&g.boss>=0&&g.boss<=2;
+    if(g.stage==='end')return g.hands[g.winner].length===0&&g.result.scores.reduce((a,b)=>a+b,0)===0;
+    return g.boss===-1&&g.hands.every(a=>a.length===17);
+  }catch(e){return false}
+}
+return {ranks,SUITS,names,rank,label,sort,list,empty,counts,shape,heavy,beats,classify,enumerate,fits,adjust,materialize,orderedPlay,shuffle,deal,robQueue,bidRound,bidLabel,bidOptions,bid,check,play,validate};
+});;
+/* Public profiles and deterministic tie-breaking for the two computer seats. */
+(function(root,make){
+ if(typeof module!=='undefined'&&module.exports)module.exports=make(require('./rules.js'));
+ else root.PlayStyle=make(root.DDZ);
+})(this,function(D){
+'use strict';
+const bySeat=[0,2,1,7,8,6,6,4,3,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,5,28,29,30,31,32,33,34,35];
+const profiles=[
+ {"name":"诀","type":"进攻","trait":"果决，喜欢接连领牌","bid":"积极","bidding":"有长牌可走、大牌可接，就敢跟着夺权","split":"肯拆小对补顺子，先把长牌打掉","bomb":"主动","bombing":"夺回牌权能连出两组，就愿意早炸","team":"队友领牌时先让，对手接走后立刻抢回来","key":"rush","call":0.84,"breaks":0.65,"long":0.82,"press":0.5,"fuse":0.77,"support":0.2},
+ {"name":"庄方宜","type":"控场","trait":"沉着，要把关键一手攥在自己手里","bid":"审慎","bidding":"有大牌能收回牌权才争，复判更谨慎","split":"宁可缩短顺子，也要保住大对","bomb":"留到关键时","bombing":"大牌还能管住就先不炸，留给最后一次拦截","team":"队友只剩一两张时，先用大牌拦军阀，再换小牌","key":"control","call":-0.54,"breaks":-0.75,"long":-0.15,"press":0.57,"fuse":-0.83,"support":0.4},
+ {"name":"洁尔佩塔","type":"协作","trait":"体贴，愿意把最后一手让给同伴","bid":"审慎","bidding":"手牌一般时更愿当拓荒者，牌很顺才争","split":"愿拆小对，给只剩一张的队友留小单","bomb":"看时机","bombing":"炸后能让下家的队友接牌，才愿意提前炸","team":"下家队友剩两张时，优先试出最小的对子","key":"assist","call":-0.81,"breaks":0.28,"long":0.06,"press":-0.42,"fuse":-0.13,"support":1},
+ {"name":"陈千语","type":"进攻","trait":"爽快，别人出招就想接","bid":"积极","bidding":"手里有几张能压人的大单牌，就敢应战","split":"为接住关键一手，敢把中对拆成单牌","bomb":"看时机","bombing":"一般先用刚好能压住的牌，不轻易抬到炸弹","team":"军阀抢走队友的牌权时，优先接回来","key":"duel","call":0.76,"breaks":0.91,"long":0.15,"press":-0.38,"fuse":0.04,"support":0.28},
+ {"name":"佩丽卡","type":"均衡","trait":"稳健，优势在谁手里就让谁打","bid":"适中","bidding":"沿用当前难度的夺权判断","split":"能少打一手才拆，代价相近就保留完整牌型","bomb":"看时机","bombing":"沿用当前难度的出炸判断","team":"保留现有配合习惯，作为同难度的对照","key":"standard","call":0,"breaks":0,"long":0,"press":0,"fuse":0,"support":0},
+ {"name":"大潘","type":"豪放","trait":"豪爽，牌权一到手就想打大牌型","bid":"积极","bidding":"有炸弹或成片的连对，首轮更愿意抢","split":"优先凑能带走散牌的飞机或三带","bomb":"主动","bombing":"中盘炸回牌权后，趁势甩出手里张数最多的一组","team":"自己先压住军阀，抢到牌权再给队友送小牌","key":"feast","call":0.97,"breaks":0.72,"long":0.88,"press":0.13,"fuse":1,"support":0.17},
+ {"name":"管理员","type":"战术","trait":"冷静，先想最后两手怎么走","bid":"适中","bidding":"先看自己能否重新拿到牌权，再决定复判","split":"拆完能留下整手可出的牌，才愿意拆","bomb":"看时机","bombing":"偏爱炸完只剩一手的局面","team":"看座次和剩余张数，决定谁更适合收尾","key":"route","call":0.02,"breaks":0.18,"long":0.27,"press":0.12,"fuse":0.06,"support":0.52},
+ {"name":"小刻","type":"豪放","trait":"性急，总想一把打掉最多的牌","bid":"积极","bidding":"手牌整齐就想先抢，复判再看大牌","split":"为了多出一两张，肯把顺子两头的对子拆开","bomb":"主动","bombing":"拿回牌权能立刻甩出长牌就肯炸","team":"队友牌多时自己先跑，队友报单后才明显让牌","key":"sprint","call":0.82,"breaks":0.94,"long":1,"press":0.15,"fuse":0.8,"support":0.06},
+ {"name":"米米诺","type":"协作","trait":"勤快，擅长替队友接下一手","bid":"适中","bidding":"有几副对子可以接牌时愿意争","split":"愿拆小三张成对，保留多次接牌的机会","bomb":"看时机","bombing":"军阀用大牌抢走节奏时，愿意出炸解围","team":"队友领出对子被压，自己接住后再领小对","key":"relay","call":0.03,"breaks":0.39,"long":0.3,"press":0.23,"fuse":0.06,"support":0.78},
+ {"name":"祀","type":"战术","trait":"讲究效率，最烦零碎地出牌","bid":"适中","bidding":"长顺和三带牌多时愿意争，散牌多时收手","split":"肯拆对子给飞机带单，尽量减少剩余手数","bomb":"留到关键时","bombing":"炸完仍有很多小单时，宁愿先等","team":"自己只剩一两手时积极争先，否则让队友领牌","key":"efficiency","call":0.04,"breaks":0.83,"long":0.98,"press":-0.08,"fuse":-0.56,"support":0.17},
+ {"name":"明河","type":"控场","trait":"从容，喜欢有进有退","bid":"审慎","bidding":"有两次拿回牌权的机会才愿意复判","split":"把连续点数尽量保住，习惯先清顺子外的杂牌","bomb":"留到关键时","bombing":"大牌耗尽后再动炸弹","team":"队友已经领出长牌时，尽量不打断","key":"flow","call":-0.58,"breaks":-0.75,"long":0.17,"press":-0.14,"fuse":-0.74,"support":0.5},
+ {"name":"提弗洛斯","type":"控场","trait":"强势，喜欢把对手逼到出不起","bid":"积极","bidding":"大对和高单多时愿意争到底","split":"留住能压人的高对，必要时拆中对接单","bomb":"主动","bombing":"对手几次把牌权拿回去后，倾向直接炸断","team":"队友还没接手时，宁可用大牌逼军阀先过","key":"pressure","call":0.81,"breaks":0.33,"long":-0.22,"press":0.93,"fuse":0.69,"support":0.11},
+ {"name":"噗切娜","type":"防守","trait":"护短，队友一受压就上前帮忙","bid":"审慎","bidding":"同样的牌力，更愿意当有同伴的拓荒者","split":"自己出牌时护对，替队友接牌时愿拆","bomb":"看时机","bombing":"军阀刚压住快出完的队友时，更舍得炸","team":"队友占先时跟着过，被军阀截住时积极补位","key":"protect","call":-0.76,"breaks":-0.35,"long":0.12,"press":0.15,"fuse":0.06,"support":0.77},
+ {"name":"梨诺","type":"均衡","trait":"讲究节奏，喜欢有铺垫的收尾","bid":"适中","bidding":"有长牌开局，也有大牌收尾时更想抢","split":"优先保留能整组领出的连对，先处理散单","bomb":"留到关键时","bombing":"更喜欢把炸弹留到倒数一两手","team":"队友已打出大组合时主动让过，保留自己的整组牌","key":"rhythm","call":-0.06,"breaks":-0.66,"long":0.38,"press":-0.25,"fuse":-0.57,"support":0.51},
+ {"name":"弭弗","type":"豪放","trait":"火爆，最看不得对手连着领牌","bid":"积极","bidding":"手里有硬牌时，别人先抢反而更想跟","split":"对手连着领牌时，敢拆大对压单","bomb":"主动","bombing":"对手刚夺回牌权又打出大牌时，最想直接炸","team":"替队友打断军阀，拿到牌权也愿意自己先走","key":"disrupt","call":0.7,"breaks":0.7,"long":0.01,"press":0.63,"fuse":0.94,"support":0.26},
+ {"name":"卡缪","type":"控场","trait":"严密，喜欢封住对手的退路","bid":"适中","bidding":"能同时管住单牌和对子时才更愿复判","split":"留一张大单和一副大对，尽量不混作带牌","bomb":"留到关键时","bombing":"对手剩牌很少而常规牌压不住时才炸","team":"军阀剩一张就领对子，剩两张则偏向领三张或长牌","key":"deny","call":-0.03,"breaks":-0.42,"long":-0.03,"press":0.28,"fuse":-0.77,"support":0.31},
+ {"name":"汤汤","type":"奇袭","trait":"机灵，专挑别人不愿接的牌打","bid":"适中","bidding":"首轮敢试，复判时若回手牌不足就放弃","split":"肯拆小对试单，手里留着另一种出法","bomb":"看时机","bombing":"对手刚交过大牌时，更愿意炸回去","team":"军阀上次没跟的牌型，优先再试一次","key":"probe","call":0.03,"breaks":0.56,"long":-0.1,"press":-0.14,"fuse":0.14,"support":0.48},
+ {"name":"洛茜","type":"进攻","trait":"紧追不放，对手手牌越少越积极","bid":"积极","bidding":"能打出短而有力的几手牌时更想争","split":"前段少拆，对手剩三四张时敢拆对追击","bomb":"看时机","bombing":"对手接近出完时，出炸意愿迅速上升","team":"让队友先走，自己盯住快出完的军阀","key":"pursuit","call":0.67,"breaks":0.34,"long":0.27,"press":0.38,"fuse":0.16,"support":0.35},
+ {"name":"莱万汀","type":"豪放","trait":"干脆，喜欢一次把局面打穿","bid":"积极","bidding":"有完整炸弹和后续长牌，复判也敢继续","split":"肯拆小牌拼长顺，但尽量保全炸弹和王炸","bomb":"主动","bombing":"对手亮出强牌而自己能接长牌时，愿用王炸破局","team":"队友稳稳领牌就让，一旦被截就争取直接扳回","key":"burst","call":0.72,"breaks":0.56,"long":0.62,"press":0.47,"fuse":0.89,"support":0.19},
+ {"name":"伊冯","type":"豪放","trait":"爱玩，偏爱意外的大场面","bid":"适中","bidding":"有王炸或两组特别整齐的牌时更想参与","split":"喜欢把对子拆作飞机带单，找一次出很多张的机会","bomb":"主动","bombing":"手里有两种炸法且利弊相近时，偏爱王炸","team":"队友牌多时自己先打大组合，快收尾时才让路","key":"show","call":0.08,"breaks":0.79,"long":0.94,"press":0.12,"fuse":0.81,"support":0.3},
+ {"name":"艾尔黛拉","type":"协作","trait":"温和，不愿浪费同伴的好牌","bid":"审慎","bidding":"有整组长牌又有大牌接手才愿意抢","split":"习惯留着小单和小对，方便稍后让牌","bomb":"留到关键时","bombing":"队友还能接手时尽量不用，危险时才救场","team":"队友已经领牌时，哪怕自己能便宜地接上也多半让过","key":"gentle","call":-0.77,"breaks":-0.29,"long":0.18,"press":-0.51,"fuse":-0.78,"support":0.96},
+ {"name":"余烬","type":"防守","trait":"坚决，习惯留一道保险","bid":"审慎","bidding":"牌里有可靠的拦截手段才愿意争","split":"很少拆大对，优先保全炸弹和双王","bomb":"留到关键时","bombing":"非紧急时留住最后一炸，对手快出完时果断拦","team":"队友负责消牌，自己保留能压住军阀的大牌","key":"guard","call":-0.56,"breaks":-1,"long":-0.06,"press":-0.09,"fuse":-1,"support":0.54},
+ {"name":"别礼","type":"防守","trait":"慢热，但决定动手就想收尾","bid":"审慎","bidding":"手里散牌太多时，哪怕有大牌也少抢","split":"先把零散的小牌处理掉，把三带和顺子留完整","bomb":"留到关键时","bombing":"比起中途抢先，更喜欢炸完直接领最后一手","team":"队友出牌顺利就不争，接手后争取自己一次收完","key":"patient","call":-0.62,"breaks":-0.79,"long":-0.28,"press":-0.23,"fuse":-0.8,"support":0.42},
+ {"name":"黎风","type":"奇袭","trait":"灵活，擅长在单牌和对子间变招","bid":"适中","bidding":"同一副牌能拆出几种组合时就更想抢","split":"肯拆一对接单，特意保住另一对换路","bomb":"看时机","bombing":"先用普通牌换打法，实在拿不回牌权才炸","team":"军阀接过几次对子，自己拿回牌权就改打单牌","key":"switch","call":0.06,"breaks":0.69,"long":-0.13,"press":0.12,"fuse":0.07,"support":0.34},
+ {"name":"骏卫","type":"协作","trait":"有条理，先看队友坐在哪一边","bid":"适中","bidding":"整齐的对子和连对能让他更愿意复判","split":"优先保留连对，尽量不拆成散单","bomb":"看时机","bombing":"炸回牌权后能马上交给下家队友时更积极","team":"下家是队友就领小牌，是军阀就先领难接的牌","key":"formation","call":0.02,"breaks":-0.59,"long":0.43,"press":0.15,"fuse":0.17,"support":0.88},
+ {"name":"阿列什","type":"奇袭","trait":"耐心，喜欢先钓出大牌","bid":"审慎","bidding":"手里有小牌试探、也有大牌回收时才跟","split":"保留同一牌型的一小一大，先出小的","bomb":"留到关键时","bombing":"看到对手交过关键大牌，才更愿意用炸收回","team":"队友牌还多时先替他试探，队友报单时再递小牌","key":"bait","call":-0.64,"breaks":-0.34,"long":-0.39,"press":-0.48,"fuse":-0.62,"support":0.37},
+ {"name":"弧光","type":"战术","trait":"精练，愿意为少走一步改牌型","bid":"适中","bidding":"更看重能否用很少几手走完","split":"两种顺子都能出时，优先选剩牌更整齐的一种","bomb":"看时机","bombing":"只有拿回牌权能明显缩短出牌过程才愿意炸","team":"自己剩牌不好走时，把简单的小牌留给队友接","key":"path","call":0.05,"breaks":0.19,"long":0.76,"press":-0.2,"fuse":0.02,"support":0.39},
+ {"name":"艾维文娜","type":"均衡","trait":"善变，场上谁领先就配合谁","bid":"适中","bidding":"首轮随牌力，复判时更看重手里有多少大牌","split":"落后时肯拆对提速，领先时更愿意保住整组","bomb":"看时机","bombing":"对手比己方明显更接近出完时会主动提早炸","team":"比较自己和队友的余牌张数，让更接近出完的人主攻","key":"adapt","call":-0.03,"breaks":0.08,"long":0.14,"press":0.1,"fuse":0.12,"support":0.61},
+ {"name":"昼雪","type":"防守","trait":"细心，专门替同伴挡危险的一手","bid":"审慎","bidding":"既有能守的大牌又有能走的长牌才抢","split":"愿拆一副大对拦住报单的军阀，炸弹尽量不拆","bomb":"留到关键时","bombing":"军阀快走完又压住队友时，优先用炸救场","team":"自己下家是报单军阀时，宁出大单也不递小单","key":"shield","call":-0.56,"breaks":-0.45,"long":0.1,"press":0.1,"fuse":-0.86,"support":0.68},
+ {"name":"狼卫","type":"进攻","trait":"有耐性，等别人出过大牌再追","bid":"适中","bidding":"能保留一组有把握接回来的牌才跟","split":"前面让小牌先走，后面敢拆对追击","bomb":"看时机","bombing":"对手刚用高牌抢到牌权时，考虑马上炸回","team":"队友先逼军阀出大牌，自己负责接下去","key":"hunt","call":0.09,"breaks":0.31,"long":-0.15,"press":0.24,"fuse":0.24,"support":0.34},
+ {"name":"赛希","type":"协作","trait":"周到，擅长替队友把节奏接回来","bid":"审慎","bidding":"三张多、有合适的带牌时才更愿意争","split":"保留单牌给三带一，不轻易拆三张","bomb":"留到关键时","bombing":"队友快出完却被截住时，才更愿意交炸","team":"接住军阀后，尝试恢复队友刚才主动领出的牌型","key":"repair","call":-0.57,"breaks":-0.58,"long":0.18,"press":-0.2,"fuse":-0.65,"support":0.91},
+ {"name":"秋栗","type":"进攻","trait":"轻快，偏爱抢到开局的主动权","bid":"积极","bidding":"敢先抢，复判时更在意能否拿回牌权","split":"先拆低对凑顺子，后段转而保护大牌","bomb":"主动","bombing":"前几轮能炸回牌权、领出长牌时更愿意炸","team":"前段主动开路，队友牌更少时转为接应","key":"flash","call":0.88,"breaks":0.69,"long":0.74,"press":0.16,"fuse":0.79,"support":0.29},
+ {"name":"安塔尔","type":"战术","trait":"节制，只在关键一步投入大牌","bid":"适中","bidding":"临界牌力时，手里多一张能回手的大牌才跟","split":"优先保留大牌作后手，不轻易当作附带牌打掉","bomb":"留到关键时","bombing":"炸完能把牌权交给快走完的队友，才会破例提前炸","team":"用刚好够大的牌接住军阀，把更强的牌留作备用","key":"precise","call":0.01,"breaks":-0.54,"long":0.02,"press":-0.33,"fuse":-0.61,"support":0.57},
+ {"name":"卡契尔","type":"防守","trait":"硬朗，喜欢正面堵住对手","bid":"适中","bidding":"有几副大对子就更有底气争","split":"愿拆三张凑出大对，不轻易放掉对子这一关","bomb":"看时机","bombing":"能用普通大对防住就不用炸，压不住再动手","team":"当军阀紧跟在自己后面时，偏爱先出难接的大对","key":"block","call":0.15,"breaks":0.18,"long":0.16,"press":0.43,"fuse":0.08,"support":0.45},
+ {"name":"埃特拉","type":"防守","trait":"沉得住气，喜欢攒成一整组再发力","bid":"审慎","bidding":"手里已有飞机、连对等大组合才想抢","split":"宁可先过，也尽量不拆已经成型的飞机","bomb":"留到关键时","bombing":"拿回牌权能打出积攒的整组牌时才更愿意炸","team":"队友领牌时耐心等，接过来后负责消掉大组牌","key":"build","call":-0.66,"breaks":-0.92,"long":0.7,"press":-0.25,"fuse":-0.73,"support":0.37},
+ {"name":"萤石","type":"奇袭","trait":"大胆，爱在对手以为安全时突然加码","bid":"积极","bidding":"既有大单又有炸弹，散牌多也敢抢","split":"可以先拆一副小对试探，保住真正的强牌","bomb":"主动","bombing":"对手用高牌压住一轮后，倾向突然出炸反击","team":"队友领小牌时先让，军阀压上大牌再反击","key":"ambush","call":0.65,"breaks":0.46,"long":0.13,"press":0.42,"fuse":0.83,"support":0.15}
+];
+profiles.forEach(Object.freeze);
+function get(id){return Number.isInteger(id)?profiles[bySeat[id]]:undefined}
+function active(v){
+ const a=(v.p===1||v.p===2)&&get(v.operator);
+ return a&&a.key!=='standard'?a:null;
+}
+// Only the visible play log is passed in. No deck, other hands, or future random state.
+function signals(history,p,boss){
+ const mate=p===boss?-1:3-p-boss;
+ let last='',passed='',friend='',high=false,hit=false,run=0,pairs=0,who=-1;
+ const start=Math.max(0,history.length-12);
+ for(let i=start;i<history.length;i++){
+   const e=history[i],enemy=e.who!==p&&e.who!==mate;
+   const prev=i>0?history[i-1]:null;
+   const lead=!prev||prev.trick!==e.trick;
+   if(!e.cards.length){
+     if(enemy&&last)passed=last;
+     continue;
+   }
+   last=e.type;
+   if(e.who===mate&&lead)friend=last;
+   if(enemy){
+     if(mate>=0&&who===mate&&!lead)hit=true;
+     high=e.high>=10;
+     if(last==='pair')pairs++;
+     run=who===e.who?run+1:1;
+   }else if(lead){run=0;hit=false}
+   who=e.who;
+ }
+ return {passed,friend,high,hit,run,pairs};
+}
+// The original difficulty provides the absolute evaluation and the random term.
+// One bounded threshold shift, halved during the clockwise second round.
+function shift(v,c,groups){
+ const a=active(v);if(!a)return 0;
+ const second=v.bidRound===2,follow=v.caller>=0;
+ const big=c[12]+c[13]+c[14],high=big+(c[11]>0),rocket=c[13]&&c[14],bomb=rocket||c.includes(4);
+ let suit=0;
+ if(groups){
+   let pairs=0,trips=0,singles=0;
+   for(let i=0;i<=12;i++){pairs+=+(c[i]===2);trips+=+(c[i]===3);singles+=+(c[i]===1)}
+   const line=groups.some(m=>m.type==='line'),pack=groups.some(m=>m.type==='pairs'||m.type==='plane');
+   const large=c[10]>=2||c[11]>=2||c[12]>=2,flow=line||pack||trips>=2;
+   switch(a.key){
+    case 'rush':suit=line&&high?1:-.3;break;
+    case 'control':suit=big||large?.66:-1;break;
+    case 'assist':case 'gentle':case 'shield':suit=flow&&high?.9:-.75;break;
+    case 'duel':case 'hunt':case 'precise':suit=big>=2?1:-.6;break;
+    case 'feast':suit=bomb||pack?1:-.15;break;
+    case 'route':case 'adapt':suit=high>=2?.85:-.85;break;
+    case 'sprint':case 'path':case 'pursuit':suit=flow&&singles<=6?1:-.65;break;
+    case 'relay':case 'formation':suit=pairs>=3||pack?1:-.56;break;
+    case 'efficiency':suit=flow||trips&&singles<5?1:-.81;break;
+    case 'flow':suit=high>=2?.5:-1;break;
+    case 'pressure':suit=large&&high?1:-.35;break;
+    case 'protect':suit=bomb&&high?.55:-.4;break;
+    case 'rhythm':suit=flow&&big?1:-.55;break;
+    case 'disrupt':suit=follow&&(big||bomb)?1:-.36;break;
+    case 'deny':suit=large&&big?1:-.7;break;
+    case 'probe':case 'flash':suit=second?(high>=2?.24:-1):.72;break;
+    case 'burst':suit=bomb&&flow?1:-.57;break;
+    case 'show':suit=rocket||pack||trips&&line?1:-.24;break;
+    case 'guard':suit=bomb||big?.54:-1;break;
+    case 'patient':suit=singles>=7?-1:.65;break;
+    case 'switch':suit=pairs>=2&&flow?.95:-.44;break;
+    case 'bait':suit=singles&&big?.65:-1;break;
+    case 'repair':suit=trips&&(singles||pairs)?1:-.6;break;
+    case 'block':suit=large?1:-.61;break;
+    case 'build':suit=pack?1:-.75;break;
+    case 'ambush':suit=big&&bomb?1:-.4;break;
+   }
+ }else{
+   suit=(bomb?a.fuse:0)*.6+(big>=2?a.press:0)*.4;
+ }
+ const delta=(a.call*.74+suit*.38)*[.095,.11,.117][v.level];
+ return delta*(second?.5:1);
+}
+function breaksBomb(m,c){
+ if(D.heavy(m))return false;
+ for(let i=0;i<m.use.length;i+=2){
+   const r=m.use[i];if(c[r]===4||r>=13&&c[13]&&c[14])return true;
+ }
+ return false;
+}
+function left(v,m){
+ const ids=D.materialize(v.hand,m);
+ return v.hand.filter(id=>!ids.includes(id));
+}
+function strongest(v,m){
+ if(m.type!=='single'&&m.type!=='pair')return false;
+ for(let i=m.high+1;i<15;i++)if(v.outside[i]>=m.n)return false;
+ return true;
+}
+function runSize(c,r,n){
+ if(r>11||c[r]<n)return 0;
+ let l=r,h=r;
+ while(l>0&&c[l-1]>=n)l--;
+ while(h<11&&c[h+1]>=n)h++;
+ return h-l+1;
+}
+function longest(c){
+ let streak=0,max=0;
+ for(let i=0;i<12;i++){
+  streak=c[i]>0?streak+1:0;
+  if(streak>max)max=streak;
+ }
+ return max;
+}
+function lowFeed(c,n){
+ for(let i=0;i<7;i++)if(c[i]>=n&&c[i]<4)return i;
+ return -1;
+}
+function context(v){
+ const {p,boss,sizes,hand}=v, next=(p+1)%3;
+ const mate=p===boss?-1:3-p-boss,ally=mate>=0?sizes[mate]:99;
+ const enemy=mate<0?Math.min(sizes[next],sizes[(p+2)%3]):sizes[boss];
+ const early=(v.plays?v.plays[p]:0)<3, behind=Math.min(hand.length,ally)>enemy+2;
+ return {next,mate,ally,enemy,near:mate===next,early,behind,log:v.signals||{}};
+}
+function heavyReply(v,a,t,c,can,pick){
+ const {enemy,ally,near,early,behind,log}=t,k=a.key;
+ const options=can.filter(D.heavy);
+ if(!options.length)return pick;
+ const m=pick||options[0],remain=v.hand.length-m.n;
+ const tail=left(v,m),one=!!D.classify(tail);
+ // Never postpone a protected finish. Never promote a bomb over a normal response.
+ if(one&&pick)return pick;
+ if(one&&(k==='route'||k==='patient'||k==='rhythm'||k==='path'||k==='efficiency'||a.fuse>.45))return m;
+ if(enemy<=2||remain<=2)return pick;
+ const after=D.counts(tail),long=longest(after)>=5||after.includes(3)&&remain<=7;
+ const link=near&&ally<=2&&lowFeed(after,ally)>=0;
+ const high=v.top.high>=10;
+ let bias=a.fuse,condition=false;
+ switch(k){
+  case 'route':case 'patient':case 'path':case 'efficiency':bias=one?1:-.96;break;
+  case 'rush':condition=long&&remain<=9;break;
+  case 'sprint':condition=long;break;
+  case 'feast':condition=remain<=8||long;break;
+  case 'burst':condition=high&&long;break;
+  case 'relay':case 'hunt':case 'probe':case 'ambush':case 'bait':condition=high||log.high;break;
+  case 'pressure':case 'disrupt':condition=log.run>=2||log.hit&&high;break;
+  case 'protect':case 'repair':case 'shield':condition=log.hit&&ally<=3;break;
+  case 'formation':case 'assist':case 'precise':condition=link;break;
+  case 'guard':case 'deny':case 'gentle':condition=enemy<=3;break;
+  case 'flow':condition=!after[12]&&!after[13]&&!after[14];break;
+  case 'build':condition=long&&remain<=8;break;
+  case 'pursuit':condition=enemy<=4;break;
+  case 'flash':condition=early&&long;break;
+  case 'adapt':condition=behind;break;
+  case 'rhythm':condition=remain<=4;break;
+  case 'show':condition=options.length>1;break;
+ }
+ if(k==='show'&&pick&&options.length>1){
+  const rocket=options.find(r=>r.type==='rocket');
+  if(rocket&&rocket.rating-m.rating<=[5,4,2][v.level])return rocket;
+ }
+ if(condition)bias=Math.max(.89,bias+.4);
+ else if(k!=='feast'&&k!=='show')bias-=.38;
+ if(pick&&bias<-.62&&enemy>=4&&remain>=4&&ally>2)return null;
+ if(!pick&&bias>=.83&&enemy<=[t.mate<0?3:4,5,4][v.level]&&remain<=[7,9,7][v.level]&&(condition||high))return m; // Ordinary cards could not cover this trick.
+ return pick;
+}
+// Evaluate a move against the current hand only. Strategic signals use public
+// events, never any determination of who holds a particular unseen card.
+function preference(v,a,t,c,m){
+ const {near,ally,enemy,early,behind,log}=t;
+ const k=a.key,r=m.high,n=m.n,kind=m.type,lead=!v.top;
+ const single=kind==='single',pair=kind==='pair',run=kind==='line'||kind==='pairs'||kind==='plane'||kind==='p1'||kind==='p2';
+ const carry=kind==='t1'||kind==='t2'||kind==='p1'||kind==='p2',plane=kind==='plane'||kind==='p1'||kind==='p2';
+ let splits=0,bigSplit=0,loose=0,crack=0,wing=0;
+ for(let i=0;i<m.use.length;i+=2){
+   const j=m.use[i],use=m.use[i+1];
+   if(c[j]>use){splits++;if(j>=9)bigSplit++}
+   if(c[j]===1&&j<9)loose++;
+   if(carry&&j!==r&&use<3&&j>=10)wing++;
+   if(k==='flow'&&runSize(c,j,1)>=5&&!run)crack++;
+   if((k==='rhythm'||k==='formation')&&runSize(c,j,2)>=3&&kind!=='pairs')crack++;
+   if(k==='build'&&runSize(c,j,3)>=2&&!plane)crack++;
+ }
+ const pace=(lead?Math.min(n-1,6)*.32+(run?.58:0):0),power=Math.min(1.6,r*.145);
+ const feed=lead&&near&&ally<=2&&n===ally&&r<7;
+ let score=a.long*pace+a.breaks*Math.min(splits,2)*1.25+a.press*power*1.15;
+ score+=a.support*(feed?2.3:lead&&near&&n<=2&&r<=4?.6:0);
+ if(a.breaks<0)score-=(bigSplit+wing)*1.1;
+ if(crack)score-=2.2;
+ switch(k){
+ case 'rush':score+=run&&lead?1.6:!lead&&log.hit?.45:0;break;
+ case 'control':score+=(pair&&r>=9&&lead?1.45:0)-bigSplit*1.2+(ally<=2&&!lead?power*1.5:0);break;
+ case 'assist':score+=feed?3:(near&&r<4&&n<=2?.9:0);break;
+ case 'duel':score+=!lead?(r===v.top.high+1?1.4:0)-power*1.4:single?.7:0;break;
+ case 'feast':score+=plane?2:carry?1.5:0;break;
+ case 'route':case 'path':case 'efficiency':
+   if(v.level>0){
+     let singles=0,groups=0;
+     for(let i=0;i<m.use.length;i+=2){
+       const j=m.use[i],rest=c[j]-m.use[i+1];
+       singles+=+(c[j]===1)-+(rest===1);
+       groups+=+(rest===0);
+     }
+     score+=groups*.35+singles*(k==='path'?.92:.64);
+     if(k==='route'&&v.hand.length-n<=5&&D.classify(left(v,m)))score+=1.55;
+   }
+   if(k==='efficiency'&&carry)score+=1.55;
+   break;
+ case 'sprint':score+=lead?n*.49:0;break;
+ case 'relay':score+=pair?(log.friend==='pair'?2.3:1.1):0;break;
+ case 'flow':score+=!crack&&single&&loose?1.55:0;break;
+ case 'pressure':score+=power*1.6-(pair?0:bigSplit*1.4);break;
+ case 'protect':score+=log.hit&&!lead?splits*2.15+power:-splits*.72;break;
+ case 'rhythm':score+=single&&loose?1.4:0;break;
+ case 'disrupt':score+=log.run>=2?power*1.5+splits*.6:0;break;
+ case 'deny':score-=wing*2;score+=(enemy<=3&&n>enemy?1.5:0);break;
+ case 'probe':score+=lead&&kind===log.passed?2.7:single&&r<6?.8:0;break;
+ case 'pursuit':score+=enemy<=4?1.24*(power+splits):-splits*.45;break;
+ case 'burst':score+=run?1.25:log.hit?power*1.5:0;break;
+ case 'show':score+=plane?2.35:carry?1.25:0;break;
+ case 'gentle':score+=feed?2.4:ally<10&&lead&&r<4&&n<=2?-.85:0;break;
+ case 'guard':score-=(r>=10?.94:0)+wing;break;
+ case 'patient':score+=single&&loose?1.8:0;break;
+ case 'switch':score+=log.pairs>=2&&single?2.1:pair?.8:0;break;
+ case 'formation':score+=near?feed?2:n<=2&&r<6?1:0:power*1.1+(run?.86:0);break;
+ case 'bait':score+=lead&&r<5&&n<=2&&c.slice(10).some(x=>x>=n)?1.6:0;break;
+ case 'adapt':score+=behind?pace+splits:(ally<v.hand.length&&feed?1.6:0)-splits;break;
+ case 'shield':score+=!near&&enemy<=3?power:0;break;
+ case 'hunt':score+=log.high||enemy<=4?power+splits*.92:-power;break;
+ case 'repair':score+=lead&&log.friend===kind?2.55:kind==='t1'?1.2:0;break;
+ case 'flash':score+=early&&run?1.4:early?0:-bigSplit*1.6-power*.65;break;
+ case 'precise':score-=power*1.1+wing*1.6;break;
+ case 'block':score+=pair?(!near&&r>=8?2.5:1.2):0;break;
+ case 'build':score+=plane?2.6:run?1.2:0;break;
+ case 'ambush':score+=log.high&&!lead?power:lead&&single&&r<6?.95:0;break;
+ }
+ return score;
+}
+// A few short, visible opportunities are equivalent tactically even though the
+// one-trick evaluation undervalues them (e.g. a small pair to the next ally).
+function opportunity(v,a,t,c,can,pick){
+ const {near,ally,enemy,log}=t,k=a.key;
+ const safe=m=>!D.heavy(m)&&!breaksBomb(m,c);
+ if(v.level===2)return undefined; // Retain the full-hand plan.
+ if(!v.top){
+   // Leading into a partner is meaningful only for a non-landlord.
+   if(near&&ally<=2&&enemy>3&&v.hand.length>=6){
+     if(k==='assist'||(k==='gentle'||k==='formation'||k==='adapt')&&v.hand.length>ally+5){
+       const low=lowFeed(c,ally);
+       if(low>=0)return can.find(m=>m.n===ally&&m.high===low&&safe(m));
+     }
+     if(k==='control'&&c[12]+c[13]+c[14]&&lowFeed(c,ally)>=0){
+       return can.find(m=>m.type==='pair'&&m.high>=10&&c[m.high]===2);
+     }
+   }
+   if(k==='rush'&&can[0].n<5&&v.hand.length>=8){
+     return can.find(m=>m.type==='line'&&m.n>=6&&m.rating-can[0].rating<1&&safe(m));
+   }
+   return;
+ }
+ if(v.top.type==='single'&&v.level>0){
+   if(k==='rush'&&longest(c)>=5){
+     const winLead=can.find(m=>m.type==='single'&&m.high>=11&&c[m.high]===1&&safe(m)&&strongest(v,m));
+     if(winLead&&longest(D.counts(left(v,winLead)))>=5)return winLead;
+   }
+   if(k==='duel'){
+     const cheap=can.find(m=>m.type==='single'&&m.high===v.top.high+1&&c[m.high]===2&&m.high<10);
+     if(cheap&&(!pick||cheap.rating-pick.rating<=3.1))return cheap;
+   }
+ }
+ if(v.level>0&&!pick&&can[0].high<=11&&safe(can[0])&&
+   ((log.hit&&['protect','rush','duel','relay','repair'].includes(k))||k==='pursuit'&&enemy<=4||k==='hunt'&&log.high))return can[0];
+}
+function select(v,can,pick,observe){
+ const a=active(v);
+ if(!a||!can.length||can[0].n===v.hand.length)return pick;
+ const t=context(v),c=D.counts(v.hand),{enemy,ally,mate,near,log}=t;
+ const first=can[0],k=a.key;
+ // Only non-forced decisions contribute to the paired close-choice counter.
+ function decision(m){if(observe)observe(m!==pick);return m}
+ if(v.top&&v.leader===mate){
+   if(!pick||enemy<=2||v.hand.length<=4)return pick;
+   if(a.support>=.7||k==='flow'||k==='rhythm'||k==='patient')return decision(null);
+   return decision(pick);
+ }
+ if(enemy<=2){
+   // Never turn an interception into a pass. Use a safer lead if it is available.
+   const immediate=v.top&&(enemy===1||v.sizes[v.leader]===enemy&&v.top.n===enemy);
+   if(immediate&&!pick&&can.length===1&&(!near||v.passCount===1)&&!breaksBomb(first,c))return first;
+   if(!v.top&&!near&&first.n===enemy&&v.level!==2){
+     if(mate>=0&&(k==='deny'||k==='shield'&&enemy===1)){
+       const safe=can.find(m=>m.n>enemy&&!D.heavy(m)&&!breaksBomb(m,c)&&m.rating-first.rating<=4);
+       if(safe)return decision(safe);
+     }
+   }
+   return pick;
+ }
+ if(D.heavy(first)){
+   if(!v.top||v.hand.length-first.n<=2)return pick;
+   return decision(heavyReply(v,a,t,c,can,pick));
+ }
+ if(breaksBomb(first,c))return pick;
+ const move=opportunity(v,a,t,c,can,pick);
+ if(move!==undefined)return decision(move);
+ if(!pick)return null;
+ if(v.top&&v.hand.length>=8&&first.high<10&&enemy>=5&&
+   ((k==='build'&&first.use.some((r,i)=>!(i%2)&&runSize(c,r,3)>=2&&first.use[i+1]<3))||
+    (k==='protect'&&mate>=0&&log.hit===false&&log.friend&&v.level!==2&&c[first.high]===2&&first.n===1&&ally>5)))return decision(null);
+ // A lone landlord has more consecutive leads and no ally to correct a loose play.
+ // Restrict changes there, especially when easy has no whole-hand evaluator.
+ const limit=[mate<0?.069:.53,mate<0?.24:.89,.8][v.level],weight=[2.05,.72,.92][v.level];
+ // Neighboring low singles or pairs of the same shape are often interchangeable.
+ // Keep the original ordering if either move breaks a group or a straight.
+ const low=first.high<=8&&first.n<=2&&c[first.high]===first.n&&runSize(c,first.high,1)<5&&runSize(c,first.high,2)<3;
+ const window=low?[2.4,1.65,1.2][v.level]:limit;
+ let chosen=pick,best=0,seen=false;
+ for(let i=1;i<can.length;i++){
+   const m=can[i],gap=m.rating-first.rating;
+   if(gap>window)break;
+   const alike=low&&m.type===first.type&&m.high<=8&&Math.abs(m.high-first.high)<=2&&c[m.high]===m.n&&runSize(c,m.high,1)<5&&runSize(c,m.high,2)<3;
+   if(!alike&&gap>limit)continue;
+   if(D.heavy(m)||breaksBomb(m,c))continue;
+   if(!seen){best=weight*preference(v,a,t,c,first);seen=true}
+   const stance=a.press-.46*a.support*(near?1:0)+(a.breaks>0?.2:-.17);
+   const tilt=alike?stance*(m.high-first.high)*(mate<0?[.78,.19,.23]:[2.41,.91,.4])[v.level]:0;
+   const value=weight*preference(v,a,t,c,m)-gap+tilt;
+   if(value>best){best=value;chosen=m}
+ }
+ return seen?decision(chosen):pick;
+}
+return Object.freeze({get,signals,shift,select});
+});;
+/* Six Seven Club · posterior over joint hidden allocations. No host/RNG access. */
+(function(root,make){
+ if(typeof module!=='undefined'&&module.exports)module.exports=make(require('./rules.js'),require('./styles.js'));
+ else root.CardReader=make(root.DDZ,root.PlayStyle);
+})(this,function(D,Styles){
+'use strict';
+const {rank,counts,empty,list}=D, sum=a=>a.reduce((x,y)=>x+y,0);
+const choose=[[1],[1,1],[1,2,1],[1,3,3,1],[1,4,6,4,1]];
+const ranges=[1,2], descending=a=>a.slice().sort((x,y)=>y-x);
+// This is the ONLY boundary with live state. An opponent can be a length-only
+// object. Even for a replay, do not copy deck order, seed or hidden kitty.
+function visible(g,behavior=true){
+ const shown=g.boss>=0,history=g.history.map(h=>({who:h.who,cards:descending(h.cards),trick:h.trick}));
+ const hand=descending(g.hands[0]),sizes=[hand.length,g.hands[1].length,g.hands[2].length];
+ return {hand,sizes,boss:g.boss,kitty:shown?descending(g.kitty):[],mode:g.mode,level:g.level,
+   bidders:g.bids.map(b=>({who:b.who,value:b.value})),history,
+   style:behavior&&g.personal?[null,g.seats[1],g.seats[2]]:null,behavior:!!behavior};
+}
+function table(v){
+ const spent=new Set(v.history.flatMap(h=>h.cards)),shown=new Set([...spent,...v.hand]);
+ const held=[[],[],[]];
+ if(v.boss>=0)held[v.boss]=v.kitty.filter(x=>!spent.has(x));
+ const known=held.map(counts),pool=[],outside=empty();
+ for(let id=0;id<54;id++)if(!shown.has(id)){
+   outside[rank(id)]++;
+   if(!v.kitty.includes(id))pool.push(id);
+ }
+ const free=counts(pool),slots=ranges.map(p=>v.sizes[p]-held[p].length);
+ const limits=[null];
+ for(const p of ranges){
+   const have=slots[p-1],other=slots[2-p];
+   limits.push(free.map((n,r)=>[known[p][r]+Math.max(0,n-other),known[p][r]+Math.min(have,n)]));
+ }
+ return {outside,held,known,free,pool,slots,limits};
+}
+function longest(c,n){
+ let a=0,m=0;
+ for(let i=0;i<12;i++){a=c[i]>=n?a+1:0;if(a>m)m=a}
+ return m;
+}
+// Only the existence and lengths of these groups enter Brain.call / Styles.shift.
+function bidLikelihood(c,e){
+ const {v,b}=e, easy=v.level===0;
+ let center,width,cuts,limit;
+ if(easy){
+   center=c[14]*2.1+c[13]*1.5+c[12]+c[11]*.55+c[10]*.2+c.filter(n=>n===4).length*2.7+Styles.shift(v,c);
+   width=4.2;cuts=[0,2.85,4.2,5.8];limit=v.caller<0?2.85:v.bidRound===2?4.7:3.65+v.rob*.35;
+ }else{
+   center=c[14]*2.25+c[13]*1.45+c[12]*1.05+c[11]*.48+c[10]*.2;
+   for(let r=0;r<13;r++)center+=c[r]===4?3.3:c[r]===3?.5:0;
+   if(c[13]&&c[14])center+=.85;
+   const line=longest(c,1),pairs=longest(c,2),plane=longest(c,3),groups=[];
+   if(line>=5)groups.push({type:'line',n:line});
+   if(pairs>=3)groups.push({type:'pairs',n:pairs*2});
+   if(plane>=2)groups.push({type:'plane',n:plane*3});
+   if(line>=6)center+=.55;
+   if(plane>=2||pairs>=3)center+=.65;
+   center+=Styles.shift(v,c,groups);
+   width=v.level===1?1.6:.8;cuts=[0,3.15,4.45,6.2];limit=v.caller<0?3.2:v.bidRound===2?5.45:4.25+v.rob*.45;
+ }
+ const below=t=>Math.max(0,Math.min(1,.5+(t-center)/width));
+ if(v.mode==='rob')return b.value?1-below(limit):below(limit);
+ return b.value?(b.value===3?1:below(cuts[b.value+1]))-below(cuts[b.value]):below(cuts[v.highBid+1]);
+}
+// Each event retains counts of cards played by that seat FROM this point
+// on. Adding them to a candidate reconstructs what it held at that instant.
+function evidence(v){
+ const sizes=v.sizes.slice(),tail=[empty(),empty(),empty()],out=[];
+ let last=null;
+ const publicLog=v.history.map((a,i)=>{
+   if(a.cards.length)last=Object.assign(D.classify(a.cards),{who:a.who,at:i});
+   return {...a,play:a.cards.length?last:null,top:last};
+ });
+ for(let i=publicLog.length-1;i>=0;i--){
+   const a=publicLog[i],p=a.who;
+   sizes[p]+=a.cards.length;
+   for(const id of a.cards)tail[p][rank(id)]++;
+   if(!p)continue;
+   const prev=publicLog[i-1],top=prev&&a.trick===prev.trick?prev.top:null;
+   if(!a.play&&!top)continue;
+   const ally=!!top&&v.boss!==p&&v.boss!==top.who;
+   const enemy=p===v.boss?Math.min(sizes[0],sizes[3-p]):sizes[v.boss];
+   const style=v.style?Styles.get(v.style[p]):null;
+   out.push({p,kind:a.play?'move':'pass',index:i,trick:a.trick,top,ally,enemy,
+     passed:!!prev&&!prev.play,leaderSize:top?sizes[top.who]:0,move:a.play,used:a.cards,
+     size:sizes[p],level:v.level,style:style&&style.key!=='standard'?style:null,tail:tail[p].slice()});
+ }
+ for(const id of v.kitty)tail[v.boss][rank(id)]--;
+ let caller=-1,rob=0,highBid=0;
+ v.bidders.forEach((b,i)=>{
+   const p=b.who;
+   if(p)out.push({p,kind:'bid',index:i,b,tail:tail[p].slice(),
+     v:{mode:v.mode,p,level:v.level,highBid,caller,rob,bidRound:v.mode==='rob'&&i>=3?2:1,operator:v.style?v.style[p]:undefined}});
+   if(b.value){if(caller<0)caller=p;else if(v.mode==='rob')rob++;highBid=b.value}
+ });
+ return out;
+}
+function split(m,c){
+ let why=0;
+ for(let i=0;i<m.use.length;i+=2){
+   const r=m.use[i],n=m.use[i+1];
+   if(r>=13&&c[13]&&c[14])return 6;
+   if(c[r]===4&&n<4)return 5;
+   if(c[r]===3&&n<3)why=Math.max(why,4);
+   else if(c[r]===2&&n<2)why=Math.max(why,1);
+   if(r>=12||n>2)continue;
+   for(let k=1;k<=2;k++)if(c[r]>=k&&c[r]-n<k&&m.type!==(k===1?'line':'pairs')){
+     let lo=r,hi=r;
+     while(lo>0&&c[lo-1]>=k)lo--;
+     while(hi<11&&c[hi+1]>=k)hi++;
+     const len=k===1?5:3;
+     if(hi-lo+1>=len&&hi-r<len&&r-lo<len)why=Math.max(why,k+1);
+   }
+ }
+ return why;
+}
+// Disjoint explanations describe what a reply would have cost, never its
+// hidden intent. Keep a small likelihood for unusual decisions. Return the
+// chance of this pass, not the chance of owning a card.
+function passModel(c,e){
+ const can=D.enumerate(c,e.top);
+ if(!can.length)return {prob:1,why:0};
+ const {ally,enemy,size,style,level,top}=e;
+ const easy=level===0,urgent=enemy<=2,keep=size>6&&enemy>4;
+ let best=Infinity,pick=null,cost=0,plain=false;
+ for(const m of can){
+   if(m.n===size)return {prob:.012,why:ally?1:D.heavy(m)?2:10};
+   if(D.heavy(m))continue;
+   plain=true;
+   const k=split(m,c);
+   const rating=m.high*(easy?1.15:.84)+(m.high>=12?(m.high-11)*2.1:0)+
+    (k>=5?16:k===4?2:k===1?1.3:k?.25:0)*(easy?1.85:1.07);
+   if(rating<best){best=rating;pick=m;cost=k}
+ }
+ if(ally){
+   const defer=e.passed||easy||top.high>=8||e.leaderSize<=3||!plain||pick.high>=11||pick.n>=4;
+   return {prob:defer?1:Math.min(1,.89+(style?style.support*.09:0)),why:1};
+ }
+ if(!plain){
+   const n=can[0].n;
+   let prob=size-n<=2||urgent?.04:easy?.97:keep?.97:.72;
+   if(style&&!urgent&&size-n>2)prob-=style.fuse*.16;
+   return {prob:Math.min(1,Math.max(.025,prob)),why:2};
+ }
+ const r=pick.high,high=r>=11;
+ let prob=0;
+ if(cost>=5&&(easy?size>5&&enemy>1:keep))prob=1;
+ else if(easy&&size>5&&enemy>1)prob=1-(high?.47:1)*(r>top.high+4?.6:1);
+ else if(level===1&&enemy>3&&size>=7)prob=1-(r>=12&&pick.n<=2?.69:1)*(r>=10&&r-top.high>5?.68:1);
+ if(cost&&cost<5&&!urgent)prob=Math.max(prob,.08);
+ if(style&&!urgent){
+   if(cost&&cost<=4)prob-=style.breaks*.065;
+   if(high&&prob>0&&prob<1)prob-=style.press*.07;
+   if(style.key==='build'&&cost===4&&size>=8)prob=Math.max(prob,.52);
+ }
+ return {prob:Math.min(1,Math.max(level===2?.035:.02,prob)),why:cost?cost+2:high?9:10};
+}
+// A played card is hard evidence. Its timing is weak evidence only: a
+// player may overtake with a high card while still holding a cheaper one.
+function moveLog(c,e){
+ const {move:m,top,ally,style}=e;
+ if(e.size<=m.n+1||ally||D.heavy(m)||m.n>3||m.type==='rocket')return 0;
+ let val=0;
+ if(top&&top.type===m.type&&e.enemy>2){
+   for(let r=top.high+1;r<m.high;r++)if(c[r]===m.n){val-=e.level===0?.42:.75;break}
+ }
+ const n=c[m.high];
+ if(n>m.n)val-=n===4||m.high>12&&c[13]&&c[14]?1.6:(e.level===0?.54:.30)-(style?style.breaks*.12:0);
+ if(!top&&m.n===1&&e.size>6&&longest(c,1)>=5)val-=e.level===0?.03:.14;
+ return val;
+}
+
+// Count rank vectors only up to the current budget. When we can visit all
+// of them, each vector represents a product of binomial suit multiplicities.
+function space(t,max){
+ const n=t.slots[0],left=t.free,suffix=Array(16).fill(0),ways=[Array(n+1).fill(0)];ways[0][0]=1;
+ for(let i=14;i>=0;i--){
+   suffix[i]=suffix[i+1]+left[i];
+   const row=[],last=ways[ways.length-1];
+   for(let k=0;k<=n;k++){
+     let s=0;for(let j=0;j<=Math.min(k,left[i]);j++)s+=last[k-j];
+     row.push(Math.min(max+1,s));
+   }
+   ways.push(row);
+ }
+ const number=ways[15][n],a=t.known[1].slice();
+ function* visit(i,need,prior){
+   if(i===15){yield [a.slice(),prior];return}
+   for(let k=Math.max(0,need-suffix[i+1]);k<=Math.min(need,left[i]);k++){
+     a[i]=t.known[1][i]+k;
+     yield* visit(i+1,need-k,prior*choose[left[i]][k]);
+   }
+ }
+ return {number,all:()=>visit(0,n,1)};
+}
+function randomFor(key){
+ let h=2166136261;for(let i=0;i<key.length;i++)h=Math.imul(h^key.charCodeAt(i),16777619);
+ return ()=>{
+   let a=h=(h+0x6d2b79f5)|0;
+   a=Math.imul(a^(a>>>15),a|1);
+   a^=a+Math.imul(a^(a>>>7),a|61);
+   return ((a^(a>>>14))>>>0)/4294967296;
+ };
+}
+function handKey(c){
+ let k=0;for(let i=0;i<15;i++)k=5*k+c[i];return k;
+}
+function session(){return {key:'',perms:[],memo:new Map()}}
+function prepare(v,t,cache){
+ const original=[...t.pool,...v.history.flatMap(e=>e.who?e.cards.filter(id=>!v.kitty.includes(id)):[])].sort((a,b)=>a-b);
+ const key=JSON.stringify([original,v.boss,v.kitty,v.mode,v.level,v.style,v.behavior,v.bidders]);
+ if(key!==cache.key){
+   cache.key=key;cache.memo.clear();cache.perms.length=0;
+   // Keep the same draws across styles and behavioral settings. A decision
+   // can change likelihoods but can never change the random prior itself.
+   cache.random=randomFor(JSON.stringify(original));
+ }
+ // Project a persistent set of random orders onto today's unplayed deck.
+ // A newly exposed card only forces a replacement in incompatible deals.
+ const available=new Uint8Array(54);for(const id of t.pool)available[id]=1;
+ function draw(k){
+   if(!cache.perms[k]){
+     const deck=Uint8Array.from(original);
+     for(let i=deck.length-1;i>0;i--){
+       const j=Math.floor(cache.random()*(i+1)),tmp=deck[i];deck[i]=deck[j];deck[j]=tmp;
+     }
+     cache.perms.push(deck);
+   }
+   let need=t.slots[0];const c=t.known[1].slice();
+   for(const id of cache.perms[k]){
+     if(!need)break;
+     if(available[id]){c[rank(id)]++;need--}
+   }
+   return [c,1];
+ }
+ return draw;
+}
+function logsFor(e,cache,n){
+ // A cached judgement belongs to an exact public situation and a hypothesized
+ // rank vector THEN. Reuse it only when both match. Do not compound old weights.
+ const id=JSON.stringify([e.kind,e.p,e.index,e.size,e.enemy,e.top,e.ally,e.passed,e.leaderSize,e.move,e.b]);
+ let memo=cache.memo.get(id);
+ if(!memo){
+   if(cache.memo.size>=32)cache.memo.delete(cache.memo.keys().next().value);
+   memo=new Map();cache.memo.set(id,memo);
+ }
+ const cap=Math.max(200,Math.floor(40000/n));
+ const tmp=empty();
+ return (hand)=>{
+   for(let r=0;r<15;r++)tmp[r]=hand[r]+e.tail[r];
+   const k=handKey(tmp),cached=memo.get(k);
+   if(cached!==undefined)return cached;
+   let result;
+   if(e.kind==='bid'){
+     const p=bidLikelihood(tmp,e);
+     // Uncertain actions (including a possible old practice setting) never
+     // remove a legal hand. Bidding is evaluated BEFORE picking up the kitty.
+     result={log:Math.log(.012+.988*p)};
+   }else if(e.kind==='move')result={log:moveLog(tmp,e)};
+   else{
+     const m=passModel(tmp,e);
+     result={log:Math.log(m.prob),why:m.why};
+   }
+   if(memo.size<cap)memo.set(k,result);
+   return result;
+ };
+}
+function emptyStats(){
+ return {dist:list(15,()=>[0,0,0,0,0]),all:8191,any:0,combos:{big:0,small:0,rocket:0,bomb:0,heavy:0,two:0,twos:0,threeTwos:0,aces:0,line:0,pairs:0,plane:0,finish:0}};
+}
+const names=Object.keys(emptyStats().combos);
+function whole(c){
+ const a=[];
+ for(let r=0;r<15;r++)for(let j=0;j<c[r];j++)a.push(r>12?r+39:r*4+j);
+ return !!D.classify(a);
+}
+function collect(row,c,w,n){
+ const o=row.combos;
+ let line=0,pairs=0,trips=0,bomb=false,straight=false,sequence=false,plane=false;
+ for(let r=0;r<15;r++){
+   const a=c[r];row.dist[r][a]+=w;if(a===4)bomb=true;
+   if(r>=12)continue;
+   line=a?line+1:0;pairs=a>=2?pairs+1:0;trips=a>=3?trips+1:0;
+   if(line>=5)straight=true;if(pairs>=3)sequence=true;if(trips>=2)plane=true;
+ }
+ const rocket=c[13]&&c[14];
+ const flags=(c[14]?1:0)|(c[13]?2:0)|(rocket?4:0)|(bomb?8:0)|(bomb||rocket?16:0)|
+    (c[12]?32:0)|(c[12]>=2?64:0)|(c[12]>=3?128:0)|(c[11]>=2?256:0)|
+    (straight?512:0)|(sequence?1024:0)|(plane?2048:0)|(n&&n<=5&&whole(c)?4096:0);
+ row.all&=flags;row.any|=flags;
+ for(let i=0;i<names.length;i++)if(flags&(1<<i))o[names[i]]+=w;
+}
+// No behavior weighting: use exact hypergeometric marginals, even when a
+// complete joint enumeration would require millions of rank vectors.
+function plainMarginals(t,p,row){
+ const N=t.pool.length,H=t.slots[p-1],fixed=t.known[p];
+ const falling=(x,k)=>{let y=1;for(let i=0;i<k;i++)y*=x-i;return y};
+ for(let r=0;r<15;r++){
+   const n=t.free[r],d=row.dist[r];d.fill(0);
+   for(let j=0;j<=n;j++)d[j+fixed[r]]=choose[n][j]*falling(H,j)*falling(N-H,n-j)/falling(N,n);
+ }
+ const o=row.combos,dist=row.dist;
+ o.big=dist[14][1];o.small=dist[13][1];
+ o.rocket=!o.big||!o.small?0:fixed[13]||fixed[14]?o.big*o.small:falling(H,2)/falling(N,2);
+ o.two=1-dist[12][0];o.twos=sum(dist[12].slice(2));o.threeTwos=sum(dist[12].slice(3));o.aces=sum(dist[11].slice(2));
+ // Count ordinary ranks with at most three of each, then append the two
+ // jokers. This keeps P(any bomb) a true union rather than summing marginals.
+ let ways=Array(H+1).fill(0);ways[0]=1;
+ for(let r=0;r<13;r++){
+   const n=t.free[r],next=Array(H+1).fill(0);
+   for(let j=0;j<=n&&j+fixed[r]<4;j++)for(let h=j;h<=H;h++)next[h]+=choose[n][j]*ways[h-j];
+   ways=next;
+ }
+ let denom=1,clear=0,safe=0;
+ for(let i=1;i<=H;i++)denom=denom*(N-i+1)/i;
+ for(let a=0;a<=t.free[13];a++)for(let b=0;b<=t.free[14];b++){
+   const m=ways[H-a-b]||0;clear+=m;
+   if(!((fixed[13]+a)&&(fixed[14]+b)))safe+=m;
+ }
+ o.bomb=1-clear/denom;o.heavy=1-safe/denom;
+}
+// Hard bounds from public identities, sizes and impossible groups. A rare
+// event missed by random draws does not turn into a mathematical exclusion.
+function certainty(t,p,n){
+ const a=t.limits[p],slots=t.slots[p-1],known=t.known[p];
+ const at=(r,m)=>a[r][0]>=m?1:a[r][1]<m?0:-1;
+ const group=(i,j,k)=>{
+   let need=0;
+   for(let r=i;r<=j;r++){
+     if(a[r][1]<k)return 0;
+     need+=Math.max(0,k-known[r]);
+   }
+   if(need>slots)return 0;
+   return need===0?1:-1;
+ };
+ const run=(len,k)=>{
+   let maybe=0;
+   for(let i=0;i<=12-len;i++){const x=group(i,i+len-1,k);if(x===1)return 1;if(x===-1)maybe=-1}
+   return maybe;
+ };
+ const bomb=run(1,4)===0?at(12,4):at(12,4)===1?1:run(1,4);
+ const rocket=group(13,14,1);
+ return {big:at(14,1),small:at(13,1),rocket,bomb,heavy:bomb===1||rocket===1?1:bomb===0&&rocket===0?0:-1,
+   two:at(12,1),twos:at(12,2),threeTwos:at(12,3),aces:at(11,2),line:run(5,1),pairs:run(3,2),plane:run(2,3),finish:n===1?1:-1};
+}
+
+function* compute(v,budget,cache=session()){
+ if(v.boss<0)throw Error('unrevealed');
+ const t=table(v);
+ if(t.slots.some(n=>n<0)||sum(t.slots)!==t.pool.length)throw Error('counts');
+ budget=Math.max(1,Math.min(5000,budget|0));
+ const draw=prepare(v,t,cache),s=space(t,budget),exact=s.number<=budget;
+ const all=exact?s.all():null,count=exact?s.number:budget;
+ const evs=v.behavior?evidence(v):[],passes=[];
+ const checks=evs.map(e=>{
+   const evalAt=logsFor(e,cache,evs.length);
+   if(e.kind==='pass'){
+     const ref=passes.length;
+     passes.push({index:e.index,who:e.p,trick:e.trick,top:e.top,ally:e.ally,why:Array(11).fill(0),
+       prior:[0,0,0,0],without:0,after:[0,0,0,0],seen:0});
+     return {p:e.p,evalAt,ref};
+   }
+   return {p:e.p,evalAt,ref:-1};
+ });
+ const nPass=passes.length;
+ const rows=[],right=empty(),why=new Uint8Array(nPass*count),factors=new Float64Array(nPass*count);
+ let peak=-Infinity;
+ for(let i=0;i<count;i++){
+   const [left,mult]=exact?all.next().value:draw(i);
+   for(let r=0;r<15;r++)right[r]=t.outside[r]-left[r];
+   let log=0;
+   for(const op of checks){
+     const result=op.evalAt(op.p===1?left:right);
+     log+=result.log;
+     if(op.ref>=0){
+       const slot=nPass*i+op.ref;why[slot]=result.why;factors[slot]=result.log;
+     }
+   }
+   rows.push({left,mult,log});if(log>peak)peak=log;
+   if((i&15)===15)yield;
+ }
+ // Temper the whole likelihood only for severe sample collapse. The prior
+ // always retains the correct multiplicity. No duplicated evidence or
+ // repeated multiplication upon re-opening the panel.
+ let total=0,ess=0,power=1;
+ for(let attempt=0;attempt<5;attempt++){
+   let squares=0;total=0;
+   for(const a of rows){a.w=a.mult*Math.exp((a.log-peak)*power);total+=a.w;squares+=a.w*a.w}
+   ess=total*total/squares;
+   if(exact||ess>=Math.min(80,count*.07)||attempt===4)break;
+   power*=.72;
+ }
+ const seats=[null,emptyStats(),emptyStats()];
+ for(let i=0;i<count;i++){
+   const {left,w}=rows[i],q=w/total;
+   for(let r=0;r<15;r++)right[r]=t.outside[r]-left[r];
+   collect(seats[1],left,q,v.sizes[1]);collect(seats[2],right,q,v.sizes[2]);
+   for(let j=0;j<nPass;j++){
+     const e=passes[j],where=nPass*i+j,k=why[where];
+     e.why[k]+=q;e.seen|=1<<k;
+     // Remove just this pass from the posterior, keeping later public cards
+     // constant. This is not a claim to know the exact reasoning of a player.
+     const c=e.who===1?left:right,prior=q*Math.exp(-power*factors[where]);
+     e.without+=prior;
+     if(c[13]&&c[14]){e.prior[0]+=prior;e.after[0]+=q}
+     if(c[14]){e.prior[1]+=prior;e.after[1]+=q}
+     if(c[13]){e.prior[2]+=prior;e.after[2]+=q}
+     if(c.includes(4)){e.prior[3]+=prior;e.after[3]+=q}
+   }
+   if((i&63)===63)yield;
+ }
+ for(const e of passes){
+   e.prior=e.prior.map(x=>x/e.without);
+   delete e.without;
+ }
+ for(const p of ranges){
+   const a=seats[p];
+   a.certain=certainty(t,p,v.sizes[p]);
+   if(exact)names.forEach((k,i)=>{
+     if(k==='finish'&&v.sizes[p]>5)return;
+     a.certain[k]=a.all&(1<<i)?1:a.any&(1<<i)?-1:0;
+   });
+   delete a.all;delete a.any;
+   if(!v.behavior)plainMarginals(t,p,a);
+   for(const k of names)if(a.certain[k]>=0)a.combos[k]=a.certain[k];
+ }
+ return {count,exact,ess:Math.floor(ess+.000001),power,seats,passes};
+}
+function solve(v,budget,cache){
+ const work=compute(v,budget,cache);
+ let step;do{step=work.next()}while(!step.done);
+ return step.value;
+}
+// Cooperatively cancellable batches also work on WebViews without Workers.
+function pump(work,current,done,fail,ms,delay=0){
+ function slice(){
+   if(!current())return;
+   try{
+     const start=performance.now();
+     do{
+       const next=work.next();
+       if(next.done){done(next.value);return}
+     }while(performance.now()-start<ms);
+     setTimeout(slice,delay);
+   }catch(err){fail(err)}
+ }
+ setTimeout(slice,0);
+}
+function serve(scope){
+ const cache=session();
+ let id=0;
+ scope.onmessage=({data})=>{
+   id=data.id;
+   if(!data.view)return;
+   const start=performance.now();
+   pump(compute(data.view,data.budget,cache),()=>id===data.id,
+       result=>scope.postMessage({id,result,ms:performance.now()-start}),
+       ()=>scope.postMessage({id,error:true}),30);
+ };
+}
+return Object.freeze({visible,table,session,compute,solve,pump,serve,bidLikelihood});
+});;
+self.CardReader.serve(self);
