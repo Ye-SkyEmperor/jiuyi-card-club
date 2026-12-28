@@ -628,11 +628,126 @@ function select(v,can,pick,observe){
 }
 return Object.freeze({get,signals,shift,select});
 });;
+/* Six Seven Club · evaluate the two replies to a hypothetical lead together.
+   Pure rank operations on the reader's public posterior. No live game state. */
+(function(root,make){
+ if(typeof module!=='undefined'&&module.exports)module.exports=make(require('./rules.js'));
+ else root.ReplyOdds=make(root.DDZ);
+})(this,function(D){
+'use strict';
+// Bits 0–14 are higher main ranks, 15–27 ordinary bombs, 28 the rocket.
+// Attachment choices equivalent for testing existence collapse to a single bit.
+const SAME=32767,BOMB=8191<<15,ROCKET=1<<28;
+const kinds={
+ single:[1],pair:[2],triple:[3],t1:[3,1,1],t2:[3,2,1],
+ q1:[4,1,2],q2:[4,2,2],line:[1],pairs:[2],plane:[3],p1:[3,1],p2:[3,2]
+};
+function plan(m){
+ const heavy=D.heavy(m),rule=kinds[m.type]||[0];
+ const unit=rule[0],side=rule[1]||0;
+ const width=m.type==='p1'?m.n/4:m.type==='p2'?m.n/5:
+   ['line','pairs','plane'].includes(m.type)?m.n/unit:1;
+ const wings=rule[2]||(side?width:0),cap=m.type==='single'?14:width>1?11:12;
+ const big=m.type==='bomb',names=[];
+ if(!heavy)for(let r=m.high+1;r<=cap;r++){
+   const name=width>1?D.ranks[r-width+1]+'–'+D.ranks[r]:D.ranks[r];
+   names.push({bit:1<<r,label:width>1?D.names[m.type]+' '+name:
+     (m.type==='pair'?'对 ':m.type==='single'?'':unit===3?'三张 ':'四张 ')+name+(side?' 带牌':'')});
+ }
+ if(big){
+   for(let r=m.high+1;r<13;r++)names.push({bit:1<<(r+15),label:D.ranks[r]+' 炸弹'});
+ }else if(m.type!=='rocket')names.push({bit:BOMB,label:'普通炸弹'});
+ if(m.type!=='rocket')names.push({bit:ROCKET,label:'王炸'});
+ return {n:m.n,high:m.high,unit,side,width,wings,cap,big,rocket:m.type==='rocket',names,
+   higher:big?BOMB:SAME,repeat:m.type==='p1',bombMin:big?m.high+1:0};
+}
+function mask(c,n,p){
+ if(p.rocket||!n)return 0;
+ let bits=n>=2&&c[13]&&c[14]?ROCKET:0;
+ if(n>=4)for(let r=p.bombMin;r<13;r++)if(c[r]>=4)bits|=1<<(15+r);
+ if(p.big||n<p.n)return bits;
+ // Runs stop at A. A rank in the main run cannot also supply its own wing.
+ // 飞机带单 accepts a pair as two wings; 四带两张 needs two distinct ranks.
+ for(let high=p.high+1;high<=p.cap;high++){
+   const low=high+1-p.width;
+   let r=high;
+   while(r>=low&&c[r]>=p.unit)r--;
+   if(r>=low)continue;
+   if(p.wings){
+     let need=p.wings;
+     for(let j=0;j<15&&need>0;j++){
+       if(j>=low&&j<=high||c[j]<p.side)continue;
+       need-=p.repeat&&c[j]>=2?2:1;
+     }
+     if(need>0)continue;
+   }
+   bits|=1<<high;
+ }
+ return bits;
+}
+function goesOut(bits,n,p){
+ return !!((n===p.n&&(bits&SAME))||(n===4&&(bits&BOMB))||(n===2&&(bits&ROCKET)));
+}
+function tally(){
+ return {weight:0,seen:0};
+}
+function add(x,hit,w){
+ x.seen|=hit?2:1;
+ if(hit)x.weight+=w;
+}
+function value(x,exact,min,max,total){
+ const hard=min?1:!max?0:exact&&x.seen===2?1:exact&&x.seen===1?0:-1;
+ return {p:hard<0?Math.max(0,Math.min(1,x.weight/total)):hard,hard};
+}
+function init(t,i,n,p){
+ const bounds=t.limits[i];
+ const low=mask(bounds.map(x=>x[0]),n,p),high=mask(bounds.map(x=>x[1]),n,p);
+ return {n,low,high,can:tally(),normal:tally(),forced:tally(),finish:tally(),ways:p.names.map(tally)};
+}
+function accumulate(a,bits,w,p){
+ const same=bits&p.higher;
+ add(a.can,bits,w);add(a.normal,same,w);add(a.forced,bits&&!same,w);
+ add(a.finish,goesOut(bits,a.n,p),w);
+ for(let i=0;i<p.names.length;i++)add(a.ways[i],bits&p.names[i].bit,w);
+}
+function invert(x){return {p:1-x.p,hard:x.hard<0?-1:1-x.hard}}
+function output(a,p,as){
+ const lo=a.low,hi=a.high,can=as(a.can,lo,hi),normal=as(a.normal,lo&p.higher,hi&p.higher);
+ const heavy=p.big?ROCKET:BOMB|ROCKET;
+ const forced=as(a.forced,(lo&heavy)&&!(hi&p.higher),(hi&heavy)&&!(lo&p.higher));
+ const finish=as(a.finish,goesOut(lo,a.n,p),goesOut(hi,a.n,p));
+ return {can,normal,forced,none:invert(can),finish,
+   ways:p.names.map((k,i)=>({label:k.label,bit:k.bit,...as(a.ways[i],lo&k.bit,hi&k.bit)}))};
+}
+// The same sample fixes BOTH opponents. Sum the union before averaging.
+// A pass by the first opponent is never assumed, nor are any moves applied.
+function* analyze(pool,m){
+ const {rows,t,sizes,total,exact,boss}=pool,p=plan(m);
+ const a=init(t,1,sizes[1],p),b=init(t,2,sizes[2],p);
+ const either=tally(),both=tally(),finish=tally(),right=D.empty();
+ for(let i=0;i<rows.length;i++){
+   const {left,w}=rows[i];
+   for(let r=0;r<15;r++)right[r]=t.outside[r]-left[r];
+   const x=mask(left,a.n,p),y=mask(right,b.n,p);
+   accumulate(a,x,w,p);accumulate(b,y,w,p);
+   add(either,x||y,w);add(both,x&&y,w);
+   add(finish,goesOut(x,a.n,p)||goesOut(y,b.n,p),w);
+   if((i&63)===63)yield;
+ }
+ const as=(x,min,max)=>value(x,exact,min,max,total);
+ const seats=[null,output(a,p,as),output(b,p,as)];
+ const union=as(either,a.low||b.low,a.high||b.high);
+ const out=as(finish,goesOut(a.low,a.n,p)||goesOut(b.low,b.n,p),goesOut(a.high,a.n,p)||goesOut(b.high,b.n,p));
+ return {seats,either:union,neither:invert(union),both:as(both,a.low&&b.low,a.high&&b.high),
+   enemy:boss?seats[boss].can:union,enemyFinish:boss?seats[boss].finish:out};
+}
+return Object.freeze({plan,mask,goesOut,analyze});
+});;
 /* Six Seven Club · posterior over joint hidden allocations. No host/RNG access. */
 (function(root,make){
- if(typeof module!=='undefined'&&module.exports)module.exports=make(require('./rules.js'),require('./styles.js'));
- else root.CardReader=make(root.DDZ,root.PlayStyle);
-})(this,function(D,Styles){
+ if(typeof module!=='undefined'&&module.exports)module.exports=make(require('./rules.js'),require('./styles.js'),require('./reader-reply.js'));
+ else root.CardReader=make(root.DDZ,root.PlayStyle,root.ReplyOdds);
+})(this,function(D,Styles,Replies){
 'use strict';
 const {rank,counts,empty,list}=D, sum=a=>a.reduce((x,y)=>x+y,0);
 const choose=[[1],[1,1],[1,2,1],[1,3,3,1],[1,4,6,4,1]];
@@ -974,7 +1089,7 @@ function certainty(t,p,n){
    two:at(12,1),twos:at(12,2),threeTwos:at(12,3),aces:at(11,2),line:run(5,1),pairs:run(3,2),plane:run(2,3),finish:n===1?1:-1};
 }
 
-function* compute(v,budget,cache=session()){
+function* compute(v,budget,cache=session(),hold=null){
  if(v.boss<0)throw Error('unrevealed');
  const t=table(v);
  if(t.slots.some(n=>n<0)||sum(t.slots)!==t.pool.length)throw Error('counts');
@@ -1054,6 +1169,9 @@ function* compute(v,budget,cache=session()){
    if(!v.behavior)plainMarginals(t,p,a);
    for(const k of names)if(a.certain[k]>=0)a.combos[k]=a.certain[k];
  }
+ // Retain only the current set of weighted allocations inside the worker.
+ // Nothing in it crosses the bridge, enters storage or affects the game RNG.
+ if(hold)Object.assign(hold,{rows,t,sizes:v.sizes,total,exact,boss:v.boss});
  return {count,exact,ess:Math.floor(ess+.000001),power,seats,passes};
 }
 function solve(v,budget,cache){
@@ -1078,16 +1196,28 @@ function pump(work,current,done,fail,ms,delay=0){
 }
 function serve(scope){
  const cache=session();
- let id=0;
+ let id=0,seq=0,hold=null;
  scope.onmessage=({data})=>{
+   if(data.kind==='pick'){
+     if(data.id!==id)return;
+     seq=data.seq;
+     if(!data.target)return;
+     const token={id,seq,kind:'pick'},start=performance.now();
+     if(!hold?.rows){scope.postMessage({...token,error:true});return}
+     pump(Replies.analyze(hold,data.target),()=>id===data.id&&seq===data.seq,
+       result=>scope.postMessage({...token,result,ms:performance.now()-start}),
+       ()=>scope.postMessage({...token,error:true}),12);
+     return;
+   }
    id=data.id;
+   hold=data.keep?{}:null;
    if(!data.view)return;
    const start=performance.now();
-   pump(compute(data.view,data.budget,cache),()=>id===data.id,
+   pump(compute(data.view,data.budget,cache,hold),()=>id===data.id,
        result=>scope.postMessage({id,result,ms:performance.now()-start}),
        ()=>scope.postMessage({id,error:true}),30);
  };
 }
-return Object.freeze({visible,table,session,compute,solve,pump,serve,bidLikelihood});
+return Object.freeze({visible,table,session,compute,solve,pump,serve,bidLikelihood,analyze:Replies?.analyze});
 });;
 self.CardReader.serve(self);
