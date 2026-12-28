@@ -1,8 +1,8 @@
 @font-face{font-family:Port;src:url(r/338f75092dc53d9aafc8.woff2) format("woff2");font-weight:100 1000;font-display:swap}
-@font-face{font-family:SC;src:url(r/9fcb6aa8fd29152e5b37.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:SC;src:url(r/b97a911f1daab4f4aa31.woff2) format("woff2");font-weight:650;font-display:swap}
-@font-face{font-family:SC;src:url(r/da7ae5cc3cf6fa6ead52.woff2) format("woff2");font-weight:800;font-display:swap}
-@font-face{font-family:SC;src:url(r/d67a3bf20ac0c717cb09.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:SC;src:url(r/c93def9f4ae38b42fb8d.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:SC;src:url(r/d5c43b44e87185489787.woff2) format("woff2");font-weight:650;font-display:swap}
+@font-face{font-family:SC;src:url(r/424b8c5acad02b123c1b.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:SC;src:url(r/5c1ef8a7554a8bc9cbb2.woff2) format("woff2");font-weight:900;font-display:swap}
 :root{--yellow:#ffec1e;--lime:#a4e454;--rose:#e61068;--ink:#15191e;--paper:#f4f5f2;--muted:#889095;--font:Port,SC,"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#101519;color:var(--ink);overscroll-behavior:none;font:500 19px/1.36 var(--font);-webkit-text-size-adjust:none}
@@ -2119,6 +2119,72 @@ body:not(.playable) #frame{visibility:hidden}
 .mjVoices .vcSlots .vcKind b{font-size:19px;letter-spacing:0}
 .mjVoices .vcTop,.mjVoices .vcPlay,.mjVoices .vcToggle.on{background:#0b493c}
 .mjVoices .vcSlots .vcHint{font-size:15px;color:#376350}
+/* Keep the ledger's logical stage for landscape and rotated touch screens. */
+.mjArchive{width:900px}
+.mjArchive .panelfoot{gap:12px}
+.mjArchive .mjBadgeLink{background:#12614a;gap:7px;min-width:158px;padding:0 17px;color:white}
+.mjBadgeLink .ico,.mjBadgeLink b{color:#ffe29a}
+.mjBadgeLink b{font-size:18px;font-variant-numeric:tabular-nums}
+.mjNewAwards{gap:9px;height:41px;padding:0 14px 0 16px;background:linear-gradient(105deg,#ffedab,#f3c670);color:#283b2b;font-size:19px;font-weight:850;clip-path:polygon(10px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 10px)}
+.mjNewAwards .ico:last-child{width:15px}
+.mjAwards,.mjAwardDetail{color:#123c32;font-family:var(--font)}
+.mjAwards{width:966px;height:640px;max-height:93%}
+.mjAwards .panelhead small,.mjAwardDetail .panelhead small{font-size:16px;color:#d9ece2;letter-spacing:.5px}
+.mjMedalHead{display:flex;align-items:center;gap:16px;padding:10px 30px 10px 22px;flex:none;min-height:96px;color:white;background:radial-gradient(ellipse at -10% 120%,#218464,transparent 62%),linear-gradient(110deg,#07362d,#0c5344 77%,#0a4138)}
+.mjSeal{height:76px;width:76px;color:#c5d9cd;filter:drop-shadow(0 2px 2px #002a2288)}
+.mjSeal.tier1{color:#ffb27e}.mjSeal.tier2{color:#e2edff}.mjSeal.tier3{color:#ffdc74}.mjSeal.tier4{color:#6bffca}
+.mjSealText{width:246px;flex:none;display:flex;flex-direction:column;gap:4px}
+.mjSealText b{font-size:24px;font-weight:850;letter-spacing:2px}
+.mjSealText small{color:#daece5;font-size:16px}
+.mjBand{flex:1;display:flex;flex-direction:column;gap:8px;padding-left:25px;border-left:1px solid #d1ffff42;font-size:19px;--light:#9ae9c0}
+.mjBand:last-child{--light:#ffda87}
+.mjBand>div{display:flex;align-items:center;justify-content:space-between;gap:3px}
+.mjBand span{font-weight:750;letter-spacing:2px}
+.mjBand b{font-size:25px;color:var(--light);line-height:1}
+.mjBand small{font-size:18px;color:#c7dfd7}
+.mjCells i{height:9px;background:#eefdf43b;flex:1;transform:skewX(-13deg)}
+.mjCells .lit{background:var(--light)}
+.mjMedalTabs{height:52px;background:#dce9e1;padding:0 18px}
+.mjMedalTabs button{min-width:118px;gap:8px;color:#415e54}
+.mjMedalTabs b{font-size:17px}
+.mjMedalTabs button.active{background:#114d3f;box-shadow:inset 0 -4px var(--yellow)}
+.mjMedalTabs button.active b{color:#ffe196}
+.mjMedalTabs .mjMedalBack{margin-left:auto;color:#0a4b3a;padding:0 8px}
+.mjAwardBody{background:#e6eee8;padding:14px 16px 22px;scroll-padding-block:10px}
+.mjAwardGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mjMedal{min-height:93px;text-align:left;white-space:normal;background:#fbfcf9;justify-content:flex-start;padding:12px 12px 12px 17px;gap:13px;border:1px solid #ccdcd3;box-shadow:0 2px 3px #1033260b;--accent:#46685e;--mark:#e4ede7;--line:#a9beb3}
+.mjMedal.rare{--accent:#876027;--mark:#f9ebc9;--line:#d4b379;background:#fffcf5}
+.mjMedal.earned{--accent:#096346;--mark:#0f7659;--line:#168b66;box-shadow:inset 4px 0 var(--line),0 2px 3px #1033260b}
+.mjMedal.rare.earned{--accent:#8a5706;--mark:#a66d15;--line:#cc902c}
+.mjMedal>div{flex:1;min-width:0}
+.mjMark{width:44px;height:44px;background:var(--mark);color:var(--accent);display:grid;place-items:center;flex:none;border:1px solid var(--line);border-radius:10px 3px 10px 3px;font-style:normal}
+.earned .mjMark{color:#fff}
+.mjMark .ico{height:24px;width:24px}
+.mjMedal>.ico{width:15px;color:#7c9489}
+.mjMilestone{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.mjMilestone b{color:#133e32;font-size:21px;font-weight:850;letter-spacing:.5px}
+.mjMilestone small{color:var(--accent);font-size:14px;background:#dfece475;border:1px solid var(--line);padding:1px 5px;line-height:1.23}
+.rare .mjMilestone small{background:#fff0cb}
+.mjMilestone strong{font-size:17px;color:var(--accent);margin-left:auto}
+.mjGoal{color:#435d55;font-weight:550;font-size:16px;margin-top:5px;line-height:1.36}
+.mjEmptyAwards{grid-column:1/-1;color:#416457;text-align:center;padding:66px 10px}
+.mjEmptyAwards .ico{margin:0 auto 12px;width:44px;height:44px}
+.mjAwardDetail{width:735px;--mark:#274f41;--accent:#c0f5d4;--line:#70988a}
+.mjAwardDetail.rare{--accent:#ffdc84;--mark:#69511f;--line:#c8a654}
+.mjBadgeProgress{display:flex;gap:17px;align-items:center;background:#124739;color:var(--accent);padding:15px 30px}
+.mjBadgeProgress>div{flex:1;height:10px;background:#e1f3e839}
+.mjBadgeProgress i:not(.mjMark){display:block;height:100%;background:var(--accent)}
+.mjBadgeProgress strong{font-size:22px}
+.mjAwardDesc{padding:24px 30px 26px;line-height:1.55}
+.mjAwardDesc b{font-size:22px;font-weight:800}
+.mjAwardDesc p{font-size:18px;margin:6px 0 0;color:#436354}
+.mjBadgeParts{display:flex;gap:9px;flex-wrap:wrap;margin-top:19px}
+.mjBadgeParts span{display:flex;align-items:center;gap:4px;min-height:38px;padding:0 11px;font-size:17px;font-weight:700}
+.mjBadgeParts .missing{border:1px dashed #94ac9d;color:#486559}
+.mjBadgeParts .found{background:#d1ead8;color:#08583e;border:1px solid #8cbca0}
+.mjBadgeParts .ico{height:18px;width:18px}
+.mjAwardDetail .panelfoot small{font-size:16px;letter-spacing:0;color:#415f54}
+@media(hover:hover){.mjMedal:hover{border-color:#368569;background:#f1fff6}.mjNewAwards:hover,.mjBadgeLink:hover{filter:brightness(1.08)}.mjMedalTabs button:not(.active):hover{background:#c1d8ca}}
 /* GitHub Pages edition */
 .noticeLink{margin-left:23px;padding:3px 10px 3px 19px;gap:10px;border-left:1px solid #a2afb6;font-size:17px;min-height:40px;letter-spacing:1px;color:#27343d}
 .noticeLink span{background:#242e37;color:white;padding:4px 9px 5px;line-height:1.2;letter-spacing:1px;clip-path:polygon(0 0,100% 0,100% 77%,92% 100%,0 100%);font-size:15px}
