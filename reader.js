@@ -724,7 +724,7 @@ function output(a,p,as){
 function* analyze(pool,m){
  const {rows,t,sizes,total,exact,boss}=pool,p=plan(m);
  const a=init(t,1,sizes[1],p),b=init(t,2,sizes[2],p);
- const either=tally(),both=tally(),finish=tally(),right=D.empty();
+ const either=tally(),both=tally(),finish=tally(),free=tally(),right=D.empty();
  for(let i=0;i<rows.length;i++){
    const {left,w}=rows[i];
    for(let r=0;r<15;r++)right[r]=t.outside[r]-left[r];
@@ -732,6 +732,7 @@ function* analyze(pool,m){
    accumulate(a,x,w,p);accumulate(b,y,w,p);
    add(either,x||y,w);add(both,x&&y,w);
    add(finish,goesOut(x,a.n,p)||goesOut(y,b.n,p),w);
+   add(free,!x&&goesOut(y,b.n,p),w);
    if((i&63)===63)yield;
  }
  const as=(x,min,max)=>value(x,exact,min,max,total);
@@ -739,9 +740,356 @@ function* analyze(pool,m){
  const union=as(either,a.low||b.low,a.high||b.high);
  const out=as(finish,goesOut(a.low,a.n,p)||goesOut(b.low,b.n,p),goesOut(a.high,a.n,p)||goesOut(b.high,b.n,p));
  return {seats,either:union,neither:invert(union),both:as(both,a.low&&b.low,a.high&&b.high),
+   rightFree:as(free,!a.high&&goesOut(b.low,b.n,p),!a.low&&goesOut(b.high,b.n,p)),
    enemy:boss?seats[boss].can:union,enemyFinish:boss?seats[boss].finish:out};
 }
 return Object.freeze({plan,mask,goesOut,analyze});
+});;
+/* Six Seven Club · on-demand advice for seat zero. No game mutation, host access or RNG. */
+(function(root,make){
+ if(typeof module==='object'&&module.exports)module.exports=make(require('./rules.js'),require('./reader-reply.js'));
+ else root.DealCoach=make(root.DDZ,root.ReplyOdds);
+})(this,function(D,R){
+'use strict';
+const {counts,enumerate,fits,adjust,materialize,heavy,ranks}=D;
+const cap=x=>Math.max(0,Math.min(1,x));
+const key=m=>m.type+'/'+m.high+'/'+m.n;
+const powers=Array.from({length:15},(_,i)=>5**i);
+function code(c){let v=0;for(let i=0;i<15;i++)v+=c[i]*powers[i];return v}
+function mcode(m){let v=0;for(let i=0;i<m.use.length;i+=2)v+=m.use[i+1]*powers[m.use[i]];return v}
+// Nothing from an opponent other than their public size crosses this boundary.
+// The reader independently owns the public kitty, bidding and play history.
+function view(g){
+ const t=g.top;
+ return {hand:D.sort(g.hands[0]),sizes:[g.hands[0].length,g.hands[1].length,g.hands[2].length],
+   boss:g.boss,mode:g.mode,leader:t?g.leader:-1,passes:t?g.passes:0,
+   top:t?{type:t.type,n:t.n,high:t.high}:null};
+}
+function effort(mode,budget,local){
+ const limit=mode===1?4:mode===2?8:mode===3?16:budget<1000?4:budget<2400?8:16;
+ return local?Math.min(limit,8):limit;
+}
+function compact(m){return {type:m.type,high:m.high,n:m.n,use:m.use}}
+function moveSort(a,b){return b.n-a.n||Number(heavy(a))-Number(heavy(b))||a.high-b.high||a.id-b.id}
+// Exact cover over rank counts. A partition must cover any chosen pivot.
+// Search all legal wings once, share subproblems among alternative leads.
+// On an unusually expensive hand we return a playable upper bound, marked as such.
+function partitioner(all,limit=950000){
+ const bank=new Map(),by=Array.from({length:15},()=>[]),memo=new Map();
+ let visits=0;
+ const zero={steps:0,route:[],exact:true};
+ for(const m of all){
+   m.id=mcode(m);bank.set(m.id,m);
+   for(let i=0;i<m.use.length;i+=2)by[m.use[i]].push(m);
+ }
+ for(const xs of by)xs.sort(moveSort);
+ const order=Array.from({length:15},(_,i)=>i).sort((a,b)=>by[a].length-by[b].length||b-a);
+ const greedy=(c,id)=>{
+   const work=c.slice(),route=[];
+   while(id){
+     const m=bank.get(id)||by[order.find(i=>work[i])].find(x=>fits(work,x));
+     route.push(m);id-=m.id;adjust(work,m,-1);
+   }
+   return {steps:route.length,route,exact:route.length<=2};
+ };
+ function* solve(c,id=code(c)){
+   if(!id)return zero;
+   const whole=bank.get(id);
+   if(whole)return {steps:1,route:[whole],exact:true};
+   const cached=memo.get(id);if(cached)return cached;
+   if(visits>limit)return greedy(c,id);
+   const pivot=order.find(i=>c[i]>0);
+   let best=null,exact=true;
+   for(const m of by[pivot]){
+     if((++visits&2047)===0)yield;
+     if(visits>limit){exact=false;break}
+     if(!fits(c,m))continue;
+     const sub=id-m.id;
+     if(best&&best.steps===3&&!bank.has(sub))continue;
+     adjust(c,m,-1);
+     const rest=yield* solve(c,sub);
+     adjust(c,m,1);
+     if(!rest.exact)exact=false;
+     if(!best||rest.steps+1<best.steps)best={steps:rest.steps+1,route:[m,...rest.route],exact:true};
+     if(best.steps===2)break;
+   }
+   if(!best)best=greedy(c,id);
+   best.exact=best.steps<=2||exact;
+   memo.set(id,best);
+   return best;
+ }
+ return {solve,visited:()=>visits};
+}
+function reserve(c){
+ let bombs=0;for(let r=0;r<13;r++)bombs+=+(c[r]===4);
+ return {bombs,rocket:!!(c[13]&&c[14]),two:c[12],ace:c[11],big:c[14],small:c[13],
+   value:bombs*4.5+(c[13]&&c[14]?5.2:c[13]*1.2+c[14]*2.3)+c[12]*1.28+c[11]*.56};
+}
+function longest(c,mult){
+ let x=0,long=0;
+ for(let i=0;i<12;i++){x=c[i]>=mult?x+1:0;long=Math.max(long,x)}
+ return long;
+}
+function damage(c,rem,m,chains){
+ let penalty=0,split='',rank=-1;
+ const add=(cost,name,r)=>{if(cost>penalty){split=name;rank=r;penalty=cost}};
+ if(c[13]&&c[14]&&m.type!=='rocket'&&(!rem[13]||!rem[14]))add(1,'王炸',-1);
+ for(let i=0;i<m.use.length;i+=2){
+   const r=m.use[i],n=m.use[i+1];
+   if(c[r]===4&&m.type!=='bomb')add(n===4?.73:1,'炸弹',r);
+   else if(c[r]===3&&n<3)add(.56,'三张',r);
+   else if(c[r]===2&&n===1)add(.27,'对子',r);
+ }
+ const along=m.type==='line'?1:m.type==='pairs'?2:['plane','p1','p2'].includes(m.type)?3:0;
+ for(let i=1;i<=3;i++){
+   const minimum=[0,5,3,2][i];
+   // Playing a complete run of pairs also consumes its two straights intact.
+   const intact=along===i||along>i&&R.plan(m).width>=minimum;
+   if(chains[i]>=minimum&&!intact&&longest(rem,i)<minimum)add([0,.34,.45,.66][i],['','顺子','连对','飞机'][i],-1);
+ }
+ return {penalty,split,rank};
+}
+function sides(v){
+ const mate=v.boss?3-v.boss:0,enemy=v.boss?[v.boss]:[1,2],low=Math.min(...enemy.map(p=>v.sizes[p]));
+ return {mate,enemy,low,teammateLead:!!(mate&&v.top&&v.leader===mate),danger:low<=2};
+}
+function upper(pool,p,m){
+ const shape=R.plan(m),bits=R.mask(pool.t.limits[p].map(b=>b[1]),pool.sizes[p],shape);
+ return {beat:!!bits,out:R.goesOut(bits,pool.sizes[p],shape)};
+}
+function locked(pool,m){
+ return !upper(pool,1,m).beat&&!upper(pool,2,m).beat;
+}
+function proof(pool,route){
+ const safe=[],last=[];
+ for(const m of route)(locked(pool,m)?safe:last).push(m);
+ return last.length<=1?[...safe,...last]:null;
+}
+function descriptor(v,s,c,chains,m,part,rem,limits){
+ const damageInfo=damage(c,rem,m,chains),stock=reserve(rem);
+ const blocked=limits.every(o=>!o.beat),blocks=s.enemy.every(p=>!limits[p-1].out);
+ const feed=s.mate&&m.n===v.sizes[s.mate]&&!heavy(m);
+ const last=m.n===v.hand.length;
+ const lowCost=1-m.high/16;
+ const control=stock.value-Number(heavy(m))*1.2;
+ const shape=1-part.steps*.155+Math.min(m.n,10)*.014;
+ const base=(last?1e5:0)+(blocked&&part.steps===1?600:0)+
+   (s.danger&&blocks?25:0)+((s.mate===1&&feed)?6:0)+
+   25*shape+11*(1-damageInfo.penalty)+Math.min(8,control*1.5)+(heavy(m)?-8:0)+
+   (s.danger?m.high*.36:lowCost*4)+(blocked?6:0);
+ return {m,stock,...damageInfo,feed:!!feed,last,blocked,blocks,part,base};
+}
+// Shortlist by reply shape for odds, but score each attachment against its own remainder.
+function shortlist(all,limit,s){
+ const ordered=all.slice().sort((a,b)=>b.base-a.base||moveSort(a.m,b.m));
+ const picked=new Set();
+ function take(a){if(a&&!a.last&&picked.size<limit)picked.add(key(a.m))}
+ const next=f=>take(ordered.find(f));
+ next(a=>!a.last);
+ next(a=>a.blocked&&a.part.steps===1);
+ next(a=>a.blocks&&!heavy(a.m));
+ if(s.danger)next(a=>a.blocks);
+ next(a=>a.feed);
+ const light=ordered.filter(a=>!heavy(a.m)&&!a.last);
+ if(light.length){
+   take(light.reduce((a,b)=>b.m.high<a.m.high?b:a));
+   take(light.reduce((a,b)=>b.m.high>a.m.high?b:a));
+ }
+ if(s.danger||ordered.some(a=>a.part.steps<=1))next(a=>heavy(a.m));
+ for(const a of ordered)take(a);
+ return picked;
+}
+const regular=[25,20,15,15,15,10],endgame=[26,24,10,7,10,23],help=[20,17,11,10,30,12];
+function weights(v,s){
+ return s.danger?endgame:s.mate&&v.sizes[s.mate]<=2?help:regular;
+}
+function score(v,s,a,best,initial,pool){
+ const {m,odds,stock,part}=a;
+ if(a.last){a.win=true;a.score=10000;return}
+ const route=(a.blocked||odds.either.hard===0)?proof(pool,part.route):null;
+ if(route){a.win=true;a.route=route;a.score=9100-part.steps*40+m.n-m.high*.05;return}
+ const enemy=odds.enemy.p,finish=odds.enemyFinish.p;
+ const mateFinish=s.mate?odds.seats[s.mate].finish.p:0;
+ // For a teammate on the right use the joint event, since the left opponent
+ // gets the first chance to intervene. Never multiply dependent marginals.
+ const partner=s.mate===1?mateFinish:s.mate===2?odds.rightFree.p:0;
+ const held=initial.value?cap(stock.value/initial.value):1;
+ const power=cap(.42*held+.28*cap(stock.value/3)+.3*(1-m.high/14)-(heavy(m)?.4:0));
+ const groups=cap(1-(part.steps-best)*.28-Math.max(0,part.steps-1)*.036+Math.min(9,m.n)*.016);
+ const team=s.teammateLead?(s.mate&&v.sizes[s.mate]<=2?0:.2):s.mate?cap(.44+partner*.56):.5;
+ const risks=odds.enemy.hard===0?1:1-enemy;
+ const structure=1-a.penalty;
+ const emergency=cap(1-finish-(s.low===m.n&&!heavy(m)?.12*enemy:0));
+ const marks=[groups,risks,power,structure,team,emergency];
+ const w=weights(v,s);
+ let value=marks.reduce((n,x,i)=>n+w[i]*x,0);
+ // Initiative is worth much more when only one hand remains. Early in a
+ // round avoid spending a bomb or the last large control to win a small trick.
+ if(part.steps===1)value+=14*(1-enemy)+6;
+ if(heavy(m))value-=s.danger?2:part.steps<=1?4:16;
+ if(!s.danger&&part.steps>1&&m.high>=12&&m.n<=2)value-=6;
+ if(a.penalty>=.99&&part.steps>1&&!s.danger)value-=10;
+ if(!v.top)value+=Math.min(m.n,9)*.54;
+ if(s.teammateLead&&v.sizes[s.mate]<=2&&s.low>2)value-=11;
+ if(s.mate&&v.sizes[s.mate]===m.n&&s.mate===1&&!v.top&&m.high<8)value+=2;
+ if(partner>.001)value+=partner*35;
+ if(mateFinish>0&&odds.seats[s.mate].finish.hard===1&&(s.mate===1||odds.enemy.hard===0)&&finish===0)value+=105;
+ if(finish>0)value-=finish*(s.danger?114:84);
+ if(odds.enemyFinish.hard===1)value-=120;
+ if(s.low<=2&&enemy>.01&&m.n===s.low)value-=8;
+ if(s.danger&&!s.teammateLead&&odds.enemy.hard===0)value+=14;
+ a.score=value;
+}
+function rankCards(c){
+ const out=[];
+ for(let r=0;r<15;r++)for(let j=0;j<c[r];j++)out.push(r>=13?r+39:4*r+j);
+ return out;
+}
+function* passChoice(v,s,pool,order,any,original,pack){
+ if(!v.top)return null;
+ // With one prior pass this is a return of the lead. Otherwise the next
+ // seat has one opportunity to beat the current play before a new trick.
+ const p=v.leader,friend=s.teammateLead;
+ let passPlay=null;
+ if(!v.passes)passPlay=yield* R.analyze(pool,v.top);
+ let leadOut=0,hasNoOut=false;
+ const c=D.empty();
+ if(v.sizes[p]<=8){
+   for(let i=0;i<pool.rows.length;i++){
+     const row=pool.rows[i];
+     for(let j=0;j<15;j++)c[j]=p===1?row.left[j]:pool.t.outside[j]-row.left[j];
+     if(D.classify(rankCards(c)))leadOut+=row.w;
+     else hasNoOut=true;
+     if((i&127)===127)yield;
+   }
+   leadOut=cap(leadOut/pool.total);
+ }
+ const returns=v.passes===1;
+ const seat1=passPlay?.seats[1];
+ const danger1=seat1&&s.enemy.includes(1)?seat1.finish.p:0;
+ const sure=friend&&(returns||seat1.can.hard===0)&&(v.sizes[p]===1||pool.exact&&v.sizes[p]<=8&&!hasNoOut);
+ const available=order.filter(a=>!heavy(a.m));
+ const onlyHeavy=any&&!available.length;
+ const pricey=any&&available.every(a=>a.penalty>=.55||a.m.high>=12&&a.m.n<=2);
+ let score=friend?(returns?112:79):29;
+ if(!any)score=8000;
+ else if(sure)score=9800;
+ else if(friend){
+   if(v.sizes[p]<=2)score+=22;
+   if(!returns)score-=danger1*165+(s.danger?20:0);
+   if(!returns&&v.sizes[p]===1)score+=18;
+   if(!returns&&s.low<=2&&seat1.finish.hard===1)score=-200;
+ }else{
+   if(onlyHeavy)score=pack.steps<=2?37:80;
+   else if(pricey)score=pack.steps<=2?33:56;
+   if(!returns&&s.mate===1){
+     score+=seat1.can.p*9+seat1.finish.p*86;
+     if(seat1.finish.hard===1)score=9600;
+   }
+   const imminent=leadOut*(returns?1:s.mate===1?1-seat1.can.p:1);
+   score-=Math.max(danger1,imminent)*151;
+   if(s.low<=2)score-=40;
+   if(returns&&v.sizes[p]===1)score=-260;
+ }
+ return {pass:true,score,part:pack,stock:original,penalty:0,split:'',rank:-1,
+   forced:!any,sure,returns,friend,lead:p,leadOut,onlyHeavy,pricey,danger1,
+   receiver:s.mate===1&&seat1?.finish.hard===1,passOdds:seat1?{can:seat1.can,finish:seat1.finish}:null};
+}
+// Leave-one-pass-out comparison on the same weighted pool. Evidence is
+// attached only to the actual probability of a larger same-type response.
+function* evidence(pool,a,s){
+ const data=pool.evidence;
+ if(!data||!a.odds||heavy(a.m)||!data.events.length||(!pool.exact&&data.ess<80))return null;
+ const {events,factors,power}=data,plan=R.plan(a.m);
+ const j=events.findIndex(e=>s.enemy.includes(e.who)&&!e.ally&&e.top.type===a.m.type&&e.top.n===a.m.n);
+ if(j<0)return null;
+ const e=events[j],p=e.who,c=D.empty();
+ let before=0,total=0;
+ for(let i=0;i<pool.rows.length;i++){
+   const row=pool.rows[i],w=row.w*Math.exp(-power*factors[i*events.length+j]);
+   total+=w;
+   for(let k=0;k<15;k++)c[k]=p===1?row.left[k]:pool.t.outside[k]-row.left[k];
+   if(R.mask(c,pool.sizes[p],plan)&plan.higher)before+=w;
+   if((i&255)===255)yield;
+ }
+ before=cap(before/total);
+ const after=a.odds.seats[p].normal.p;
+ return before-after>=.04?{seat:p,trick:e.trick,before,after,type:e.top.type,high:e.top.high}:null;
+}
+function cardInfo(m,hand){
+ return {m:compact(m),cards:materialize(hand,m)};
+}
+function row(v,a){
+ const route=a.route||a.part.route;
+ const item={stock:a.stock,damage:a.penalty,split:a.split,rank:a.rank,steps:a.part.steps,
+   exact:a.part.exact,route:route.map(compact)};
+ if(a.pass){
+   for(const k of ['pass','forced','sure','returns','friend','lead','leadOut','onlyHeavy','pricey','danger1','receiver','passOdds'])item[k]=a[k];
+   item.cards=[];return item;
+ }
+ return {...item,...cardInfo(a.m,v.hand),win:!!a.win,last:a.last,evidence:a.evidence||null};
+}
+function* recommend(v,pool,limit=8,cached={}){
+ if(!pool?.rows||v.boss<0||!v.hand.length||!pool.total)throw Error('No current distribution');
+ const c=counts(v.hand),all=enumerate(c),set=all.filter(m=>D.beats(m,v.top)),s=sides(v),initial=reserve(c);
+ const plan=partitioner(all),pack=yield* plan.solve(c),candidates=[],chains=[0,1,2,3].map(k=>k?longest(c,k):0);
+ const limits=new Map(),results={},rankId=code(c);
+ const opts=limit===4?2:3;
+ let i=0;
+ for(const m of set){
+   const k=key(m);
+   if(!limits.has(k))limits.set(k,[upper(pool,1,m),upper(pool,2,m)]);
+   adjust(c,m,-1);
+   const part=yield* plan.solve(c,rankId-m.id);
+   adjust(c,m,1);
+   const rem=c.slice();adjust(rem,m,-1);
+   const a=descriptor(v,s,c,chains,m,part,rem,limits.get(k));
+   // A guaranteed continuation cannot be buried under cheap responses.
+   if(a.blocked&&proof(pool,part.route))a.base+=5000;
+   candidates.push(a);
+   if((++i&31)===0)yield;
+ }
+ const picked=shortlist(candidates,limit,s);
+ const rankable=candidates.filter(a=>a.last||picked.has(key(a.m)));
+ const best=rankable.reduce((n,x)=>Math.min(n,x.part.steps),100);
+ for(const a of rankable){
+   if(!a.last){
+     const k=key(a.m);
+     if(!results[k])results[k]=cached[k]||(yield* R.analyze(pool,a.m));
+     a.odds=results[k];
+   }
+   score(v,s,a,best,initial,pool);
+ }
+ const pass=yield* passChoice(v,s,pool,candidates,candidates.length>0,initial,pack);
+ if(pass)rankable.push(pass);
+ rankable.sort((a,b)=>b.score-a.score||Number(a.pass||false)-Number(b.pass||false)||moveSort(a.m,b.m));
+ // For the first two/three options favour distinct targets. Small changes in
+ // wings should not crowd out a realistic alternative or intentional pass.
+ const top=[],rest=[],shapes=new Set();
+ for(const a of rankable){
+   const k=a.pass?'pass':key(a.m);
+   if(top.length<opts&&!shapes.has(k)){top.push(a);shapes.add(k)}
+   else rest.push(a);
+ }
+ while(top.length<opts&&rest.length)top.push(rest.shift());
+ for(const a of top)if(!a.pass&&!a.last)a.evidence=yield* evidence(pool,a,s);
+ const others=candidates.filter(a=>!a.last&&!picked.has(key(a.m))).sort((a,b)=>b.base-a.base||moveSort(a.m,b.m));
+ const unique=v.boss?(v.mode==='rob'?'军阀':'地主'):'敌方';
+ return {items:[...top,...rest,...others].map(a=>row(v,a)),count:top.length,odds:results,initial,baseSteps:pack.steps,
+   baseExact:pack.exact,checked:picked.size,legal:set.length,limit,side:s,enemyLabel:unique};
+}
+function instant(v){
+ // Terminal hands must never wait on an estimator or get blocked by a busy worker.
+ const m=D.classify(v.hand);
+ if(!D.beats(m,v.top))return null;
+ const all=enumerate(counts(v.hand),v.top).sort((a,b)=>b.n-a.n||a.high-b.high);
+ const winner=all.find(x=>x.n===v.hand.length);
+ if(!winner)return null;
+ const item={...cardInfo(winner,v.hand),stock:reserve(D.empty()),damage:0,split:'',rank:-1,steps:0,route:[],exact:true,win:true,last:true};
+ return {items:[item,...all.filter(x=>x!==winner).map(x=>cardInfo(x,v.hand))],count:1,odds:{},initial:reserve(counts(v.hand)),baseSteps:1,
+   baseExact:true,checked:0,legal:all.length,side:sides(v),enemyLabel:v.boss?(v.mode==='rob'?'军阀':'地主'):'敌方'};
+}
+return Object.freeze({view,effort,key,partitioner,recommend,instant,rankCards});
 });;
 /* Six Seven Club · posterior over joint hidden allocations. No host/RNG access. */
 (function(root,make){
@@ -1171,7 +1519,8 @@ function* compute(v,budget,cache=session(),hold=null){
  }
  // Retain only the current set of weighted allocations inside the worker.
  // Nothing in it crosses the bridge, enters storage or affects the game RNG.
- if(hold)Object.assign(hold,{rows,t,sizes:v.sizes,total,exact,boss:v.boss});
+ if(hold)Object.assign(hold,{rows,t,sizes:v.sizes,total,exact,boss:v.boss,
+   evidence:nPass?{events:passes,power,factors,ess}:null});
  return {count,exact,ess:Math.floor(ess+.000001),power,seats,passes};
 }
 function solve(v,budget,cache){
@@ -1196,8 +1545,19 @@ function pump(work,current,done,fail,ms,delay=0){
 }
 function serve(scope){
  const cache=session();
- let id=0,seq=0,hold=null;
+ let id=0,seq=0,coachSeq=0,hold=null;
  scope.onmessage=({data})=>{
+   if(data.kind==='coach'){
+     if(data.id!==id)return;
+     coachSeq=data.seq;
+     if(!data.context)return;
+     const token={id,seq:coachSeq,kind:'coach'},start=performance.now();
+     if(!hold?.rows){scope.postMessage({...token,error:true});return}
+     pump(DealCoach.recommend(data.context,hold,data.limit,data.cached),()=>id===data.id&&coachSeq===data.seq,
+       result=>scope.postMessage({...token,result,ms:performance.now()-start}),
+       ()=>scope.postMessage({...token,error:true}),8);
+     return;
+   }
    if(data.kind==='pick'){
      if(data.id!==id)return;
      seq=data.seq;
