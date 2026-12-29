@@ -745,11 +745,411 @@ function* analyze(pool,m){
 }
 return Object.freeze({plan,mask,goesOut,analyze});
 });;
+/* 六七牌社 · 公开信息下的牌权和残局。这个模块不接受牌局对象，也不使用游戏随机数。 */
+(function(root,make){
+ if(typeof module==='object'&&module.exports)module.exports=make(require('./rules.js'),require('./reader-reply.js'),require('./styles.js'));
+ else root.CoachSearch=make(root.DDZ,root.ReplyOdds,root.PlayStyle);
+})(this,function(D,R,Styles){
+'use strict';
+const {empty,counts,enumerate,adjust,heavy,beats}=D;
+const bound=x=>Math.max(0,Math.min(1,x));
+const count=c=>c.reduce((s,k)=>s+k,0);
+function encode(c){let v=0;for(let i=14;i>=0;i--)v=5*v+c[i];return v}
+function sub(c,m){const b=c.slice();adjust(b,m,-1);return b}
+function takeKnown(known,m){
+ const next=known.slice();
+ for(let i=0;i<m.use.length;i+=2){
+   const r=m.use[i];next[r]=Math.max(0,next[r]-m.use[i+1]);
+ }
+ return next;
+}
+function light(m){return m.type==='single'||m.type==='pair'}
+function target(m){return m?m.type+','+m.high+','+m.n:'-'}
+const clock=()=>typeof performance==='undefined'?Date.now():performance.now();
+function effort(v,limit,options={}){
+ const total=count(v.sizes),tier=limit<=4?0:limit<=8?1:2;
+ const end=total<=12,alert=v.hand.length<=4||Math.min(v.sizes[1],v.sizes[2])<=2;
+ const phase=end?2:total<=24?1:0;
+ const depth=phase===0&&!alert?[1,2,3][tier]:[2,3,4][tier];
+ // Fixed node limits keep the same public position reproducible. The runtime
+ // also supplies a monotonic stop time so that a slow CPU returns a whole plan.
+ const ms=[80,200,500][tier],start=clock();
+ const cap=options.stopAt||Infinity;
+ return {total,phase,alert,tier,depth,ms,
+   nodes:end?[4500,14000,36000][tier]:alert?[360,900,2100][tier]:0,
+   trials:[5,10,18][tier],stop:Math.min(cap,options.timed?start+ms*.89:Infinity),
+   solveStop:Math.min(cap,options.timed?start+ms*.53:Infinity)};
+}
+// For a proposed lead, distinguish 'nobody can beat it' from 'nobody
+// can even MATCH the control I am saving'. Equal ranks cannot overtake.
+function inventory(v,pool){
+ const c=counts(v.hand),out=pool.t.outside;
+ const max=[1,2].map(p=>pool.t.limits[p].map(b=>b[1]));
+ const hard=new Map();
+ function sealed(m,strict=false){
+   if(m.type==='rocket')return true;
+   const plan=R.plan(strict?{...m,high:m.high-1}:m);
+   return max.every((b,i)=>R.mask(b,v.sizes[i+1],plan)===0);
+ }
+ function quality(m){
+   const key=target(m);
+   if(hard.has(key))return hard.get(key);
+   const safe=sealed(m);
+   let higher=0;
+   if(light(m))for(let r=m.high+1;r<15;r++)if(out[r]>=m.n)higher++;
+   const grade=safe?1:heavy(m)?.85:light(m)?Math.max(0,1-higher*.23)*.84:0;
+   const item={safe,grade,high:m.high,type:m.type,n:m.n};
+   hard.set(key,item);return item;
+ }
+ function value(hand){
+   let total=0,weak=0,loose=0;
+   const keep=[];
+   function add(type,r,n){
+     const q=quality({type,high:r,n});
+     if(q.grade>.44||r>=11||type==='bomb'){
+       total+=q.grade+.13*(r>=11)+.8*(type==='bomb');
+       keep.push(q);
+     }
+     return q;
+   }
+   const rocket=hand[13]&&hand[14];
+   if(rocket){total+=1.9;keep.push(quality({type:'rocket',high:14,n:2}))}
+   for(let r=14;r>=0;r--){
+     if(!hand[r]||rocket&&r>=13)continue;
+     if(hand[r]===4){add('bomb',r,4);continue}
+     if(hand[r]===3)continue;
+     const q=add(hand[r]===2?'pair':'single',r,hand[r]);
+     if(hand[r]===1&&q.grade<.45&&r<11){loose++;weak+=1-r/17}
+   }
+   return {total,weak,loose,keep};
+ }
+ // A whole reply which beats every possible overcall, followed by at
+ // most one hand, works for BOTH branches (two passes or an overcall).
+ function recapture(a){
+   if(a.pass||a.last||a.win||a.part.steps>2||a.odds?.enemyFinish.hard!==0)return null;
+   for(const m of a.part.route){
+     if(!beats(m,a.m)||!sealed(m,true))continue;
+     const tail=a.part.route.find(k=>k!==m);
+     const low=!!tail&&beats(m,tail)&&max.every((hand,i)=>{
+       if(v.boss&&v.boss!==i+1)return true;
+       const plan=R.plan(tail);
+       return !R.goesOut(R.mask(hand,v.sizes[i+1],plan),v.sizes[i+1],plan);
+     });
+     return {control:m,last:tail||null,low};
+   }
+   return null;
+ }
+ return {initial:value(c),value,quality,recapture,sealed};
+}
+
+// The public state carries my counts, the combined outside ranks, seat
+// sizes and any unspent public kitty. Passing places no hard constraint.
+// Each observed play shrinks this information set. In particular, a later
+// choice at seat 0 is shared across ALL still-consistent hidden deals.
+function publicSolver(v,pool,plan){
+ const memo=new Map(),listCache=new Map(),boss=v.boss;
+ const stateKey=s=>encode(s.me)+'/'+encode(s.other)+'/'+encode(s.known)+'/'+s.sizes[1]+'/'+s.turn+'/'+s.leader+'/'+s.passes+'/'+target(s.top);
+ let nodes=0,stopped=false,coverage=0;
+ const cut={out:0,cut:true},yes={out:1},no={out:-1},mixed={out:0};
+ const ours=p=>(p===boss)===(boss===0);
+ const left=pool.t.known[boss]||empty();
+ const initial={me:counts(v.hand),other:pool.t.outside.slice(),known:boss?left.slice():empty(),
+    sizes:v.sizes.slice(),turn:0,top:v.top,leader:v.leader,passes:v.passes};
+ function child(s,m){
+   const p=s.turn;
+   if(!m){
+     if(s.passes)return {...s,top:null,turn:s.leader,leader:-1,passes:0};
+     return {...s,turn:(p+1)%3,passes:1};
+   }
+   const sizes=s.sizes.slice();sizes[p]-=m.n;
+   // If the same rank can spend an exposed or a hidden card, keep the
+   // larger set of future deals. This cannot create a spurious proof.
+   return {me:p?s.me:sub(s.me,m),other:p?sub(s.other,m):s.other,
+     known:p===boss&&boss?takeKnown(s.known,m):s.known,
+     turn:(p+1)%3,top:m,leader:p,passes:0,sizes};
+ }
+ function choices(s){
+   const p=s.turn,h=p?s.other:s.me,n=s.sizes[p];
+   const id=encode(h)+'/'+target(s.top);
+   let bank=listCache.get(id);
+   if(!bank){
+     bank=enumerate(h,s.top).sort((a,b)=>b.n-a.n||Number(heavy(a))-Number(heavy(b))||a.high-b.high);
+     listCache.set(id,bank);
+   }
+   if(!p)return {moves:bank};
+   const owned=p===boss,other=boss&&!owned;
+   const min=owned?s.known:empty(),free=owned?n-count(min):n;
+   // Every possible rank-group reply, including split pairs, wings, bombs
+   // and rocket. Public cards belonging to the other seat cannot be used.
+   const moves=bank.filter(m=>{
+     if(m.n>n)return false;
+     let need=0;
+     for(let j=0;j<m.use.length;j+=2){
+       const r=m.use[j],k=m.use[j+1];
+       if(other&&k>h[r]-s.known[r])return false;
+       need+=Math.max(0,k-min[r]);
+     }
+     return need<=free;
+   });
+   return {moves,min,free};
+ }
+ // A loss certificate needs a refutation for EVERY possible hand of the
+ // player to move. Different hands may use different refutations. An
+ // uncovered hand makes the result undecided, never an assumed loss.
+ function covered(s,q,replies){
+   if(!replies.length)return false;
+   if(replies.includes(null))return true;
+   const h=s.other,chosen=q.min.slice();
+   if(replies.some(m=>D.fits(chosen,m)))return true;
+   const avail=h.map((a,r)=>a-s.known[r]);
+   const suffix=[0];for(let i=0;i<15;i++)suffix.push(suffix[i]+avail[i]);
+   function visit(i,n){
+     // Giving up on coverage only withholds a loss certificate.
+     if((++coverage&255)===0&&clock()>=plan.solveStop){stopped=true;return false}
+     if(!n)return replies.some(m=>D.fits(chosen,m));
+     for(;i>=0&&!avail[i];i--){}
+     if(i<0)return false;
+     for(let j=Math.min(n,avail[i]);j>=Math.max(0,n-suffix[i]);j--){
+       chosen[i]+=j;const ok=visit(i-1,n-j);chosen[i]-=j;
+       if(!ok)return false;
+     }
+     return true;
+   }
+   return visit(14,q.free);
+ }
+ function* solve(s){
+   if(stopped)return cut;
+   const p=s.turn,n=s.sizes[p];
+   const key=stateKey(s);
+   const hit=memo.get(key);if(hit)return hit;
+   if(nodes>=plan.nodes){stopped=true;return cut}
+   if((++nodes&63)===0){
+     yield;
+     if(clock()>=plan.solveStop){stopped=true;return cut}
+   }
+   const q=choices(s),team=ours(p);
+   let allWin=true,allLose=true,any=false;
+   const refutations=[];
+   const save=x=>{if(!x.cut)memo.set(key,x);return x};
+   // At own seats we search an observable strategy. A teammate is neither
+   // controlled by the advisor nor presumed to know our hand. Require every
+   // teammate reply for an unconditional certificate.
+   for(let i=s.top?-1:0;i<q.moves.length;i++){
+     const m=i===-1?null:q.moves[i];
+     const result=m&&m.n===n?(team?yes:no):yield* solve(child(s,m));
+     if(result.cut)return cut;
+     any=true;
+     allWin=allWin&&result.out===1;
+     allLose=allLose&&result.out===-1;
+     if(!p&&result.out===1)return save({out:1,pick:m});
+     if(!team&&result.out===-1){
+       if(!m)return save(no);
+       refutations.push(m);
+     }
+     if(p&&team&&!allWin&&!allLose)return save(mixed);
+   }
+   if(!any)return save(mixed);
+   if(allWin)return save(yes);
+   if(allLose||!team&&covered(s,q,refutations))return save(no);
+   return save(mixed);
+ }
+ function* inspect(a){
+   if(a.last)return 1;
+   if(!plan.nodes||stopped||clock()>=plan.solveStop)return null;
+   const after=child(initial,a.pass?null:a.m);
+   const result=yield* solve(after);
+   if(result.cut)return null;
+   if(result.out===1&&!a.pass){
+     const back=child(child(after,null),null);
+     const lead=memo.get(stateKey(back));
+     if(lead?.pick)a.again=lead.pick;
+     // A concrete continuation for the explanation must come from a
+     // certified subtree, including BOTH public actions prior to our turn.
+     for(const first of [null,...choices(after).moves]){
+       if(clock()>=plan.solveStop||a.example)break;
+       if(first&&first.n===after.sizes[1])continue;
+       const mid=child(after,first);
+       for(const second of [null,...choices(mid).moves]){
+         if(!first&&!second||second&&second.n===mid.sizes[2])continue;
+         const answer=memo.get(stateKey(child(mid,second)));
+         if(answer?.out===1&&answer.pick!==undefined){
+           a.example={first,second,answer:answer.pick};break;
+         }
+       }
+     }
+   }
+   return result.out;
+ }
+ return {inspect,used:()=>nodes,cut:()=>stopped};
+}
+
+// A rollout uses exactly one hand for each simulated actor, public sizes
+// and the last play. Never feed the full deal to that actor's decision.
+// Rank-only policies are deterministic, including a same-view continuation
+// of our own hand after different simulated deals show the same actions.
+function simulator(v,pool,plan){
+ const cache=new Map(),boss=v.boss,level=pool.level??1,per=pool.style||null;
+ const profiles=[null,...[1,2].map(p=>per?Styles.get(per[p]):null)];
+ const zero=counts(v.hand);
+ function moves(c,t){
+   const k=encode(c)+'|'+target(t);
+   let all=cache.get(k);
+   if(!all){all=enumerate(c,t);if(cache.size<3600)cache.set(k,all)}
+   return all;
+ }
+ function policy(p,c,sizes,top,leader,passes){
+   const all=moves(c,top);
+   if(!all.length)return null;
+   const n=sizes[p],mate=p===boss?-1:3-p-boss,next=(p+1)%3;
+   const ally=top&&leader===mate,near=mate===next,low=mate<0?Math.min(sizes[next],sizes[(p+2)%3]):sizes[boss];
+   const style=profiles[p],skill=p===0?2:level,press=style?.press||0,support=style?.support||0;
+   const urgent=low<=2,shut=urgent&&top&&top.n===low;
+   let best=-1e6,chosen=null;
+   for(let i=0;i<all.length;i++){
+     const m=all[i];
+     if(m.n===n)return m;
+     const bomb=heavy(m);
+     let penalty=0;
+     for(let j=0;j<m.use.length;j+=2){
+       const r=m.use[j],lost=c[r]-m.use[j+1];
+       if(lost)penalty+=c[r]===4?18:c[r]===3?6:3;
+       if(r>=13&&c[13]&&c[14]&&m.type!=='rocket')penalty+=18;
+     }
+     let val=m.n*(2.5+(style?.long||0)*.28)-m.high*(top?.62:.38)-penalty*(1-(style?.breaks||0)*.16);
+     if(m.high>=11&&m.n<=2)val-=(m.high-10)*1.1;
+     if(bomb)val-=(urgent?5:18)-(style?.fuse||0)*3;
+     if(!top){
+       if(urgent&&low===m.n&&!bomb)val-=18-1.1*m.high;
+       if(mate>=0&&near&&sizes[mate]===m.n&&m.n<=2&&!bomb)val+=11-m.high*.4+support*2;
+     }else if(urgent&&!ally&&skill){
+       if(low===m.n||leader===boss&&sizes[boss]===1)val+=m.high*1.35;
+       if(shut&&bomb)val+=7;
+     }
+     if(val>best){chosen=m;best=val}
+   }
+   if(!top)return chosen;
+   if(ally&&(passes||sizes[mate]<=2||!shut||skill===0))return null;
+   if(ally&&shut&&!heavy(chosen)&&chosen.high<10)return null;
+   if(!urgent&&n-chosen.n>=3){
+     const threshold=-8.9-.9*skill-press*1.8;
+     if(heavy(chosen)&&n>chosen.n+2&&(style?.fuse||0)<.75)return null;
+     if(best<threshold)return null;
+   }
+   return chosen;
+ }
+ // Coarse end-of-horizon evaluation only. Not a reported win probability.
+ function burden(c,n,hasLead){
+   let groups=0,spares=0,links=0,pairs=0,locks=0,run=0;
+   for(let i=0;i<15;i++){
+     const k=c[i];if(!k){run=0;continue}
+     groups++;if(k===1&&i<9)spares++;if(k===2)pairs++;
+     if(i<12&&++run>=5)links+=run===5?2.1:.55;
+     if(k===4)locks+=1.25;
+     if(i>=11)locks+=[.25,.56,.75,1.05][i-11];
+   }
+   return Math.max(.18,groups+spares*.22+(n-groups)*.05-Math.min(links,groups*.55)
+      -Math.min(locks,groups*.6)-Math.min(pairs,2)*.09-(hasLead?.83:0));
+ }
+ function play(a,left){
+   const hands=[zero.slice(),left.slice(),pool.t.outside.map((k,r)=>k-left[r])],sizes=v.sizes.slice();
+   let p=0,top=v.top,leader=v.leader,passes=v.passes,rounds=0,recaptured=0,retained=0;
+   let took=0,spent=0,opposed=false,decided=0,winner=-1,returned=0;
+   let first=null,second=null,example=null;
+   // Each turn either consumes cards or contributes to two consecutive
+   // passes. Stop on an actual change of lead, never after a fixed seat count.
+   for(let step=0;step<3*(plan.total+1)&&rounds<plan.depth;step++){
+     const m=step?policy(p,hands[p],sizes,top,leader,passes):a.pass?null:a.m;
+     if(!a.pass&&rounds===0){
+       if(step===1)first=m;
+       if(step===2)second=m;
+       if(step===3&&top)example={first,second,answer:m};
+     }
+     if(m){
+       if(step&&rounds===0&&p!==0&&(p===boss)!==(boss===0))opposed=true;
+       if(heavy(m))spent++;
+       adjust(hands[p],m,-1);sizes[p]-=m.n;
+       if(!sizes[p]){winner=p;decided=1;break}
+       top=m;leader=p;passes=0;
+     }else if(++passes===2){
+       p=leader;top=null;passes=0;leader=-1;rounds++;
+       if(p===0){
+         if(!took)retained=1;
+         if(took||opposed)recaptured=1;
+         if(rounds===1)returned=1;
+       }else if((p===boss)!==(boss===0))took=1;
+       continue;
+     }
+     p=(p+1)%3;
+   }
+   let utility;
+   if(winner>=0)utility=Number((winner===boss)===(boss===0));
+   else{
+     const b=hands.map((c,i)=>burden(c,sizes[i],i===(top?leader:p)));
+     const gap=Math.min(b[(boss+1)%3],b[(boss+2)%3])-b[boss];
+     utility=bound(.5+(boss===0?gap:-gap)*.12);
+   }
+   const net=(2*utility-1)*Math.min(16,(pool.mult||1)*2**spent);
+   return {utility,net,decided,retained,recaptured,returned,opposed:Number(opposed),rounds,example};
+ }
+ function* run(set){
+   if(!set.length)return {trials:0,depth:0};
+   const totals=set.map(()=>({utility:0,net:0,decided:0,retained:0,recaptured:0,returned:0,opposed:0,rounds:0}));
+   const responses=set.map(()=>new Map());
+   const rows=pool.rows,exact=pool.exact&&rows.length<=plan.trials;
+   const samples=exact?rows.length:plan.trials;
+   const picks=[];
+   let index=0,acc=rows[0].w,n=0,weight=0;
+   for(let i=0;i<samples;i++){
+     const point=(i+.5)*pool.total/samples;
+     if(exact)index=i;
+     else while(acc<point&&index+1<rows.length)acc+=rows[++index].w;
+     picks.push(index);
+   }
+   // Spread even a partial run across the posterior. Each stride is
+   // coprime to the tier's sample count (5, 10 or 18) so no stratum is lost.
+   const stride=[2,3,7][plan.tier];
+   for(let i=0;i<samples;i++){
+     if(clock()>=plan.stop)break;
+     const j=picks[exact?i:((samples>>1)+i*stride)%samples];
+     const results=[];
+     for(let k=0;k<set.length;k++){
+       if((k&3)===0){yield;if(clock()>=plan.stop)break}
+       results.push(play(set[k],rows[j].left));
+     }
+     // Never rank different moves using different samples after a timeout.
+     if(results.length!==set.length)break;
+     const w=exact?rows[j].w:1;
+     for(let k=0;k<set.length;k++){
+       const example=results[k].example;
+       if(example){
+         const id=[example.first,example.second,example.answer].map(x=>x?x.use.join('.'):'-').join('/');
+         const seen=responses[k].get(id)||{example,weight:0};
+         seen.weight+=w;responses[k].set(id,seen);
+       }
+       for(const attr in totals[k])totals[k][attr]+=w*results[k][attr];
+     }
+     weight+=w;n++;
+   }
+   if(weight>0&&(n===samples||!exact&&n>=3)){
+     for(let k=0;k<set.length;k++){
+       for(const name in totals[k])totals[k][name]/=weight;
+       set[k].sim=totals[k];
+       const response=[...responses[k].values()].sort((x,y)=>y.weight-x.weight)[0];
+       if(response&&response.weight>=.14*weight)set[k].example=response.example;
+     }
+     return {trials:n,depth:plan.depth,shortened:n<samples};
+   }
+   return {trials:0,depth:0,shortened:true};
+ }
+ return {run};
+}
+return Object.freeze({inventory,publicSolver,effort,simulator});
+});;
 /* Six Seven Club · on-demand advice for seat zero. No game mutation, host access or RNG. */
 (function(root,make){
- if(typeof module==='object'&&module.exports)module.exports=make(require('./rules.js'),require('./reader-reply.js'));
- else root.DealCoach=make(root.DDZ,root.ReplyOdds);
-})(this,function(D,R){
+ if(typeof module==='object'&&module.exports)module.exports=make(require('./rules.js'),require('./reader-reply.js'),require('./coach-search.js'));
+ else root.DealCoach=make(root.DDZ,root.ReplyOdds,root.CoachSearch);
+})(this,function(D,R,Search){
 'use strict';
 const {counts,enumerate,fits,adjust,materialize,heavy,ranks}=D;
 const cap=x=>Math.max(0,Math.min(1,x));
@@ -886,6 +1286,7 @@ function shortlist(all,limit,s){
  function take(a){if(a&&!a.last&&picked.size<limit)picked.add(key(a.m))}
  const next=f=>take(ordered.find(f));
  next(a=>!a.last);
+ next(a=>a.verdict===1);
  next(a=>a.blocked&&a.part.steps===1);
  next(a=>a.blocks&&!heavy(a.m));
  if(s.danger)next(a=>a.blocks);
@@ -899,46 +1300,105 @@ function shortlist(all,limit,s){
  for(const a of ordered)take(a);
  return picked;
 }
-const regular=[25,20,15,15,15,10],endgame=[26,24,10,7,10,23],help=[20,17,11,10,30,12];
-function weights(v,s){
- return s.danger?endgame:s.mate&&v.sizes[s.mate]<=2?help:regular;
+// The seven columns follow the reviewed early / middle / ending scorecard:
+// projected outcome, initiative, shape, loose lows, partner, denial, reply.
+const WEIGHTS=[[15,20,20,15,10,10,10],[25,20,15,10,10,15,5],[40,20,10,5,10,12,3]];
+function evaluate(v,s,a,best,inv,pool,phase){
+ if(a.last){a.win=true;a.verdict=1;a.score=10000;return}
+ const {m,odds:o,part,sim}=a;
+ const stock=a.control,old=inv.initial;
+ const partner=s.mate===1?o.seats[1].finish:s.mate===2?o.rightFree:null;
+ const feed=partner?.p||0;
+ const enemy=o.enemy.p,finish=o.enemyFinish.p;
+ a.give=partner?.hard===1&&(s.mate===1||o.enemy.hard===0);
+ const playable=part.steps===1;
+ const light=m.type==='single'||m.type==='pair';
+ const power=inv.quality(m);
+ const exposed=stock.loose>=1&&stock.total<.45&&old.total>.5;
+ const controlPrice=old.total?cap((old.total-stock.total)/old.total):0;
+ const high=light&&(m.high>=11||power.grade>.6);
+ const tidy=cap(1-(part.steps-best)*.35-.52*a.penalty+Math.min(9,m.n)*.018);
+ const pressure=cap(.55+((old.weak-stock.weak)*.5)-a.penalty*.38+(light?.17*(1-m.high/14):.1));
+ const now=sim?sim.returned:1-enemy;
+ const regain=sim?sim.recaptured:0;
+ const control=cap(.48*(1-controlPrice)+.17*cap(stock.total/1.4)+.15*regain+
+   (playable?.56:s.danger?.34:.12)*now+.14*(1-m.high/14));
+ const team=s.teammateLead?(v.sizes[s.mate]<=2?0:.18):cap(.39+.61*feed);
+ const danger=cap(1-finish-(s.low===m.n&&!heavy(m)?.15*enemy:0));
+ const w=WEIGHTS[phase];
+ const marks=[sim?.utility??.5,control,tidy,pressure,team,danger,1-enemy];
+ let score=0;
+ for(let i=0;i<7;i++)score+=w[i]*marks[i];
+ if(!s.mate)score+=w[4]*(.45*control+.35*marks[0]+.2*danger-team);
+ // Scoring is a tie-breaker, never a reason to throw a winning deal.
+ if(sim)score+=Math.max(-.75,Math.min(.75,sim.net/16*.75));
+ if(playable)score+=7+12*(1-enemy);
+ if(!v.top)score+=Math.min(9,m.n)*.68;
+ if(heavy(m))score-=s.danger?2:playable?3:16;
+ if(a.penalty>=.99&&!playable&&!s.danger)score-=13;
+ if(!s.danger&&!playable&&high)score-=5+5*controlPrice+(exposed?7:0);
+ if(!s.danger&&light&&!playable)score-=(m.high-(v.top?.high??0))*.46;
+ if(s.teammateLead&&v.sizes[s.mate]<=2&&!s.danger)score-=13;
+ if(s.mate===1&&a.feed&&!v.top&&m.high<8)score+=2;
+ if(feed)score+=feed*(s.mate===1?45:36);
+ if(s.danger&&m.n===s.low&&enemy>.01)score-=9;
+ if(s.danger&&!s.teammateLead&&o.enemy.hard===0)score+=15;
+ if(s.danger&&light&&!s.teammateLead&&s.low===1)score+=m.high*.52;
+ score-=finish*(s.danger?136:90);
+ // A direct threat takes precedence over average shape. With the ally
+ // sitting first we still allow a public, certain hand-off.
+ if(o.enemyFinish.hard===1&&!a.give)score-=350;
+ if(a.give)score+=1700;
+ if(a.verdict===-1)score=-2400+score*.5-(heavy(m)&&pool.mult<16?35:0);
+ else if(a.win||a.verdict===1){
+   score=8100-part.steps*40+m.n*.5-m.high*.12-a.penalty;
+   if(a.win)score+=300;
+   if(heavy(m)&&(pool.mult||1)<16)score+=2;
+ }
+ a.score=score;
 }
-function score(v,s,a,best,initial,pool){
- const {m,odds,stock,part}=a;
- if(a.last){a.win=true;a.score=10000;return}
- const route=(a.blocked||odds.either.hard===0)?proof(pool,part.route):null;
- if(route){a.win=true;a.route=route;a.score=9100-part.steps*40+m.n-m.high*.05;return}
- const enemy=odds.enemy.p,finish=odds.enemyFinish.p;
- const mateFinish=s.mate?odds.seats[s.mate].finish.p:0;
- // For a teammate on the right use the joint event, since the left opponent
- // gets the first chance to intervene. Never multiply dependent marginals.
- const partner=s.mate===1?mateFinish:s.mate===2?odds.rightFree.p:0;
- const held=initial.value?cap(stock.value/initial.value):1;
- const power=cap(.42*held+.28*cap(stock.value/3)+.3*(1-m.high/14)-(heavy(m)?.4:0));
- const groups=cap(1-(part.steps-best)*.28-Math.max(0,part.steps-1)*.036+Math.min(9,m.n)*.016);
- const team=s.teammateLead?(s.mate&&v.sizes[s.mate]<=2?0:.2):s.mate?cap(.44+partner*.56):.5;
- const risks=odds.enemy.hard===0?1:1-enemy;
- const structure=1-a.penalty;
- const emergency=cap(1-finish-(s.low===m.n&&!heavy(m)?.12*enemy:0));
- const marks=[groups,risks,power,structure,team,emergency];
- const w=weights(v,s);
- let value=marks.reduce((n,x,i)=>n+w[i]*x,0);
- // Initiative is worth much more when only one hand remains. Early in a
- // round avoid spending a bomb or the last large control to win a small trick.
- if(part.steps===1)value+=14*(1-enemy)+6;
- if(heavy(m))value-=s.danger?2:part.steps<=1?4:16;
- if(!s.danger&&part.steps>1&&m.high>=12&&m.n<=2)value-=6;
- if(a.penalty>=.99&&part.steps>1&&!s.danger)value-=10;
- if(!v.top)value+=Math.min(m.n,9)*.54;
- if(s.teammateLead&&v.sizes[s.mate]<=2&&s.low>2)value-=11;
- if(s.mate&&v.sizes[s.mate]===m.n&&s.mate===1&&!v.top&&m.high<8)value+=2;
- if(partner>.001)value+=partner*35;
- if(mateFinish>0&&odds.seats[s.mate].finish.hard===1&&(s.mate===1||odds.enemy.hard===0)&&finish===0)value+=105;
- if(finish>0)value-=finish*(s.danger?114:84);
- if(odds.enemyFinish.hard===1)value-=120;
- if(s.low<=2&&enemy>.01&&m.n===s.low)value-=8;
- if(s.danger&&!s.teammateLead&&odds.enemy.hard===0)value+=14;
+function evaluatePass(a,s){
+ let value=a.base;
+ if(a.sure||a.receiver)value=8390;
+ else if(a.sim)value+=26*(a.sim.utility-.5);
+ if(a.verdict===1)value=a.sure?8440:8420;
+ if(a.verdict===-1)value=-2400+Math.min(90,value)*.5;
+ if(a.forced)value=8000;
  a.score=value;
+}
+function classifyPlan(a,top){
+ if(a.verdict===1||a.win)return 'win';
+ if(a.verdict===-1)return 'loss';
+ if(a.sure||a.receiver||a.give)return 'assist';
+ if(a.forced)return 'steady';
+ if(a.odds?.enemyFinish.hard===1||a.pass&&!a.friend&&a.leadOut>.9&&a.returns)return 'lossRisk';
+ if(a.odds?.enemyFinish.p>.12||a.sim?.utility<.28||a.danger1>.2)return 'risk';
+ if(a.sim&&a.sim.utility>=.68&&a.sim.decided>=.25&&top)return 'edge';
+ if(a.penalty>.54||a.m&&heavy(a.m)&&a.part.steps>1)return 'risk';
+ return 'steady';
+}
+// Respect a cheap substitute with the same number of residual hands.
+// Do not protect a king at the expense of an immediate finish or block.
+function preferSmall(set,s){
+ if(s.danger||s.teammateLead)return;
+ const small=set.filter(a=>!a.pass&&!a.last&&!a.penalty&&a.m.type==='single'&&a.verdict!==-1);
+ if(!small.length)return;
+ for(const a of small){
+   if(a.verdict===1||a.give||a.part.steps<2||a.feed||a.odds.enemyFinish.p>0)continue;
+   const cheap=small.filter(b=>b.m.high<a.m.high&&b.part.steps<=a.part.steps&&b.odds.enemyFinish.hard===0&&!b.give)
+     .sort((b,c)=>b.m.high-c.m.high)[0];
+   if(!cheap)continue;
+   const price=a.control.total+.35<cheap.control.total;
+   // Even when more than one control is held, spending one early must
+   // buy a real positional gain. A single promising sample is not enough.
+   const gain=a.sim&&cheap.sim?a.sim.utility-cheap.sim.utility:0;
+   const lastControl=price&&a.control.total<.45;
+   const spendEarly=price&&a.m.high>=11&&cheap.control.loose<a.control.loose&&
+     !a.sim?.decided&&a.part.steps>2&&gain<.18;
+   if(cheap.verdict!==1&&a.control.loose>=1&&(lastControl||spendEarly)){
+     a.score=Math.min(a.score,cheap.score-1);
+   }
+ }
 }
 function rankCards(c){
  const out=[];
@@ -967,7 +1427,9 @@ function* passChoice(v,s,pool,order,any,original,pack){
  const returns=v.passes===1;
  const seat1=passPlay?.seats[1];
  const danger1=seat1&&s.enemy.includes(1)?seat1.finish.p:0;
- const sure=friend&&(returns||seat1.can.hard===0)&&(v.sizes[p]===1||pool.exact&&v.sizes[p]<=8&&!hasNoOut);
+ const outInOne=v.sizes[p]===1||pool.exact&&v.sizes[p]<=8&&!hasNoOut;
+ const sure=friend&&(returns||seat1.can.hard===0)&&outInOne;
+ const lostNow=returns?!friend&&outInOne:s.mate!==1&&seat1.finish.hard===1;
  const available=order.filter(a=>!heavy(a.m));
  const onlyHeavy=any&&!available.length;
  const pricey=any&&available.every(a=>a.penalty>=.55||a.m.high>=12&&a.m.n<=2);
@@ -992,7 +1454,7 @@ function* passChoice(v,s,pool,order,any,original,pack){
    if(returns&&v.sizes[p]===1)score=-260;
  }
  return {pass:true,score,part:pack,stock:original,penalty:0,split:'',rank:-1,
-   forced:!any,sure,returns,friend,lead:p,leadOut,onlyHeavy,pricey,danger1,
+   forced:!any,sure,returns,friend,lead:p,verdict:lostNow?-1:sure&&v.sizes[p]===1?1:undefined,leadOut,onlyHeavy,pricey,danger1,
    receiver:s.mate===1&&seat1?.finish.hard===1,passOdds:seat1?{can:seat1.can,finish:seat1.finish}:null};
 }
 // Leave-one-pass-out comparison on the same weighted pool. Evidence is
@@ -1029,14 +1491,15 @@ function row(v,a){
  }
  return {...item,...cardInfo(a.m,v.hand),win:!!a.win,last:a.last,evidence:a.evidence||null};
 }
-function* recommend(v,pool,limit=8,cached={}){
+function* recommend(v,pool,limit=8,cached={},settings={}){
  if(!pool?.rows||v.boss<0||!v.hand.length||!pool.total)throw Error('No current distribution');
- const c=counts(v.hand),all=enumerate(c),set=all.filter(m=>D.beats(m,v.top)),s=sides(v),initial=reserve(c);
+ const budget=Search.effort(v,limit,settings);
+ const c=counts(v.hand),all=enumerate(c),legalMoves=all.filter(m=>D.beats(m,v.top)),s=sides(v),initial=reserve(c);
  const plan=partitioner(all),pack=yield* plan.solve(c),candidates=[],chains=[0,1,2,3].map(k=>k?longest(c,k):0);
  const limits=new Map(),results={},rankId=code(c);
  const opts=limit===4?2:3;
  let i=0;
- for(const m of set){
+ for(const m of legalMoves){
    const k=key(m);
    if(!limits.has(k))limits.set(k,[upper(pool,1,m),upper(pool,2,m)]);
    adjust(c,m,-1);
@@ -1049,6 +1512,29 @@ function* recommend(v,pool,limit=8,cached={}){
    candidates.push(a);
    if((++i&31)===0)yield;
  }
+ const pass=yield* passChoice(v,s,pool,candidates,candidates.length>0,initial,pack);
+ const inv=Search.inventory(v,pool);
+ const solver=Search.publicSolver(v,pool,budget);
+ if(pass){pass.base=pass.score;pass.control=inv.initial}
+ const priority=candidates.slice().sort((a,b)=>b.base-a.base||moveSort(a.m,b.m));
+ for(const a of priority){
+   if(a.last){a.verdict=1;continue}
+   const known=a.blocked&&proof(pool,a.part.route);
+   if(known){a.verdict=1;a.win=true;a.route=known}
+ }
+ // When little is left, solve all root actions before the probability
+ // shortlist. A forced win outside the ordinary shortlist must still surface.
+ const sorted=priority.slice();
+ if(pass)sorted.unshift(pass);
+ if(budget.nodes&&budget.total<=12){
+   for(const a of sorted){
+     if(a.verdict)continue;
+     const x=yield* solver.inspect(a);
+     if(x===null)break;
+     a.verdict=x;
+     if(x===1&&!a.pass)a.base+=3700;
+   }
+ }
  const picked=shortlist(candidates,limit,s);
  const rankable=candidates.filter(a=>a.last||picked.has(key(a.m)));
  const best=rankable.reduce((n,x)=>Math.min(n,x.part.steps),100);
@@ -1057,26 +1543,87 @@ function* recommend(v,pool,limit=8,cached={}){
      const k=key(a.m);
      if(!results[k])results[k]=cached[k]||(yield* R.analyze(pool,a.m));
      a.odds=results[k];
+     // An incomplete tree must never promote a move that certainly lets
+     // an enemy empty their hand immediately. An intervening ally might
+     // still cover, so require that seat to have no reply in that order.
+     if(a.odds.enemyFinish.hard===1&&(s.mate!==1||a.odds.seats[1].can.hard===0))a.verdict=-1;
+     const direct=a.odds.either.hard===0&&proof(pool,a.part.route);
+     if(direct){a.win=true;a.verdict=1;a.route=direct}
+     a.retake=inv.recapture(a);
+     if(a.retake)a.verdict=1;
    }
-   score(v,s,a,best,initial,pool);
+   const rem=c.slice();adjust(rem,a.m,-1);
+   a.control=inv.value(rem);
+   evaluate(v,s,a,best,inv,pool,budget.phase);
  }
- const pass=yield* passChoice(v,s,pool,candidates,candidates.length>0,initial,pack);
- if(pass)rankable.push(pass);
- rankable.sort((a,b)=>b.score-a.score||Number(a.pass||false)-Number(b.pass||false)||moveSort(a.m,b.m));
- // For the first two/three options favour distinct targets. Small changes in
- // wings should not crowd out a realistic alternative or intentional pass.
- const top=[],rest=[],shapes=new Set();
+ if(pass){evaluatePass(pass,s);rankable.push(pass)}
+ const compare=(a,b)=>b.score-a.score||Number(!!a.pass)-Number(!!b.pass)||moveSort(a.m,b.m);
+ preferSmall(rankable,s);rankable.sort(compare);
+ const clip=m=>m?compact(m):null;
+ function packet(sim,partial=false){
+   const top=[],rest=[],shapes=new Set();
+   for(const a of rankable){
+     const k=a.pass?'pass':key(a.m);
+     if(top.length<opts&&!shapes.has(k)){top.push(a);shapes.add(k)}
+     else rest.push(a);
+   }
+   while(top.length<opts&&rest.length)top.push(rest.shift());
+   const others=candidates.filter(a=>!a.last&&!picked.has(key(a.m))).sort((a,b)=>b.base-a.base||moveSort(a.m,b.m));
+   const unique=v.boss?(v.mode==='rob'?'军阀':'地主'):'敌方';
+   const output=(a,i)=>{
+     const item=row(v,a);
+     if(!a.control)return {...item,verdict:a.verdict??null,quality:a.verdict===1?'win':a.verdict===-1?'loss':'other'};
+     const safe=a.control.keep.find(m=>m.safe);
+     const again=a.again||null;
+     return {...item,verdict:a.verdict??null,quality:classifyPlan(a,i===0),give:!!a.give,
+       keep:a.control.keep.slice(0,4),anchor:safe||null,loose:a.control.loose,
+       again:clip(again),example:a.example?{first:clip(a.example.first),second:clip(a.example.second),answer:clip(a.example.answer)}:null,
+       retake:a.retake?{control:clip(a.retake.control),last:clip(a.retake.last),low:a.retake.low}:null,
+       projection:a.sim?{regain:a.sim.recaptured>.48,returns:a.sim.returned>.6,
+         outlook:a.sim.utility>.63?'better':a.sim.utility<.35?'worse':'balanced'}:null};
+   };
+   return {items:[...top,...rest,...others].map(output),count:top.length,odds:results,initial,baseSteps:pack.steps,
+     baseExact:pack.exact,checked:picked.size,legal:legalMoves.length,limit,side:s,enemyLabel:unique,
+     strategy:{phase:budget.phase,nodes:solver.used(),bounded:solver.cut(),...sim,partial}};
+ }
+ if(settings.progress&&rankable.length>1)settings.progress(packet({trials:0,depth:0},true));
+ // Only targeted, bounded exploration when a player is about to finish
+ // but there are many unseen cards. Sound closed-form checks run above.
+ if(budget.alert&&budget.total>12&&budget.total<=19&&rankable.length<=14){
+   for(const a of rankable){
+     if(a.verdict)continue;
+     const x=yield* solver.inspect(a);
+     if(x===null)break;
+     a.verdict=x;
+   }
+ }
+ const set=[],targets=new Set();
  for(const a of rankable){
-   const k=a.pass?'pass':key(a.m);
-   if(top.length<opts&&!shapes.has(k)){top.push(a);shapes.add(k)}
-   else rest.push(a);
+   if(a.last||a.forced||a.win||a.verdict===1||a.verdict===-1)continue;
+   const shape=a.pass?'pass':key(a.m);
+   if(!targets.has(shape)&&set.length<limit){set.push(a);targets.add(shape)}
  }
- while(top.length<opts&&rest.length)top.push(rest.shift());
- for(const a of top)if(!a.pass&&!a.last)a.evidence=yield* evidence(pool,a,s);
- const others=candidates.filter(a=>!a.last&&!picked.has(key(a.m))).sort((a,b)=>b.base-a.base||moveSort(a.m,b.m));
- const unique=v.boss?(v.mode==='rob'?'军阀':'地主'):'敌方';
- return {items:[...top,...rest,...others].map(a=>row(v,a)),count:top.length,odds:results,initial,baseSteps:pack.steps,
-   baseExact:pack.exact,checked:picked.size,legal:set.length,limit,side:s,enemyLabel:unique};
+ // Attachments have different remainders. Compare additional alternatives
+ // if capacity remains, without reusing a forecast for a different wing.
+ for(const a of rankable){
+   if(set.length>=limit)break;
+   if(!a.last&&!a.verdict&&!a.forced&&!set.includes(a))set.push(a);
+ }
+ const sim=yield* Search.simulator(v,pool,budget).run(set);
+ for(const a of rankable){
+   if(a.pass)evaluatePass(a,s);
+   else evaluate(v,s,a,best,inv,pool,budget.phase);
+ }
+ preferSmall(rankable,s);rankable.sort(compare);
+ const tested=new Set();
+ for(const a of rankable){
+   if(tested.size>=opts)break;
+   const k=a.pass?'pass':key(a.m);
+   if(tested.has(k))continue;
+   tested.add(k);
+   if(!a.pass&&!a.last)a.evidence=yield* evidence(pool,a,s);
+ }
+ return packet(sim);
 }
 function instant(v){
  // Terminal hands must never wait on an estimator or get blocked by a busy worker.
@@ -1085,8 +1632,8 @@ function instant(v){
  const all=enumerate(counts(v.hand),v.top).sort((a,b)=>b.n-a.n||a.high-b.high);
  const winner=all.find(x=>x.n===v.hand.length);
  if(!winner)return null;
- const item={...cardInfo(winner,v.hand),stock:reserve(D.empty()),damage:0,split:'',rank:-1,steps:0,route:[],exact:true,win:true,last:true};
- return {items:[item,...all.filter(x=>x!==winner).map(x=>cardInfo(x,v.hand))],count:1,odds:{},initial:reserve(counts(v.hand)),baseSteps:1,
+ const item={...cardInfo(winner,v.hand),stock:reserve(D.empty()),damage:0,split:'',rank:-1,steps:0,route:[],exact:true,win:true,last:true,verdict:1,quality:"win",keep:[],loose:0};
+ return {items:[item,...all.filter(x=>x!==winner).map(x=>({...cardInfo(x,v.hand),quality:'other'}))],count:1,odds:{},initial:reserve(counts(v.hand)),baseSteps:1,
    baseExact:true,checked:0,legal:all.length,side:sides(v),enemyLabel:v.boss?(v.mode==='rob'?'军阀':'地主'):'敌方'};
 }
 return Object.freeze({view,effort,key,partitioner,recommend,instant,rankCards});
@@ -1519,7 +2066,9 @@ function* compute(v,budget,cache=session(),hold=null){
  }
  // Retain only the current set of weighted allocations inside the worker.
  // Nothing in it crosses the bridge, enters storage or affects the game RNG.
- if(hold)Object.assign(hold,{rows,t,sizes:v.sizes,total,exact,boss:v.boss,
+ if(hold)Object.assign(hold,{rows,t,sizes:v.sizes,total,exact,boss:v.boss,level:v.level,style:v.style,
+   mult:Math.min(16,(v.mode==="rob"?2**Math.max(0,v.bidders.filter(b=>b.value).length-1):Math.max(1,...v.bidders.map(b=>b.value)))*
+    2**v.history.filter(h=>(h.cards.length===4||h.cards.length===2)&&D.heavy(D.classify(h.cards)||{})).length),
    evidence:nPass?{events:passes,power,factors,ess}:null});
  return {count,exact,ess:Math.floor(ess+.000001),power,seats,passes};
 }
@@ -1553,7 +2102,9 @@ function serve(scope){
      if(!data.context)return;
      const token={id,seq:coachSeq,kind:'coach'},start=performance.now();
      if(!hold?.rows){scope.postMessage({...token,error:true});return}
-     pump(DealCoach.recommend(data.context,hold,data.limit,data.cached),()=>id===data.id&&coachSeq===data.seq,
+     pump(DealCoach.recommend(data.context,hold,data.limit,data.cached,{timed:true,progress:result=>{
+       scope.postMessage({...token,preview:true,result});
+     }}),()=>id===data.id&&coachSeq===data.seq,
        result=>scope.postMessage({...token,result,ms:performance.now()-start}),
        ()=>scope.postMessage({...token,error:true}),8);
      return;
