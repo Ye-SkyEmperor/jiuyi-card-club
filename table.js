@@ -1,5 +1,5 @@
 'use strict';
-const SiteInfo={"cache":"liuqi-card-club-e83493f16024f3","files":["blackjack.html","club.svg","disclaimer.html","fonts.txt","points-lines.js","r/03a6feb846d9be269b1c.webp","r/05870d18f15d50e270e3.webp","r/05a2860db67a9a1085da.webp","r/05cc4550c758b74f70cb.webp","r/06630c908fda9babe3e6.webp","r/06d9dd9eaeefba6ed18f.webp","r/075120317c1c5b25ae6e.webp","r/0b3040678b8c5ba147aa.webp","r/0d9d87beb26bed0e6eac.webp","r/1030ef16237b8738e1b8.webp","r/119b79ba53eb1e48018f.webp","r/1227caee13e00b866478.webp","r/129254dd04daf7d2b2b4.webp","r/133804c038cd05c598b3.webp","r/15d33d07e797d6a62f9d.webp","r/17c4697109b912830123.webp","r/185bfddbb924f6006147.webp","r/1a814e62aee35337e810.webp","r/1b3053da00842d164a47.bin","r/1b70345ee97160f1b0cc.webp","r/1b73ec354be808a71248.webp","r/1be86ee2239ad4a7dc9b.bin","r/1c83689fa8f0f6b3a68b.webp","r/1e376695c2fc7328e6e0.webp","r/1f1f54ca393a158bf2d0.bin","r/1f2d59046703e281ed25.bin","r/1f6515936f3363c1f404.webp","r/2037ae03beedde29046c.webp","r/226b818ea33df8720bc7.bin","r/24b231d3150b7e9d6efa.webp","r/2530fe01e1798b35c289.webp","r/26fe0f20240aaf4c663e.webp","r/273683d363139349d6e0.webp","r/285ee1f8e812eb6f07b7.webp","r/28c93f1fd094af09e6b1.webp","r/29bf86ca228f9135fde9.bin","r/2aa3d53f15a30d4ba568.webp","r/2ab89f629eaf0bd379bd.webp","r/2aeb87cd774fc3ca6680.webp","r/2afcc5cbb8c122ecf7bf.webp","r/2bbb0a0f235d001150f7.bin","r/2c94482bf6a8c8624caa.webp","r/2dbd0bc803af692d618c.bin","r/2e5a8ec6140243342e39.webp","r/2f08878540c9ff232812.mp3","r/2fbaac524890bccccd33.bin","r/2ff901dff55069317e11.webp","r/30622a4a689e2ed202ad.svg","r/33234f79a4fc7d1138b2.bin","r/338f75092dc53d9aafc8.woff2","r/345a0f7d170be432524d.bin","r/34b07758f64c8c2eacaf.bin","r/3623639a84d2391bc79b.webp","r/372b408e631fdd73bad7.woff2","r/3732b94379bb284549d7.webp","r/386b908c26422d7fb0e4.webp","r/39c7bffcf300e6e40f9a.bin","r/3a1c110a6480ba5b8e20.webp","r/3ac84f5f425538904deb.webp","r/3b22abf615922df01f0c.webp","r/3c4ee7954f0529159c3b.webp","r/3e11eeadfee0e565bc38.webp","r/3f0a34b15cc3053f991d.webp","r/41ce30eaa3b8a1c54524.webp","r/42a1d92a2f038429fd6f.webp","r/42aaa24d3b64a5d68f14.svg","r/42f99fd56250bf70c384.bin","r/453751fc9ac954f0cfc2.webp","r/493a2c04ac49a041b2c0.webp","r/4b7bf32b022b3a9e12cd.webp","r/4e0ca76500ac266dca77.webp","r/4e66cc6fe7475054a384.webp","r/517fb6e701d60de5f0ca.webp","r/519f4236c41f7b198482.bin","r/5508ef1b49a0191140db.webp","r/5746e071bff76164ef22.bin","r/57f15971904867d2a29d.webp","r/58971a12e3377b7c0a24.webp","r/58c9ae9b86a04f4ee684.bin","r/599bee66a73ea53ef1fd.woff2","r/5e42e7a14d39cc493369.webp","r/5fc366310a35ec0f2202.webp","r/60b609b2eea5099cffbb.webp","r/6386e2f1fe24a447c49b.webp","r/63ea0aa6e36c249ba27e.webp","r/68e96e5b3c519f365329.webp","r/6a6f8334e6f9b2b1ec2c.webp","r/6bd9487060f3f6ecc622.webp","r/6e8dbea31fd6477c0f65.webp","r/70472b5c46687ae085ee.webp","r/70c73d083f5ca527bbaf.webp","r/7130423bcffe04065127.woff2","r/7342da453b363cb3ccb7.webp","r/75b79ae5e3594d8f0430.webp","r/76160a69cfb4221c839c.bin","r/7673e2ebd8a007b773c7.webp","r/76853bbea791256d334f.webp","r/7917ab6b1bdc0ef3c032.webp","r/79594fe256d3f6fbfa9f.webp","r/7ba9c90fb96fc1ef55da.webp","r/7cfb43094b050b7a2171.webp","r/7ed83cbb8cc37931d243.bin","r/7edb63bedf5df608f8ad.ogg","r/7f982df69b91d0deb6f4.webp","r/80d58c69a9a055bcd3d1.webp","r/839e6dbfe288b2b18dfd.webp","r/83c7fe6840a3d90cad5f.webp","r/8705853558ef6e4f42ea.bin","r/88238afeab45a9a50c22.webp","r/88702f26b1f27e51181b.webp","r/8929c5693b2d9a06b735.webp","r/89d0b79796adc23f4d54.bin","r/8c13a7b25a73031dcff5.bin","r/8c73250fbbb8c1b7a670.webp","r/8d90bf4ee8df02b5444e.webp","r/8e28575cffe713f402bd.webp","r/8f8529223a6feb4a46df.webp","r/90f2fefbdf511cf5b500.bin","r/91ffb590adfae094223e.webp","r/94b44ade8c4120fd2cb3.webp","r/9561e8e0d29f957c4fb5.bin","r/9590feb77f80ad0c2b47.webp","r/965474212c7f7ed1660e.bin","r/97786f3ce91be5de7bba.webp","r/97f3c10ba3ca860d46e3.webp","r/9840b960d931a3dc424d.bin","r/9ac1cd14edccd78bc66c.webp","r/9baa3f4ca1d702614e0e.webp","r/9cb0e3d0524dfaa0841d.webp","r/9d64b51f42364aec9001.webp","r/9e3e88b33e4da8037ec2.webp","r/9e99b3af7ca3e14436be.webp","r/9fb48d95f95aec6069de.webp","r/a0327bcb24a1be30d7a3.webp","r/a2478e08b4b789c265e9.webp","r/a5c05d57cf4674703014.webp","r/a5c3d0bfff210c71e5d9.webp","r/a82f29294c6d349e8be1.webp","r/a89a9ddc0c8b9e94c179.bin","r/a8febd9783c24ebc584a.bin","r/a9275af8b9d11b8d4925.webp","r/aafe06b59303ea701c26.webp","r/aba862a57e3c8cef3736.webp","r/abf1c373d960cfa9dbe9.bin","r/ae0ba93c02f2219e0b7b.webp","r/af12734f4372a25d87dc.webp","r/b39bf21350fe762adc5c.webp","r/b57923bff599074acaa1.webp","r/b743abf8caeeafbc5acc.bin","r/b761ba2170aeb7a1fa4a.webp","r/b7de47852920bcb141ae.webp","r/b9d81d443f5e9c361861.bin","r/bc93c0b6c734f2d3b5f4.webp","r/be106d3438ff16f58177.bin","r/bef561593f2dbb13e875.bin","r/c195df8792928dffabb1.webp","r/c2cb894f34599d757f64.webp","r/c3cf505d1350f40efbfa.bin","r/c40d192794a7023ec77a.svg","r/c7298c4155d1844f4523.webp","r/c7dace246f0092ef0059.webp","r/c808d39f0a4fc571a5c0.webp","r/c85ed08d4116f5444a0c.webp","r/ca7047a97d6cbd30df58.webp","r/ccabac2443fa57a7d17f.webp","r/ce7300834b2bd5102ca1.webp","r/d2126413c4eab32d0325.webp","r/d3ceb827550f07da97c1.bin","r/d421ff6ea8f2f053ebf4.webp","r/d4cfd01251c03794e413.webp","r/d5287086865d9de549bf.webp","r/d5ad6e403f10e4a52306.bin","r/d613d927d7c41b5d31a0.webp","r/d63d27bb0609198a6147.webp","r/d7028ccaa65f4ce2cac3.webp","r/d85182a99e8bfdb65881.webp","r/d8afe13e4e1ac602fdd1.webp","r/dd5613d962381f52b1d0.webp","r/ddd0f5c6860b072fd36c.webp","r/de7f0db0bcf12057d503.bin","r/df9c4aaf921635a181fd.bin","r/e15c6c5542aebc3fb3f0.webp","r/e2255e10fecebc7bdc0e.webp","r/e5b3b921ede4c089c0c7.mp3","r/e8dbbc03b682b34efc1e.webp","r/ea211c569c4f6e61c7ad.webp","r/edcc1ddf3170d3a3baf6.webp","r/ede4fbb42ee82458e647.webp","r/eea37e6925665a7fcaa3.bin","r/ef5a263eb699b65ad28f.bin","r/f16025df1ce195cdf090.webp","r/f2b633a08f354d3b7bb5.webp","r/f453a337097457c329c2.woff2","r/f50b6e286edaff625516.webp","r/f5cded0287307c90a544.webp","r/f76bef3f95d340166ba1.webp","r/f896a1e7a8ff7d4b600a.webp","r/f908f1e3a3d5cef1aba5.webp","r/fa2ab327e3d8adff83d4.webp","r/fbd120757bb5b3d8e233.bin","r/ff260911c81ed9b21e48.webp","reader.js","table.css","table.js","index.html"],"media":{"cut0.webp":"r/2afcc5cbb8c122ecf7bf.webp","cut1.webp":"r/0d9d87beb26bed0e6eac.webp","cut10.webp":"r/3623639a84d2391bc79b.webp","cut11.webp":"r/d5287086865d9de549bf.webp","cut12.webp":"r/f76bef3f95d340166ba1.webp","cut13.webp":"r/57f15971904867d2a29d.webp","cut14.webp":"r/94b44ade8c4120fd2cb3.webp","cut15.webp":"r/68e96e5b3c519f365329.webp","cut16.webp":"r/1b73ec354be808a71248.webp","cut17.webp":"r/7342da453b363cb3ccb7.webp","cut18.webp":"r/88238afeab45a9a50c22.webp","cut19.webp":"r/ae0ba93c02f2219e0b7b.webp","cut2.webp":"r/f50b6e286edaff625516.webp","cut20.webp":"r/ccabac2443fa57a7d17f.webp","cut21.webp":"r/6a6f8334e6f9b2b1ec2c.webp","cut22.webp":"r/a82f29294c6d349e8be1.webp","cut23.webp":"r/80d58c69a9a055bcd3d1.webp","cut24.webp":"r/91ffb590adfae094223e.webp","cut25.webp":"r/9cb0e3d0524dfaa0841d.webp","cut26.webp":"r/d85182a99e8bfdb65881.webp","cut27.webp":"r/d7028ccaa65f4ce2cac3.webp","cut28.webp":"r/05a2860db67a9a1085da.webp","cut29.webp":"r/17c4697109b912830123.webp","cut3.webp":"r/26fe0f20240aaf4c663e.webp","cut30.webp":"r/3ac84f5f425538904deb.webp","cut31.webp":"r/119b79ba53eb1e48018f.webp","cut32.webp":"r/c85ed08d4116f5444a0c.webp","cut33.webp":"r/af12734f4372a25d87dc.webp","cut34.webp":"r/75b79ae5e3594d8f0430.webp","cut35.webp":"r/2037ae03beedde29046c.webp","cut36.webp":"r/f896a1e7a8ff7d4b600a.webp","cut4.webp":"r/7f982df69b91d0deb6f4.webp","cut5.webp":"r/3b22abf615922df01f0c.webp","cut6.webp":"r/075120317c1c5b25ae6e.webp","cut7.webp":"r/b761ba2170aeb7a1fa4a.webp","cut8.webp":"r/3c4ee7954f0529159c3b.webp","cut9.webp":"r/129254dd04daf7d2b2b4.webp","face0.webp":"r/05870d18f15d50e270e3.webp","face1.webp":"r/7673e2ebd8a007b773c7.webp","face10.webp":"r/4e66cc6fe7475054a384.webp","face11.webp":"r/70c73d083f5ca527bbaf.webp","face12.webp":"r/2ab89f629eaf0bd379bd.webp","face13.webp":"r/3a1c110a6480ba5b8e20.webp","face14.webp":"r/60b609b2eea5099cffbb.webp","face15.webp":"r/1b70345ee97160f1b0cc.webp","face16.webp":"r/24b231d3150b7e9d6efa.webp","face17.webp":"r/f5cded0287307c90a544.webp","face18.webp":"r/2c94482bf6a8c8624caa.webp","face19.webp":"r/bc93c0b6c734f2d3b5f4.webp","face2.webp":"r/06630c908fda9babe3e6.webp","face20.webp":"r/c7298c4155d1844f4523.webp","face21.webp":"r/0b3040678b8c5ba147aa.webp","face22.webp":"r/7cfb43094b050b7a2171.webp","face23.webp":"r/b7de47852920bcb141ae.webp","face24.webp":"r/a0327bcb24a1be30d7a3.webp","face25.webp":"r/b57923bff599074acaa1.webp","face26.webp":"r/58971a12e3377b7c0a24.webp","face27.webp":"r/a9275af8b9d11b8d4925.webp","face28.webp":"r/ea211c569c4f6e61c7ad.webp","face29.webp":"r/517fb6e701d60de5f0ca.webp","face3.webp":"r/15d33d07e797d6a62f9d.webp","face30.webp":"r/453751fc9ac954f0cfc2.webp","face31.webp":"r/aafe06b59303ea701c26.webp","face32.webp":"r/6bd9487060f3f6ecc622.webp","face33.webp":"r/2aeb87cd774fc3ca6680.webp","face34.webp":"r/06d9dd9eaeefba6ed18f.webp","face35.webp":"r/f16025df1ce195cdf090.webp","face36.webp":"r/97786f3ce91be5de7bba.webp","face4.webp":"r/1e376695c2fc7328e6e0.webp","face5.webp":"r/386b908c26422d7fb0e4.webp","face6.webp":"r/ff260911c81ed9b21e48.webp","face7.webp":"r/8f8529223a6feb4a46df.webp","face8.webp":"r/4e0ca76500ac266dca77.webp","face9.webp":"r/3f0a34b15cc3053f991d.webp","op0.webp":"r/79594fe256d3f6fbfa9f.webp","op1.webp":"r/ce7300834b2bd5102ca1.webp","op10.webp":"r/1f6515936f3363c1f404.webp","op11.webp":"r/8d90bf4ee8df02b5444e.webp","op12.webp":"r/2530fe01e1798b35c289.webp","op13.webp":"r/1a814e62aee35337e810.webp","op14.webp":"r/70472b5c46687ae085ee.webp","op15.webp":"r/185bfddbb924f6006147.webp","op16.webp":"r/28c93f1fd094af09e6b1.webp","op17.webp":"r/dd5613d962381f52b1d0.webp","op18.webp":"r/9d64b51f42364aec9001.webp","op19.webp":"r/b39bf21350fe762adc5c.webp","op2.webp":"r/9baa3f4ca1d702614e0e.webp","op20.webp":"r/d421ff6ea8f2f053ebf4.webp","op21.webp":"r/edcc1ddf3170d3a3baf6.webp","op22.webp":"r/aba862a57e3c8cef3736.webp","op23.webp":"r/41ce30eaa3b8a1c54524.webp","op24.webp":"r/d4cfd01251c03794e413.webp","op25.webp":"r/e2255e10fecebc7bdc0e.webp","op26.webp":"r/273683d363139349d6e0.webp","op27.webp":"r/285ee1f8e812eb6f07b7.webp","op28.webp":"r/8c73250fbbb8c1b7a670.webp","op29.webp":"r/c808d39f0a4fc571a5c0.webp","op3.webp":"r/a5c3d0bfff210c71e5d9.webp","op30.webp":"r/a2478e08b4b789c265e9.webp","op31.webp":"r/d613d927d7c41b5d31a0.webp","op32.webp":"r/5508ef1b49a0191140db.webp","op33.webp":"r/05cc4550c758b74f70cb.webp","op34.webp":"r/c195df8792928dffabb1.webp","op35.webp":"r/9e3e88b33e4da8037ec2.webp","op36.webp":"r/2e5a8ec6140243342e39.webp","op4.webp":"r/a5c05d57cf4674703014.webp","op5.webp":"r/e8dbbc03b682b34efc1e.webp","op6.webp":"r/88702f26b1f27e51181b.webp","op7.webp":"r/c2cb894f34599d757f64.webp","op8.webp":"r/6386e2f1fe24a447c49b.webp","op9.webp":"r/133804c038cd05c598b3.webp","bj21-art0.webp":"r/63ea0aa6e36c249ba27e.webp","bj21-voice0.bin":"r/df9c4aaf921635a181fd.bin","bj21-art1.webp":"r/5fc366310a35ec0f2202.webp","bj21-voice1.bin":"r/89d0b79796adc23f4d54.bin","bj21-art2.webp":"r/ddd0f5c6860b072fd36c.webp","bj21-voice2.bin":"r/eea37e6925665a7fcaa3.bin","bj21-art3.webp":"r/e15c6c5542aebc3fb3f0.webp","bj21-voice3.bin":"r/ef5a263eb699b65ad28f.bin","bj21-art4.webp":"r/03a6feb846d9be269b1c.webp","bj21-voice4.bin":"r/de7f0db0bcf12057d503.bin","bj21-art5.webp":"r/839e6dbfe288b2b18dfd.webp","bj21-voice5.bin":"r/fbd120757bb5b3d8e233.bin","bj21-art6.webp":"r/d2126413c4eab32d0325.webp","bj21-voice6.bin":"r/1f2d59046703e281ed25.bin","bj21-art7.webp":"r/2ff901dff55069317e11.webp","bj21-voice7.bin":"r/29bf86ca228f9135fde9.bin","bj21-art8.webp":"r/9e99b3af7ca3e14436be.webp","bj21-voice8.bin":"r/2dbd0bc803af692d618c.bin","bj21-art9.webp":"r/3732b94379bb284549d7.webp","bj21-voice9.bin":"r/519f4236c41f7b198482.bin","bj21-art10.webp":"r/4b7bf32b022b3a9e12cd.webp","bj21-voice10.bin":"r/2fbaac524890bccccd33.bin","bj21-art11.webp":"r/ede4fbb42ee82458e647.webp","bj21-voice11.bin":"r/90f2fefbdf511cf5b500.bin","bj21-art12.webp":"r/1030ef16237b8738e1b8.webp","bj21-voice12.bin":"r/2bbb0a0f235d001150f7.bin","bj21-art13.webp":"r/1227caee13e00b866478.webp","bj21-voice13.bin":"r/bef561593f2dbb13e875.bin","bj21-art14.webp":"r/9ac1cd14edccd78bc66c.webp","bj21-voice14.bin":"r/8705853558ef6e4f42ea.bin","bj21-art15.webp":"r/8929c5693b2d9a06b735.webp","bj21-voice15.bin":"r/9561e8e0d29f957c4fb5.bin","bj21-art16.webp":"r/c7dace246f0092ef0059.webp","bj21-voice16.bin":"r/a89a9ddc0c8b9e94c179.bin","bj21-art17.webp":"r/493a2c04ac49a041b2c0.webp","bj21-voice17.bin":"r/b743abf8caeeafbc5acc.bin","bj21-art18.webp":"r/3e11eeadfee0e565bc38.webp","bj21-voice18.bin":"r/8c13a7b25a73031dcff5.bin","bj21-art19.webp":"r/f908f1e3a3d5cef1aba5.webp","bj21-voice19.bin":"r/be106d3438ff16f58177.bin","bj21-art20.webp":"r/6e8dbea31fd6477c0f65.webp","bj21-voice20.bin":"r/d5ad6e403f10e4a52306.bin","bj21-art21.webp":"r/97f3c10ba3ca860d46e3.webp","bj21-voice21.bin":"r/c3cf505d1350f40efbfa.bin","bj21-art22.webp":"r/83c7fe6840a3d90cad5f.webp","bj21-voice22.bin":"r/58c9ae9b86a04f4ee684.bin","bj21-art23.webp":"r/9590feb77f80ad0c2b47.webp","bj21-voice23.bin":"r/9840b960d931a3dc424d.bin","bj21-art24.webp":"r/42a1d92a2f038429fd6f.webp","bj21-voice24.bin":"r/42f99fd56250bf70c384.bin","bj21-art25.webp":"r/7ba9c90fb96fc1ef55da.webp","bj21-voice25.bin":"r/345a0f7d170be432524d.bin","bj21-art26.webp":"r/d63d27bb0609198a6147.webp","bj21-voice26.bin":"r/1b3053da00842d164a47.bin","bj21-art27.webp":"r/2aa3d53f15a30d4ba568.webp","bj21-voice27.bin":"r/5746e071bff76164ef22.bin","bj21-art28.webp":"r/9fb48d95f95aec6069de.webp","bj21-voice28.bin":"r/1f1f54ca393a158bf2d0.bin","bj21-art29.webp":"r/f2b633a08f354d3b7bb5.webp","bj21-voice29.bin":"r/7ed83cbb8cc37931d243.bin","bj21-art30.webp":"r/fa2ab327e3d8adff83d4.webp","bj21-voice30.bin":"r/b9d81d443f5e9c361861.bin","bj21-art31.webp":"r/ca7047a97d6cbd30df58.webp","bj21-voice31.bin":"r/abf1c373d960cfa9dbe9.bin","bj21-art32.webp":"r/d8afe13e4e1ac602fdd1.webp","bj21-voice32.bin":"r/33234f79a4fc7d1138b2.bin","bj21-art33.webp":"r/8e28575cffe713f402bd.webp","bj21-voice33.bin":"r/226b818ea33df8720bc7.bin","bj21-art34.webp":"r/5e42e7a14d39cc493369.webp","bj21-voice34.bin":"r/a8febd9783c24ebc584a.bin","bj21-art35.webp":"r/1c83689fa8f0f6b3a68b.webp","bj21-voice35.bin":"r/1be86ee2239ad4a7dc9b.bin","bj21-art36.webp":"r/76853bbea791256d334f.webp","bj21-voice36.bin":"r/39c7bffcf300e6e40f9a.bin","port.ogg":"r/7edb63bedf5df608f8ad.ogg","port.mp3":"r/e5b3b921ede4c089c0c7.mp3","foley.mp3":"r/2f08878540c9ff232812.mp3"},"speech":{"voice_00_bomb.ogg":["r/76160a69cfb4221c839c.bin",0,26221],"voice_00_rocket.ogg":["r/76160a69cfb4221c839c.bin",26221,35322],"voice_01_bomb.ogg":["r/76160a69cfb4221c839c.bin",61543,15315],"voice_01_rocket.ogg":["r/76160a69cfb4221c839c.bin",76858,28047],"voice_02_bomb.ogg":["r/76160a69cfb4221c839c.bin",104905,25707],"voice_02_rocket.ogg":["r/76160a69cfb4221c839c.bin",130612,45169],"voice_03_bomb.ogg":["r/76160a69cfb4221c839c.bin",175781,22616],"voice_03_rocket.ogg":["r/76160a69cfb4221c839c.bin",198397,39539],"voice_04_bomb.ogg":["r/76160a69cfb4221c839c.bin",237936,30839],"voice_04_rocket.ogg":["r/76160a69cfb4221c839c.bin",268775,28349],"voice_05_bomb.ogg":["r/76160a69cfb4221c839c.bin",297124,11920],"voice_05_rocket.ogg":["r/76160a69cfb4221c839c.bin",309044,39543],"voice_06_bomb.ogg":["r/76160a69cfb4221c839c.bin",348587,18013],"voice_06_rocket.ogg":["r/76160a69cfb4221c839c.bin",366600,33186],"voice_07_bomb.ogg":["r/76160a69cfb4221c839c.bin",399786,18180],"voice_07_rocket.ogg":["r/76160a69cfb4221c839c.bin",417966,27065],"voice_08_bomb.ogg":["r/76160a69cfb4221c839c.bin",445031,20175],"voice_08_rocket.ogg":["r/76160a69cfb4221c839c.bin",465206,22273],"voice_09_bomb.ogg":["r/76160a69cfb4221c839c.bin",487479,28771],"voice_09_rocket.ogg":["r/76160a69cfb4221c839c.bin",516250,42634],"voice_10_bomb.ogg":["r/76160a69cfb4221c839c.bin",558884,20699],"voice_10_rocket.ogg":["r/76160a69cfb4221c839c.bin",579583,52921],"voice_11_bomb.ogg":["r/76160a69cfb4221c839c.bin",632504,17998],"voice_11_rocket.ogg":["r/76160a69cfb4221c839c.bin",650502,37330],"voice_12_bomb.ogg":["r/76160a69cfb4221c839c.bin",687832,16989],"voice_12_rocket.ogg":["r/76160a69cfb4221c839c.bin",704821,49048],"voice_13_bomb.ogg":["r/76160a69cfb4221c839c.bin",753869,28066],"voice_13_rocket.ogg":["r/76160a69cfb4221c839c.bin",781935,40364],"voice_14_bomb.ogg":["r/76160a69cfb4221c839c.bin",822299,22810],"voice_14_rocket.ogg":["r/76160a69cfb4221c839c.bin",845109,35230],"voice_15_bomb.ogg":["r/76160a69cfb4221c839c.bin",880339,25509],"voice_15_rocket.ogg":["r/76160a69cfb4221c839c.bin",905848,31891],"voice_16_bomb.ogg":["r/76160a69cfb4221c839c.bin",937739,19281],"voice_16_rocket.ogg":["r/76160a69cfb4221c839c.bin",957020,33723],"voice_17_bomb.ogg":["r/76160a69cfb4221c839c.bin",990743,17258],"voice_17_rocket.ogg":["r/76160a69cfb4221c839c.bin",1008001,28780],"voice_18_bomb.ogg":["r/76160a69cfb4221c839c.bin",1036781,16962],"voice_18_rocket.ogg":["r/76160a69cfb4221c839c.bin",1053743,23679],"voice_19_bomb.ogg":["r/76160a69cfb4221c839c.bin",1077422,26152],"voice_19_rocket.ogg":["r/76160a69cfb4221c839c.bin",1103574,36948],"voice_20_bomb.ogg":["r/76160a69cfb4221c839c.bin",1140522,26294],"voice_20_rocket.ogg":["r/76160a69cfb4221c839c.bin",1166816,43870],"voice_21_bomb.ogg":["r/76160a69cfb4221c839c.bin",1210686,23682],"voice_21_rocket.ogg":["r/76160a69cfb4221c839c.bin",1234368,27772],"voice_22_bomb.ogg":["r/76160a69cfb4221c839c.bin",1262140,31354],"voice_22_rocket.ogg":["r/76160a69cfb4221c839c.bin",1293494,38083],"voice_23_bomb.ogg":["r/76160a69cfb4221c839c.bin",1331577,24249],"voice_23_rocket.ogg":["r/76160a69cfb4221c839c.bin",1355826,29955],"voice_24_bomb.ogg":["r/76160a69cfb4221c839c.bin",1385781,16977],"voice_24_rocket.ogg":["r/76160a69cfb4221c839c.bin",1402758,22606],"voice_25_bomb.ogg":["r/76160a69cfb4221c839c.bin",1425364,34402],"voice_25_rocket.ogg":["r/76160a69cfb4221c839c.bin",1459766,19903],"voice_26_bomb.ogg":["r/76160a69cfb4221c839c.bin",1479669,16139],"voice_26_rocket.ogg":["r/76160a69cfb4221c839c.bin",1495808,20288],"voice_27_bomb.ogg":["r/76160a69cfb4221c839c.bin",1516096,20720],"voice_27_rocket.ogg":["r/76160a69cfb4221c839c.bin",1536816,24053],"voice_28_bomb.ogg":["r/76160a69cfb4221c839c.bin",1560869,32830],"voice_28_rocket.ogg":["r/76160a69cfb4221c839c.bin",1593699,44215],"voice_29_bomb.ogg":["r/76160a69cfb4221c839c.bin",1637914,19668],"voice_29_rocket.ogg":["r/76160a69cfb4221c839c.bin",1657582,26353],"voice_30_bomb.ogg":["r/76160a69cfb4221c839c.bin",1683935,14919],"voice_30_rocket.ogg":["r/76160a69cfb4221c839c.bin",1698854,27188],"voice_31_bomb.ogg":["r/76160a69cfb4221c839c.bin",1726042,24894],"voice_31_rocket.ogg":["r/76160a69cfb4221c839c.bin",1750936,36376],"voice_32_bomb.ogg":["r/76160a69cfb4221c839c.bin",1787312,20117],"voice_32_rocket.ogg":["r/76160a69cfb4221c839c.bin",1807429,29846],"voice_33_bomb.ogg":["r/76160a69cfb4221c839c.bin",1837275,20630],"voice_33_rocket.ogg":["r/76160a69cfb4221c839c.bin",1857905,33403],"voice_34_bomb.ogg":["r/76160a69cfb4221c839c.bin",1891308,15559],"voice_34_rocket.ogg":["r/76160a69cfb4221c839c.bin",1906867,22642],"voice_35_bomb.ogg":["r/76160a69cfb4221c839c.bin",1929509,31052],"voice_35_rocket.ogg":["r/76160a69cfb4221c839c.bin",1960561,41178],"voice_36_bomb.ogg":["r/76160a69cfb4221c839c.bin",2001739,20990],"voice_36_rocket.ogg":["r/76160a69cfb4221c839c.bin",2022729,29587],"voice_00_finish.ogg":["r/d3ceb827550f07da97c1.bin",0,25477],"voice_01_finish.ogg":["r/d3ceb827550f07da97c1.bin",25477,24295],"voice_02_finish.ogg":["r/d3ceb827550f07da97c1.bin",49772,32121],"voice_03_finish.ogg":["r/d3ceb827550f07da97c1.bin",81893,29039],"voice_04_finish.ogg":["r/d3ceb827550f07da97c1.bin",110932,23101],"voice_05_finish.ogg":["r/d3ceb827550f07da97c1.bin",134033,12370],"voice_06_finish.ogg":["r/d3ceb827550f07da97c1.bin",146403,21138],"voice_07_finish.ogg":["r/d3ceb827550f07da97c1.bin",167541,24108],"voice_08_finish.ogg":["r/d3ceb827550f07da97c1.bin",191649,13939],"voice_09_finish.ogg":["r/d3ceb827550f07da97c1.bin",205588,29076],"voice_10_finish.ogg":["r/d3ceb827550f07da97c1.bin",234664,36052],"voice_11_finish.ogg":["r/d3ceb827550f07da97c1.bin",270716,13806],"voice_12_finish.ogg":["r/d3ceb827550f07da97c1.bin",284522,35289],"voice_13_finish.ogg":["r/d3ceb827550f07da97c1.bin",319811,35984],"voice_14_finish.ogg":["r/d3ceb827550f07da97c1.bin",355795,21670],"voice_15_finish.ogg":["r/d3ceb827550f07da97c1.bin",377465,31596],"voice_16_finish.ogg":["r/d3ceb827550f07da97c1.bin",409061,15451],"voice_17_finish.ogg":["r/d3ceb827550f07da97c1.bin",424512,15347],"voice_18_finish.ogg":["r/d3ceb827550f07da97c1.bin",439859,17067],"voice_19_finish.ogg":["r/d3ceb827550f07da97c1.bin",456926,21669],"voice_20_finish.ogg":["r/d3ceb827550f07da97c1.bin",478595,12360],"voice_21_finish.ogg":["r/d3ceb827550f07da97c1.bin",490955,13955],"voice_22_finish.ogg":["r/d3ceb827550f07da97c1.bin",504910,31582],"voice_23_finish.ogg":["r/d3ceb827550f07da97c1.bin",536492,19962],"voice_24_finish.ogg":["r/d3ceb827550f07da97c1.bin",556454,20131],"voice_25_finish.ogg":["r/d3ceb827550f07da97c1.bin",576585,21583],"voice_26_finish.ogg":["r/d3ceb827550f07da97c1.bin",598168,13315],"voice_27_finish.ogg":["r/d3ceb827550f07da97c1.bin",611483,12989],"voice_28_finish.ogg":["r/d3ceb827550f07da97c1.bin",624472,39447],"voice_29_finish.ogg":["r/d3ceb827550f07da97c1.bin",663919,25269],"voice_30_finish.ogg":["r/d3ceb827550f07da97c1.bin",689188,19652],"voice_31_finish.ogg":["r/d3ceb827550f07da97c1.bin",708840,16828],"voice_32_finish.ogg":["r/d3ceb827550f07da97c1.bin",725668,20059],"voice_33_finish.ogg":["r/d3ceb827550f07da97c1.bin",745727,24285],"voice_34_finish.ogg":["r/d3ceb827550f07da97c1.bin",770012,13307],"voice_35_finish.ogg":["r/d3ceb827550f07da97c1.bin",783319,30442],"voice_36_finish.ogg":["r/d3ceb827550f07da97c1.bin",813761,25760],"voice_00_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",0,17517],"voice_00_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",17517,27597],"voice_01_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",45114,10797],"voice_01_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",55911,20541],"voice_02_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",76452,19197],"voice_02_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",95649,37005],"voice_03_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",132654,13485],"voice_03_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",146139,29949],"voice_04_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",176088,22557],"voice_04_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",198645,19869],"voice_05_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",218514,6765],"voice_05_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",225279,28941],"voice_06_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",254220,12141],"voice_06_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",266361,24573],"voice_07_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",290934,14157],"voice_07_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",305091,25581],"voice_08_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",330672,14493],"voice_08_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",345165,14493],"voice_09_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",359658,19533],"voice_09_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",379191,32301],"voice_10_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",411492,13149],"voice_10_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",424641,52797],"voice_11_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",477438,11133],"voice_11_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",488571,29613],"voice_12_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",518184,11805],"voice_12_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",529989,37005],"voice_13_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",566994,20205],"voice_13_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",587199,29277],"voice_14_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",616476,18861],"voice_14_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",635337,28941],"voice_15_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",664278,19533],"voice_15_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",683811,21885],"voice_16_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",705696,15501],"voice_16_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",721197,27933],"voice_17_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",749130,11805],"voice_17_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",760935,21885],"voice_18_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",782820,11469],"voice_18_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",794289,17517],"voice_19_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",811806,19533],"voice_19_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",831339,29277],"voice_20_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",860616,20877],"voice_20_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",881493,34989],"voice_21_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",916482,17181],"voice_21_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",933663,19869],"voice_22_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",953532,33309],"voice_22_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",986841,32637],"voice_23_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1019478,16173],"voice_23_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1035651,19869],"voice_24_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1055520,15501],"voice_24_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1071021,23229],"voice_25_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1094250,27597],"voice_25_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1121847,15837],"voice_26_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1137684,9117],"voice_26_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1146801,13821],"voice_27_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1160622,12813],"voice_27_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1173435,15837],"voice_28_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1189272,23565],"voice_28_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1212837,45405],"voice_29_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1258242,14157],"voice_29_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1272399,17517],"voice_30_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1289916,9117],"voice_30_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1299033,25581],"voice_31_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1324614,18861],"voice_31_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1343475,30285],"voice_32_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1373760,13485],"voice_32_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1387245,20877],"voice_33_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1408122,12813],"voice_33_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1420935,26589],"voice_34_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1447524,10125],"voice_34_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1457649,20541],"voice_35_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1478190,20877],"voice_35_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1499067,30957],"voice_36_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1530024,15165],"voice_36_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1545189,26253],"voice_00_finish.mp3":["r/965474212c7f7ed1660e.bin",0,32276],"voice_01_finish.mp3":["r/965474212c7f7ed1660e.bin",32276,28436],"voice_02_finish.mp3":["r/965474212c7f7ed1660e.bin",60712,43796],"voice_03_finish.mp3":["r/965474212c7f7ed1660e.bin",104508,84500],"voice_04_finish.mp3":["r/965474212c7f7ed1660e.bin",189008,25748],"voice_05_finish.mp3":["r/965474212c7f7ed1660e.bin",214756,11924],"voice_06_finish.mp3":["r/965474212c7f7ed1660e.bin",226680,27668],"voice_07_finish.mp3":["r/965474212c7f7ed1660e.bin",254348,32660],"voice_08_finish.mp3":["r/965474212c7f7ed1660e.bin",287008,14228],"voice_09_finish.mp3":["r/965474212c7f7ed1660e.bin",301236,92180],"voice_10_finish.mp3":["r/965474212c7f7ed1660e.bin",393416,157460],"voice_11_finish.mp3":["r/965474212c7f7ed1660e.bin",550876,32660],"voice_12_finish.mp3":["r/965474212c7f7ed1660e.bin",583536,140180],"voice_13_finish.mp3":["r/965474212c7f7ed1660e.bin",723716,116180],"voice_14_finish.mp3":["r/965474212c7f7ed1660e.bin",839896,88340],"voice_15_finish.mp3":["r/965474212c7f7ed1660e.bin",928236,96980],"voice_16_finish.mp3":["r/965474212c7f7ed1660e.bin",1025216,17300],"voice_17_finish.mp3":["r/965474212c7f7ed1660e.bin",1042516,21524],"voice_18_finish.mp3":["r/965474212c7f7ed1660e.bin",1064040,17684],"voice_19_finish.mp3":["r/965474212c7f7ed1660e.bin",1081724,29588],"voice_20_finish.mp3":["r/965474212c7f7ed1660e.bin",1111312,13076],"voice_21_finish.mp3":["r/965474212c7f7ed1660e.bin",1124388,15380],"voice_22_finish.mp3":["r/965474212c7f7ed1660e.bin",1139768,42644],"voice_23_finish.mp3":["r/965474212c7f7ed1660e.bin",1182412,36500],"voice_24_finish.mp3":["r/965474212c7f7ed1660e.bin",1218912,27284],"voice_25_finish.mp3":["r/965474212c7f7ed1660e.bin",1246196,28436],"voice_26_finish.mp3":["r/965474212c7f7ed1660e.bin",1274632,13076],"voice_27_finish.mp3":["r/965474212c7f7ed1660e.bin",1287708,12692],"voice_28_finish.mp3":["r/965474212c7f7ed1660e.bin",1300400,52628],"voice_29_finish.mp3":["r/965474212c7f7ed1660e.bin",1353028,38420],"voice_30_finish.mp3":["r/965474212c7f7ed1660e.bin",1391448,33812],"voice_31_finish.mp3":["r/965474212c7f7ed1660e.bin",1425260,18836],"voice_32_finish.mp3":["r/965474212c7f7ed1660e.bin",1444096,22292],"voice_33_finish.mp3":["r/965474212c7f7ed1660e.bin",1466388,33428],"voice_34_finish.mp3":["r/965474212c7f7ed1660e.bin",1499816,11924],"voice_35_finish.mp3":["r/965474212c7f7ed1660e.bin",1511740,37268],"voice_36_finish.mp3":["r/965474212c7f7ed1660e.bin",1549008,32660]},"points24":{"src":"points-lines.js?v=85ca94b85d3f","integrity":"sha256-hcqUuF0/hz8JmTTWBm5Ul8h+gAAgp0Lpg8gyCsWlLws=","groups":[{"wait":[{"key":"0_52","text":"及时的休整，我们该继续前进了。","start":0,"end":null},{"key":"0_90","text":"屏息，凝神，然后慢慢放松身体。","start":0,"end":4.01},{"key":"0_3","text":"我相信你。","start":0,"end":null}],"right":[{"key":"0_58","text":"精彩。","start":0,"end":null},{"key":"0_87","text":"漂亮。","start":0,"end":null},{"key":"0_66","text":"希望下一次能继续这样的表现。","start":0,"end":null}],"wrong":[{"key":"0_68","text":"只是挫折而已，不值一提。胜败乃兵家常事。","start":0,"end":null}]},{"wait":[{"key":"1_18","text":"还在忙吗？管理员，要注意休息哦。","start":0,"end":null},{"key":"1_87","text":"嘘……管理员好像在休息？","start":0,"end":3.03}],"right":[{"key":"1_58","text":"太精彩了！我们可以再来一次吗？","start":0,"end":null},{"key":"1_82","text":"哇，太棒了！","start":0,"end":null},{"key":"1_84","text":"嗯，真不错！","start":0,"end":null},{"key":"1_60","text":"我们就这样继续吧，一鼓作气！","start":0,"end":null}],"wrong":[{"key":"1_25","text":"猜错了也没关系的，试一下嘛。","start":5.89,"end":null}]},{"wait":[{"key":"2_2","text":"要不要先喝杯茶提提神？","start":1.15,"end":null}],"right":[{"key":"2_57","text":"干净利落，真漂亮。","start":0,"end":null},{"key":"2_58","text":"堪称……天衣无缝。","start":0,"end":null},{"key":"2_87","text":"真是慧眼如炬。","start":0,"end":null}],"wrong":[{"key":"2_89","text":"怎么回事，结果和预期的模型对不上……","start":0,"end":null}]},{"wait":[{"key":"3_10","text":"小刻肚子好饿，等这个结束之后就能吃东西了对吗？","start":0,"end":null}],"right":[{"key":"3_57","text":"哇，这招太帅了吧！","start":0,"end":null},{"key":"3_84","text":"哇，好厉害！","start":0,"end":null},{"key":"3_85","text":"不愧是你！","start":0,"end":null}],"wrong":[{"key":"3_44","text":"感觉还是多做准备再来比较好呢。","start":0,"end":3.41}]},{"wait":[{"key":"4_15","text":"上次我的战绩是多少来着？有人帮我数过吗？","start":0,"end":null}],"right":[{"key":"4_57","text":"漂亮，向你学习！","start":0,"end":null}],"wrong":[{"key":"4_87","text":"哦，连我都没注意到！","start":0,"end":null}]},{"wait":[{"key":"5_13","text":"还在等什么吗？","start":0,"end":null}],"right":[{"key":"5_39","text":"做得不错！","start":0,"end":null},{"key":"5_61","text":"很细致的观察。","start":0,"end":null},{"key":"5_59","text":"很厉害！","start":0,"end":null}],"wrong":[{"key":"5_41","text":"不要心急，调整完毕后再做打算。","start":0,"end":null}]},{"wait":[{"key":"6_13","text":"还在等什么吗？","start":0,"end":null},{"key":"6_47","text":"随时可以行动。","start":0,"end":null},{"key":"6_36","text":"有我在。","start":0,"end":null}],"right":[{"key":"6_39","text":"做得不错！","start":0,"end":null},{"key":"6_60","text":"你做得很好。","start":0,"end":null},{"key":"6_61","text":"很细致的观察。","start":0,"end":null},{"key":"6_59","text":"很厉害！","start":0,"end":null}],"wrong":[{"key":"6_41","text":"不要心急，调整完毕后再做打算。","start":0,"end":null}]},{"wait":[{"key":"7_18","text":"管理员，注意休息，不要勉强自己。","start":0,"end":null},{"key":"7_17","text":"适应得还好吗，管理员？","start":0,"end":null},{"key":"7_15","text":"干员佩丽卡，待命中。","start":0,"end":null}],"right":[{"key":"7_88","text":"漂亮，就是这样！","start":0,"end":null},{"key":"7_60","text":"出色的技巧，令人赞叹。","start":0,"end":null}],"wrong":[{"key":"7_56","text":"调整好状态。","start":0,"end":null},{"key":"7_70","text":"我们不会重蹈覆辙……","start":0,"end":null}]},{"wait":[{"key":"8_89","text":"快快快，等不及啦！","start":0,"end":null},{"key":"8_49","text":"歇歇，磨刀不误砍柴工嘛！","start":0,"end":null},{"key":"8_15","text":"嘿，这儿呢，管理员！","start":0,"end":null}],"right":[{"key":"8_55","text":"你这招很帅嘛！","start":0,"end":null},{"key":"8_83","text":"嘿，还得是你！","start":0,"end":null},{"key":"8_82","text":"哇，这么厉害？","start":0,"end":null}],"wrong":[{"key":"8_87","text":"我究竟漏了什么呢……","start":4.04,"end":null},{"key":"8_8","text":"这样，再这样？好嘞，我已经明白了！","start":0,"end":null}]},{"wait":[{"key":"9_49","text":"灵感是等不来的，要靠自己找。","start":0,"end":null},{"key":"9_91","text":"我们在等什么？","start":0,"end":null},{"key":"9_62","text":"再磨蹭，天就要黑了。","start":0,"end":null},{"key":"9_4","text":"你别不说话，太安静了我反而容易分神！","start":0,"end":null}],"right":[{"key":"9_88","text":"蛮机灵的嘛。","start":0,"end":null},{"key":"9_58","text":"呵，后生可畏啊。","start":0,"end":null}],"wrong":[{"key":"9_43","text":"不要漏看了这里。","start":0,"end":null},{"key":"9_45","text":"不仔细看，还真难发现这里别有洞天。","start":0,"end":null}]},{"wait":[{"key":"10_18","text":"累了吗？一起去偷闲走走吧。","start":0,"end":null},{"key":"10_28","text":"管理员？睡着了？","start":31.07,"end":34.1}],"right":[{"key":"10_58","text":"行云流水，全无破绽，精彩！","start":0,"end":null},{"key":"10_86","text":"令人赞叹的观察力。","start":0,"end":null}],"wrong":[{"key":"10_55","text":"无妨。","start":0,"end":null}]},{"wait":[{"key":"11_89","text":"准备好，我们就开始。","start":0,"end":null}],"right":[{"key":"11_84","text":"我就知道，你很厉害。","start":0,"end":null},{"key":"11_62","text":"你已经进入状态了，很好。","start":0,"end":null},{"key":"11_86","text":"你有猎人的眼睛。","start":0,"end":null}],"wrong":[{"key":"11_66","text":"故事中总有波折，但只要坚持，总能翻过那一页。","start":0,"end":null}]},{"wait":[{"key":"12_14","text":"嗨，管理员，我没有睡着哦！","start":0,"end":null}],"right":[{"key":"12_84","text":"哦！好厉害！","start":0,"end":null}],"wrong":[{"key":"12_8","text":"原来还能这样。","start":4.43,"end":null}]},{"wait":[{"key":"13_51","text":"现在算是幕间休息时间？","start":0,"end":2.55}],"right":[{"key":"13_84","text":"真不愧是你！","start":0,"end":null},{"key":"13_86","text":"好强的洞察力！","start":0,"end":null},{"key":"13_65","text":"不赖嘛，竟然跟上了我的节奏！","start":0,"end":null},{"key":"13_83","text":"好棒！","start":0,"end":null}],"wrong":[{"key":"13_8","text":"呜哇，好遗憾……","start":4.54,"end":null}]},{"wait":[{"key":"14_90","text":"提着点儿神，动手了。","start":0,"end":null},{"key":"14_73","text":"该出手了！","start":0,"end":null}],"right":[{"key":"14_85","text":"唷，不错啊你。","start":0,"end":null},{"key":"14_87","text":"眼睛尖着呢。","start":0,"end":null},{"key":"14_88","text":"老江湖了啊。","start":0,"end":null}],"wrong":[{"key":"14_47","text":"我来，两下的事儿。","start":0,"end":null}]},{"wait":[{"key":"15_1","text":"我不想继续等待了。","start":0,"end":null}],"right":[{"key":"15_85","text":"与有荣焉。","start":0,"end":null}],"wrong":[{"key":"15_67","text":"失败苦涩，但一切尚未终结。","start":0,"end":3.86}]},{"wait":[{"key":"16_2","text":"我无聊得快长蘑菇了！","start":1.73,"end":null},{"key":"16_17","text":"黑面煞，我在这儿呢！","start":0,"end":null}],"right":[{"key":"16_88","text":"你，干得不错！","start":0,"end":null},{"key":"16_85","text":"你还藏着这一手呀？","start":0,"end":null}],"wrong":[{"key":"16_66","text":"大伙儿做得很好了，先歇歇，下回咱们再小心些！","start":0,"end":null}]},{"wait":[{"key":"17_76","text":"别发呆啦！","start":0.52,"end":null},{"key":"17_52","text":"好好吃饭，好好睡觉，好好休整。这是群狼的智慧！","start":0,"end":null}],"right":[{"key":"17_86","text":"干得漂亮！","start":0,"end":null},{"key":"17_61","text":"这就是我们要的成果！","start":0,"end":null}],"wrong":[{"key":"17_15","text":"好像不太对？","start":2.49,"end":3.78},{"key":"17_68","text":"这点失败不算什么。","start":0,"end":1.52}]},{"wait":[{"key":"18_87","text":"你可以再浪费一会儿时间，反正有我在。","start":0,"end":null},{"key":"18_47","text":"太慢了，我不喜欢干等着。","start":0,"end":null},{"key":"18_54","text":"你想发愣到什么时候？","start":0,"end":null},{"key":"18_61","text":"我已经等很久了。","start":0,"end":null}],"right":[{"key":"18_86","text":"不错，我都没注意到。","start":0,"end":null},{"key":"18_83","text":"嗯，不错。","start":0,"end":null},{"key":"18_85","text":"眼力很好。","start":0,"end":null}],"wrong":[{"key":"18_66","text":"已经做得很好了。下一次先把棘手的交给我。","start":0,"end":null}]},{"wait":[{"key":"19_51","text":"终于能歇一歇了，发型都乱了，得赶紧整理下。","start":0,"end":null}],"right":[{"key":"19_83","text":"给你点个赞！","start":0,"end":null}],"wrong":[{"key":"19_66","text":"但下次我们肯定能做得更好！","start":3.47,"end":null}]},{"wait":[{"key":"20_27","text":"前辈还好吗？","start":0,"end":1.27},{"key":"20_14","text":"今天也要保持好心情哦，前辈。","start":0,"end":null}],"right":[{"key":"20_57","text":"真的很棒！","start":0,"end":null},{"key":"20_84","text":"应该向你学习！","start":0,"end":null}],"wrong":[{"key":"20_67","text":"下次一定会做得更好。","start":3.78,"end":null},{"key":"20_63","text":"我们不会被这些困难阻止。","start":0,"end":null}]},{"wait":[{"key":"21_87","text":"抱歉，刚才有点走神，请不要在意。","start":3.65,"end":null},{"key":"21_1","text":"随时可以行动，请下令。","start":0,"end":null}],"right":[{"key":"21_57","text":"你的表现很出色。","start":0,"end":null},{"key":"21_82","text":"干得漂亮。","start":0,"end":null}],"wrong":[{"key":"21_48","text":"希望能派上用场。","start":0,"end":null}]},{"wait":[{"key":"22_63","text":"一、一起加油吧！","start":0,"end":null},{"key":"22_52","text":"需、需要冷饮吗？我可以帮忙冰镇一点……","start":0,"end":null},{"key":"22_18","text":"有需要帮忙的吗，管理员？","start":0,"end":null}],"right":[{"key":"22_83","text":"噢噢，好厉害！","start":0,"end":null},{"key":"22_58","text":"好、好帅气……","start":0,"end":null}],"wrong":[{"key":"22_68","text":"所、所以，再试一次吧？","start":5.16,"end":null}]},{"wait":[{"key":"23_23","text":"唔，我得去琢磨琢磨。","start":12.18,"end":null},{"key":"23_32","text":"我可以玩这个玩一整天！","start":2.32,"end":null}],"right":[{"key":"23_59","text":"怎么做到的？教教我！","start":0,"end":null}],"wrong":[{"key":"23_69","text":"歇口气，再来一次。","start":8.87,"end":null}]},{"wait":[{"key":"24_22","text":"但想必是难不倒你的，管理员。","start":14.75,"end":null},{"key":"24_52","text":"切勿心急。","start":0.96,"end":null}],"right":[{"key":"24_87","text":"精准的判断。","start":0,"end":null},{"key":"24_58","text":"教科书般的示范。","start":0,"end":null}],"wrong":[{"key":"24_67","text":"正视它，然后让它成为你更进一步的垫脚石。","start":2.34,"end":null}]},{"wait":[{"key":"25_86","text":"我在这躺会儿，没事的话不要吵醒我。","start":0,"end":null},{"key":"25_50","text":"休息好了，鼓足干劲上吧。","start":0,"end":null},{"key":"25_14","text":"今天阳光不错，是适合睡觉的好天气。","start":0,"end":null}],"right":[{"key":"25_81","text":"可以啊！","start":0,"end":null}],"wrong":[{"key":"25_66","text":"没必要为失败纠结。","start":1.85,"end":3.53},{"key":"25_65","text":"别计较那么多。","start":1.94,"end":null}]},{"wait":[{"key":"26_29","text":"慢慢来，总能配合上。","start":11.16,"end":null}],"right":[{"key":"26_85","text":"好敏锐的观察力。","start":0,"end":null},{"key":"26_57","text":"好快的反应！","start":0,"end":null}],"wrong":[{"key":"26_67","text":"但至少，我们学到了教训。","start":4.69,"end":null}]},{"wait":[{"key":"27_73","text":"等好久了！","start":0,"end":null},{"key":"27_72","text":"可别忘了我噢。","start":0,"end":null},{"key":"27_60","text":"踏出开始那一步总是最难的。","start":0,"end":null},{"key":"27_23","text":"快想想，我走得很急哦！","start":4.53,"end":null}],"right":[{"key":"27_81","text":"棒极了！","start":0,"end":null},{"key":"27_83","text":"超乎想象呢！","start":0,"end":null},{"key":"27_56","text":"不错，考虑干我这行吗？","start":0,"end":null},{"key":"27_85","text":"你比我还灵敏呢！","start":0,"end":null}],"wrong":[{"key":"27_21","text":"不常见到你这么迷茫的样子呢！","start":6.9,"end":null}]},{"wait":[{"key":"28_74","text":"要搭把手吗？","start":0,"end":null},{"key":"28_63","text":"您放开手干，其他我替您包圆咯！","start":0,"end":null}],"right":[{"key":"28_87","text":"这事儿办得确实地道。","start":0,"end":null}],"wrong":[{"key":"28_68","text":"没啥抹不开面儿的。","start":0,"end":2.59}]},{"wait":[{"key":"29_49","text":"要不要来一片奶酪？有助于体力恢复喔！","start":0,"end":null},{"key":"29_1","text":"听候你的指示，管理员。","start":0,"end":null}],"right":[{"key":"29_56","text":"干得好！","start":0,"end":null},{"key":"29_81","text":"好厉害啊！","start":0,"end":null}],"wrong":[{"key":"29_64","text":"别气馁。","start":0,"end":0.74},{"key":"29_65","text":"不要轻易放弃！等大家重新做好准备，再尝试一次吧！","start":0,"end":null}]},{"wait":[{"key":"30_60","text":"别在意我，按你的步调来。","start":0,"end":null}],"right":[{"key":"30_82","text":"不愧是你。","start":0,"end":null},{"key":"30_83","text":"绝佳的表现。","start":0,"end":null}],"wrong":[{"key":"30_57","text":"还可以更好。","start":0,"end":null},{"key":"30_65","text":"重整旗鼓吧。","start":3.46,"end":null}]},{"wait":[{"key":"31_68","text":"分析，运算……","start":0,"end":null},{"key":"31_72","text":"提供我的算力。","start":0,"end":null}],"right":[{"key":"31_4","text":"符合逻辑的选择。","start":0,"end":null},{"key":"31_83","text":"慧眼如炬。","start":0,"end":null},{"key":"31_82","text":"为您感到高兴。","start":0,"end":null},{"key":"31_55","text":"您的术式令我耳目一新！","start":0,"end":null}],"wrong":[{"key":"31_65","text":"既能算出成功，也能算出失败，这再也正常不过。","start":4.48,"end":null}]},{"wait":[{"key":"32_18","text":"管理员，要我帮您煮一壶热咖啡吗？","start":0,"end":null}],"right":[{"key":"32_56","text":"真是教科书式的示范！","start":0,"end":null},{"key":"32_57","text":"漂亮！大开眼界！","start":0,"end":null}],"wrong":[{"key":"32_66","text":"试错也能带来宝贵的经验，我们对胜利有了更大的把握，不是吗？","start":0,"end":null}]},{"wait":[{"key":"33_14","text":"有什么问题要和我讨论吗？","start":0,"end":null},{"key":"33_15","text":"我在想要跟您讲什么冷笑话。","start":0,"end":null},{"key":"33_28","text":"闲暇之余，我会做一些数学谜题来调节情绪。","start":4.5,"end":7.86}],"right":[{"key":"33_94","text":"又解决一个问题。","start":0,"end":null},{"key":"33_56","text":"精彩的表现。","start":0,"end":null}],"wrong":[{"key":"33_93","text":"下次可以再换一种思路。","start":0,"end":null},{"key":"33_90","text":"是哪里出问题了吗？","start":2.74,"end":null}]},{"wait":[{"key":"34_50","text":"工作手册上写过，适当休息有助于更好地完成任务。","start":0,"end":null}],"right":[{"key":"34_89","text":"正确的判断。","start":0,"end":null}],"wrong":[{"key":"34_66","text":"学会接受每一次失败，然后想办法跨过去。","start":3.69,"end":null}]},{"wait":[{"key":"35_88","text":"有什么发现吗？……慢慢找吧。","start":0,"end":null},{"key":"35_91","text":"我们尽快解决吧……好吗？","start":0,"end":null},{"key":"35_17","text":"管理员……休息得怎么样？","start":0,"end":null},{"key":"35_92","text":"休息结束……该干活了。","start":0,"end":null},{"key":"35_89","text":"趁我还有体力，找找看吧……","start":0,"end":null}],"right":[{"key":"35_87","text":"还算不错……","start":0,"end":null},{"key":"35_86","text":"嗯，好欸……","start":0,"end":null},{"key":"35_85","text":"哇哦……是呢。","start":0,"end":null}],"wrong":[{"key":"35_51","text":"试试这个……或许能帮到你……","start":0,"end":null}]},{"wait":[{"key":"36_18","text":"又有多久没休息了？","start":0,"end":null},{"key":"36_90","text":"哎，给点反应嘛。","start":4.44,"end":null}],"right":[{"key":"36_56","text":"这不是挺能干嘛。","start":0,"end":null},{"key":"36_87","text":"真棒，要我鼓鼓掌吗？","start":0,"end":null}],"wrong":[{"key":"36_65","text":"遗憾，这位还是差了一点点。","start":1.66,"end":null},{"key":"36_42","text":"难道你没看见那边的……啊，我什么都没说。","start":0,"end":null}]}]},"blackjack21":"efc750433d8cfff53eb1fb1f921619aeecb68c50d4808de4f0ad1a1892151620","mb":116};
+const SiteInfo={"cache":"liuqi-card-club-86583ecbcc8018","files":["blackjack.html","bluff.html","club.svg","disclaimer.html","fonts.txt","points-lines.js","r/03a6feb846d9be269b1c.webp","r/05870d18f15d50e270e3.webp","r/05a2860db67a9a1085da.webp","r/05cc4550c758b74f70cb.webp","r/06630c908fda9babe3e6.webp","r/06d9dd9eaeefba6ed18f.webp","r/075120317c1c5b25ae6e.webp","r/0b3040678b8c5ba147aa.webp","r/0d9d87beb26bed0e6eac.webp","r/1030ef16237b8738e1b8.webp","r/119b79ba53eb1e48018f.webp","r/1227caee13e00b866478.webp","r/129254dd04daf7d2b2b4.webp","r/133804c038cd05c598b3.webp","r/15d33d07e797d6a62f9d.webp","r/17c4697109b912830123.webp","r/185bfddbb924f6006147.webp","r/1a814e62aee35337e810.webp","r/1b3053da00842d164a47.bin","r/1b70345ee97160f1b0cc.webp","r/1b73ec354be808a71248.webp","r/1be86ee2239ad4a7dc9b.bin","r/1c83689fa8f0f6b3a68b.webp","r/1e376695c2fc7328e6e0.webp","r/1f1f54ca393a158bf2d0.bin","r/1f2d59046703e281ed25.bin","r/1f6515936f3363c1f404.webp","r/2037ae03beedde29046c.webp","r/226b818ea33df8720bc7.bin","r/24b231d3150b7e9d6efa.webp","r/2530fe01e1798b35c289.webp","r/26fe0f20240aaf4c663e.webp","r/273683d363139349d6e0.webp","r/285ee1f8e812eb6f07b7.webp","r/28c93f1fd094af09e6b1.webp","r/29bf86ca228f9135fde9.bin","r/2aa3d53f15a30d4ba568.webp","r/2ab89f629eaf0bd379bd.webp","r/2aeb87cd774fc3ca6680.webp","r/2afcc5cbb8c122ecf7bf.webp","r/2bbb0a0f235d001150f7.bin","r/2c94482bf6a8c8624caa.webp","r/2dbd0bc803af692d618c.bin","r/2e5a8ec6140243342e39.webp","r/2f08878540c9ff232812.mp3","r/2fbaac524890bccccd33.bin","r/2ff901dff55069317e11.webp","r/30622a4a689e2ed202ad.svg","r/33234f79a4fc7d1138b2.bin","r/338f75092dc53d9aafc8.woff2","r/345a0f7d170be432524d.bin","r/34b07758f64c8c2eacaf.bin","r/3623639a84d2391bc79b.webp","r/372b408e631fdd73bad7.woff2","r/3732b94379bb284549d7.webp","r/386b908c26422d7fb0e4.webp","r/39c7bffcf300e6e40f9a.bin","r/3a1c110a6480ba5b8e20.webp","r/3ac84f5f425538904deb.webp","r/3b22abf615922df01f0c.webp","r/3c4ee7954f0529159c3b.webp","r/3e11eeadfee0e565bc38.webp","r/3f0a34b15cc3053f991d.webp","r/41ce30eaa3b8a1c54524.webp","r/42a1d92a2f038429fd6f.webp","r/42aaa24d3b64a5d68f14.svg","r/42f99fd56250bf70c384.bin","r/453751fc9ac954f0cfc2.webp","r/493a2c04ac49a041b2c0.webp","r/4b7bf32b022b3a9e12cd.webp","r/4e0ca76500ac266dca77.webp","r/4e66cc6fe7475054a384.webp","r/517fb6e701d60de5f0ca.webp","r/519f4236c41f7b198482.bin","r/5508ef1b49a0191140db.webp","r/5746e071bff76164ef22.bin","r/57f15971904867d2a29d.webp","r/58971a12e3377b7c0a24.webp","r/58c9ae9b86a04f4ee684.bin","r/599bee66a73ea53ef1fd.woff2","r/5e42e7a14d39cc493369.webp","r/5fc366310a35ec0f2202.webp","r/60b609b2eea5099cffbb.webp","r/6386e2f1fe24a447c49b.webp","r/63ea0aa6e36c249ba27e.webp","r/68e96e5b3c519f365329.webp","r/6a6f8334e6f9b2b1ec2c.webp","r/6bd9487060f3f6ecc622.webp","r/6e8dbea31fd6477c0f65.webp","r/70472b5c46687ae085ee.webp","r/70c73d083f5ca527bbaf.webp","r/7130423bcffe04065127.woff2","r/7342da453b363cb3ccb7.webp","r/75b79ae5e3594d8f0430.webp","r/76160a69cfb4221c839c.bin","r/7673e2ebd8a007b773c7.webp","r/76853bbea791256d334f.webp","r/7917ab6b1bdc0ef3c032.webp","r/79594fe256d3f6fbfa9f.webp","r/7ba9c90fb96fc1ef55da.webp","r/7cfb43094b050b7a2171.webp","r/7ed83cbb8cc37931d243.bin","r/7edb63bedf5df608f8ad.ogg","r/7f982df69b91d0deb6f4.webp","r/80d58c69a9a055bcd3d1.webp","r/839e6dbfe288b2b18dfd.webp","r/83c7fe6840a3d90cad5f.webp","r/8705853558ef6e4f42ea.bin","r/88238afeab45a9a50c22.webp","r/88702f26b1f27e51181b.webp","r/8929c5693b2d9a06b735.webp","r/89d0b79796adc23f4d54.bin","r/8c13a7b25a73031dcff5.bin","r/8c73250fbbb8c1b7a670.webp","r/8d90bf4ee8df02b5444e.webp","r/8e28575cffe713f402bd.webp","r/8f8529223a6feb4a46df.webp","r/90f2fefbdf511cf5b500.bin","r/91ffb590adfae094223e.webp","r/94b44ade8c4120fd2cb3.webp","r/9561e8e0d29f957c4fb5.bin","r/9590feb77f80ad0c2b47.webp","r/965474212c7f7ed1660e.bin","r/97786f3ce91be5de7bba.webp","r/97f3c10ba3ca860d46e3.webp","r/9840b960d931a3dc424d.bin","r/9ac1cd14edccd78bc66c.webp","r/9baa3f4ca1d702614e0e.webp","r/9cb0e3d0524dfaa0841d.webp","r/9d64b51f42364aec9001.webp","r/9e3e88b33e4da8037ec2.webp","r/9e99b3af7ca3e14436be.webp","r/9fb48d95f95aec6069de.webp","r/a0327bcb24a1be30d7a3.webp","r/a2478e08b4b789c265e9.webp","r/a5c05d57cf4674703014.webp","r/a5c3d0bfff210c71e5d9.webp","r/a82f29294c6d349e8be1.webp","r/a89a9ddc0c8b9e94c179.bin","r/a8febd9783c24ebc584a.bin","r/a9275af8b9d11b8d4925.webp","r/aafe06b59303ea701c26.webp","r/aba862a57e3c8cef3736.webp","r/abf1c373d960cfa9dbe9.bin","r/ae0ba93c02f2219e0b7b.webp","r/af12734f4372a25d87dc.webp","r/b39bf21350fe762adc5c.webp","r/b57923bff599074acaa1.webp","r/b743abf8caeeafbc5acc.bin","r/b761ba2170aeb7a1fa4a.webp","r/b7de47852920bcb141ae.webp","r/b9d81d443f5e9c361861.bin","r/bc93c0b6c734f2d3b5f4.webp","r/be106d3438ff16f58177.bin","r/bef561593f2dbb13e875.bin","r/c195df8792928dffabb1.webp","r/c2cb894f34599d757f64.webp","r/c3cf505d1350f40efbfa.bin","r/c40d192794a7023ec77a.svg","r/c7298c4155d1844f4523.webp","r/c7dace246f0092ef0059.webp","r/c808d39f0a4fc571a5c0.webp","r/c85ed08d4116f5444a0c.webp","r/ca7047a97d6cbd30df58.webp","r/ccabac2443fa57a7d17f.webp","r/ce7300834b2bd5102ca1.webp","r/d2126413c4eab32d0325.webp","r/d3ceb827550f07da97c1.bin","r/d421ff6ea8f2f053ebf4.webp","r/d4cfd01251c03794e413.webp","r/d5287086865d9de549bf.webp","r/d5ad6e403f10e4a52306.bin","r/d613d927d7c41b5d31a0.webp","r/d63d27bb0609198a6147.webp","r/d7028ccaa65f4ce2cac3.webp","r/d85182a99e8bfdb65881.webp","r/d8afe13e4e1ac602fdd1.webp","r/dd5613d962381f52b1d0.webp","r/ddd0f5c6860b072fd36c.webp","r/de7f0db0bcf12057d503.bin","r/df9c4aaf921635a181fd.bin","r/e15c6c5542aebc3fb3f0.webp","r/e2255e10fecebc7bdc0e.webp","r/e5b3b921ede4c089c0c7.mp3","r/e8dbbc03b682b34efc1e.webp","r/ea211c569c4f6e61c7ad.webp","r/edcc1ddf3170d3a3baf6.webp","r/ede4fbb42ee82458e647.webp","r/eea37e6925665a7fcaa3.bin","r/ef5a263eb699b65ad28f.bin","r/f16025df1ce195cdf090.webp","r/f2b633a08f354d3b7bb5.webp","r/f453a337097457c329c2.woff2","r/f50b6e286edaff625516.webp","r/f5cded0287307c90a544.webp","r/f76bef3f95d340166ba1.webp","r/f896a1e7a8ff7d4b600a.webp","r/f908f1e3a3d5cef1aba5.webp","r/fa2ab327e3d8adff83d4.webp","r/fbd120757bb5b3d8e233.bin","r/ff260911c81ed9b21e48.webp","reader.js","table.css","table.js","index.html"],"media":{"cut0.webp":"r/2afcc5cbb8c122ecf7bf.webp","cut1.webp":"r/0d9d87beb26bed0e6eac.webp","cut10.webp":"r/3623639a84d2391bc79b.webp","cut11.webp":"r/d5287086865d9de549bf.webp","cut12.webp":"r/f76bef3f95d340166ba1.webp","cut13.webp":"r/57f15971904867d2a29d.webp","cut14.webp":"r/94b44ade8c4120fd2cb3.webp","cut15.webp":"r/68e96e5b3c519f365329.webp","cut16.webp":"r/1b73ec354be808a71248.webp","cut17.webp":"r/7342da453b363cb3ccb7.webp","cut18.webp":"r/88238afeab45a9a50c22.webp","cut19.webp":"r/ae0ba93c02f2219e0b7b.webp","cut2.webp":"r/f50b6e286edaff625516.webp","cut20.webp":"r/ccabac2443fa57a7d17f.webp","cut21.webp":"r/6a6f8334e6f9b2b1ec2c.webp","cut22.webp":"r/a82f29294c6d349e8be1.webp","cut23.webp":"r/80d58c69a9a055bcd3d1.webp","cut24.webp":"r/91ffb590adfae094223e.webp","cut25.webp":"r/9cb0e3d0524dfaa0841d.webp","cut26.webp":"r/d85182a99e8bfdb65881.webp","cut27.webp":"r/d7028ccaa65f4ce2cac3.webp","cut28.webp":"r/05a2860db67a9a1085da.webp","cut29.webp":"r/17c4697109b912830123.webp","cut3.webp":"r/26fe0f20240aaf4c663e.webp","cut30.webp":"r/3ac84f5f425538904deb.webp","cut31.webp":"r/119b79ba53eb1e48018f.webp","cut32.webp":"r/c85ed08d4116f5444a0c.webp","cut33.webp":"r/af12734f4372a25d87dc.webp","cut34.webp":"r/75b79ae5e3594d8f0430.webp","cut35.webp":"r/2037ae03beedde29046c.webp","cut36.webp":"r/f896a1e7a8ff7d4b600a.webp","cut4.webp":"r/7f982df69b91d0deb6f4.webp","cut5.webp":"r/3b22abf615922df01f0c.webp","cut6.webp":"r/075120317c1c5b25ae6e.webp","cut7.webp":"r/b761ba2170aeb7a1fa4a.webp","cut8.webp":"r/3c4ee7954f0529159c3b.webp","cut9.webp":"r/129254dd04daf7d2b2b4.webp","face0.webp":"r/05870d18f15d50e270e3.webp","face1.webp":"r/7673e2ebd8a007b773c7.webp","face10.webp":"r/4e66cc6fe7475054a384.webp","face11.webp":"r/70c73d083f5ca527bbaf.webp","face12.webp":"r/2ab89f629eaf0bd379bd.webp","face13.webp":"r/3a1c110a6480ba5b8e20.webp","face14.webp":"r/60b609b2eea5099cffbb.webp","face15.webp":"r/1b70345ee97160f1b0cc.webp","face16.webp":"r/24b231d3150b7e9d6efa.webp","face17.webp":"r/f5cded0287307c90a544.webp","face18.webp":"r/2c94482bf6a8c8624caa.webp","face19.webp":"r/bc93c0b6c734f2d3b5f4.webp","face2.webp":"r/06630c908fda9babe3e6.webp","face20.webp":"r/c7298c4155d1844f4523.webp","face21.webp":"r/0b3040678b8c5ba147aa.webp","face22.webp":"r/7cfb43094b050b7a2171.webp","face23.webp":"r/b7de47852920bcb141ae.webp","face24.webp":"r/a0327bcb24a1be30d7a3.webp","face25.webp":"r/b57923bff599074acaa1.webp","face26.webp":"r/58971a12e3377b7c0a24.webp","face27.webp":"r/a9275af8b9d11b8d4925.webp","face28.webp":"r/ea211c569c4f6e61c7ad.webp","face29.webp":"r/517fb6e701d60de5f0ca.webp","face3.webp":"r/15d33d07e797d6a62f9d.webp","face30.webp":"r/453751fc9ac954f0cfc2.webp","face31.webp":"r/aafe06b59303ea701c26.webp","face32.webp":"r/6bd9487060f3f6ecc622.webp","face33.webp":"r/2aeb87cd774fc3ca6680.webp","face34.webp":"r/06d9dd9eaeefba6ed18f.webp","face35.webp":"r/f16025df1ce195cdf090.webp","face36.webp":"r/97786f3ce91be5de7bba.webp","face4.webp":"r/1e376695c2fc7328e6e0.webp","face5.webp":"r/386b908c26422d7fb0e4.webp","face6.webp":"r/ff260911c81ed9b21e48.webp","face7.webp":"r/8f8529223a6feb4a46df.webp","face8.webp":"r/4e0ca76500ac266dca77.webp","face9.webp":"r/3f0a34b15cc3053f991d.webp","op0.webp":"r/79594fe256d3f6fbfa9f.webp","op1.webp":"r/ce7300834b2bd5102ca1.webp","op10.webp":"r/1f6515936f3363c1f404.webp","op11.webp":"r/8d90bf4ee8df02b5444e.webp","op12.webp":"r/2530fe01e1798b35c289.webp","op13.webp":"r/1a814e62aee35337e810.webp","op14.webp":"r/70472b5c46687ae085ee.webp","op15.webp":"r/185bfddbb924f6006147.webp","op16.webp":"r/28c93f1fd094af09e6b1.webp","op17.webp":"r/dd5613d962381f52b1d0.webp","op18.webp":"r/9d64b51f42364aec9001.webp","op19.webp":"r/b39bf21350fe762adc5c.webp","op2.webp":"r/9baa3f4ca1d702614e0e.webp","op20.webp":"r/d421ff6ea8f2f053ebf4.webp","op21.webp":"r/edcc1ddf3170d3a3baf6.webp","op22.webp":"r/aba862a57e3c8cef3736.webp","op23.webp":"r/41ce30eaa3b8a1c54524.webp","op24.webp":"r/d4cfd01251c03794e413.webp","op25.webp":"r/e2255e10fecebc7bdc0e.webp","op26.webp":"r/273683d363139349d6e0.webp","op27.webp":"r/285ee1f8e812eb6f07b7.webp","op28.webp":"r/8c73250fbbb8c1b7a670.webp","op29.webp":"r/c808d39f0a4fc571a5c0.webp","op3.webp":"r/a5c3d0bfff210c71e5d9.webp","op30.webp":"r/a2478e08b4b789c265e9.webp","op31.webp":"r/d613d927d7c41b5d31a0.webp","op32.webp":"r/5508ef1b49a0191140db.webp","op33.webp":"r/05cc4550c758b74f70cb.webp","op34.webp":"r/c195df8792928dffabb1.webp","op35.webp":"r/9e3e88b33e4da8037ec2.webp","op36.webp":"r/2e5a8ec6140243342e39.webp","op4.webp":"r/a5c05d57cf4674703014.webp","op5.webp":"r/e8dbbc03b682b34efc1e.webp","op6.webp":"r/88702f26b1f27e51181b.webp","op7.webp":"r/c2cb894f34599d757f64.webp","op8.webp":"r/6386e2f1fe24a447c49b.webp","op9.webp":"r/133804c038cd05c598b3.webp","bj21-art0.webp":"r/63ea0aa6e36c249ba27e.webp","bj21-voice0.bin":"r/df9c4aaf921635a181fd.bin","bj21-art1.webp":"r/5fc366310a35ec0f2202.webp","bj21-voice1.bin":"r/89d0b79796adc23f4d54.bin","bj21-art2.webp":"r/ddd0f5c6860b072fd36c.webp","bj21-voice2.bin":"r/eea37e6925665a7fcaa3.bin","bj21-art3.webp":"r/e15c6c5542aebc3fb3f0.webp","bj21-voice3.bin":"r/ef5a263eb699b65ad28f.bin","bj21-art4.webp":"r/03a6feb846d9be269b1c.webp","bj21-voice4.bin":"r/de7f0db0bcf12057d503.bin","bj21-art5.webp":"r/839e6dbfe288b2b18dfd.webp","bj21-voice5.bin":"r/fbd120757bb5b3d8e233.bin","bj21-art6.webp":"r/d2126413c4eab32d0325.webp","bj21-voice6.bin":"r/1f2d59046703e281ed25.bin","bj21-art7.webp":"r/2ff901dff55069317e11.webp","bj21-voice7.bin":"r/29bf86ca228f9135fde9.bin","bj21-art8.webp":"r/9e99b3af7ca3e14436be.webp","bj21-voice8.bin":"r/2dbd0bc803af692d618c.bin","bj21-art9.webp":"r/3732b94379bb284549d7.webp","bj21-voice9.bin":"r/519f4236c41f7b198482.bin","bj21-art10.webp":"r/4b7bf32b022b3a9e12cd.webp","bj21-voice10.bin":"r/2fbaac524890bccccd33.bin","bj21-art11.webp":"r/ede4fbb42ee82458e647.webp","bj21-voice11.bin":"r/90f2fefbdf511cf5b500.bin","bj21-art12.webp":"r/1030ef16237b8738e1b8.webp","bj21-voice12.bin":"r/2bbb0a0f235d001150f7.bin","bj21-art13.webp":"r/1227caee13e00b866478.webp","bj21-voice13.bin":"r/bef561593f2dbb13e875.bin","bj21-art14.webp":"r/9ac1cd14edccd78bc66c.webp","bj21-voice14.bin":"r/8705853558ef6e4f42ea.bin","bj21-art15.webp":"r/8929c5693b2d9a06b735.webp","bj21-voice15.bin":"r/9561e8e0d29f957c4fb5.bin","bj21-art16.webp":"r/c7dace246f0092ef0059.webp","bj21-voice16.bin":"r/a89a9ddc0c8b9e94c179.bin","bj21-art17.webp":"r/493a2c04ac49a041b2c0.webp","bj21-voice17.bin":"r/b743abf8caeeafbc5acc.bin","bj21-art18.webp":"r/3e11eeadfee0e565bc38.webp","bj21-voice18.bin":"r/8c13a7b25a73031dcff5.bin","bj21-art19.webp":"r/f908f1e3a3d5cef1aba5.webp","bj21-voice19.bin":"r/be106d3438ff16f58177.bin","bj21-art20.webp":"r/6e8dbea31fd6477c0f65.webp","bj21-voice20.bin":"r/d5ad6e403f10e4a52306.bin","bj21-art21.webp":"r/97f3c10ba3ca860d46e3.webp","bj21-voice21.bin":"r/c3cf505d1350f40efbfa.bin","bj21-art22.webp":"r/83c7fe6840a3d90cad5f.webp","bj21-voice22.bin":"r/58c9ae9b86a04f4ee684.bin","bj21-art23.webp":"r/9590feb77f80ad0c2b47.webp","bj21-voice23.bin":"r/9840b960d931a3dc424d.bin","bj21-art24.webp":"r/42a1d92a2f038429fd6f.webp","bj21-voice24.bin":"r/42f99fd56250bf70c384.bin","bj21-art25.webp":"r/7ba9c90fb96fc1ef55da.webp","bj21-voice25.bin":"r/345a0f7d170be432524d.bin","bj21-art26.webp":"r/d63d27bb0609198a6147.webp","bj21-voice26.bin":"r/1b3053da00842d164a47.bin","bj21-art27.webp":"r/2aa3d53f15a30d4ba568.webp","bj21-voice27.bin":"r/5746e071bff76164ef22.bin","bj21-art28.webp":"r/9fb48d95f95aec6069de.webp","bj21-voice28.bin":"r/1f1f54ca393a158bf2d0.bin","bj21-art29.webp":"r/f2b633a08f354d3b7bb5.webp","bj21-voice29.bin":"r/7ed83cbb8cc37931d243.bin","bj21-art30.webp":"r/fa2ab327e3d8adff83d4.webp","bj21-voice30.bin":"r/b9d81d443f5e9c361861.bin","bj21-art31.webp":"r/ca7047a97d6cbd30df58.webp","bj21-voice31.bin":"r/abf1c373d960cfa9dbe9.bin","bj21-art32.webp":"r/d8afe13e4e1ac602fdd1.webp","bj21-voice32.bin":"r/33234f79a4fc7d1138b2.bin","bj21-art33.webp":"r/8e28575cffe713f402bd.webp","bj21-voice33.bin":"r/226b818ea33df8720bc7.bin","bj21-art34.webp":"r/5e42e7a14d39cc493369.webp","bj21-voice34.bin":"r/a8febd9783c24ebc584a.bin","bj21-art35.webp":"r/1c83689fa8f0f6b3a68b.webp","bj21-voice35.bin":"r/1be86ee2239ad4a7dc9b.bin","bj21-art36.webp":"r/76853bbea791256d334f.webp","bj21-voice36.bin":"r/39c7bffcf300e6e40f9a.bin","port.ogg":"r/7edb63bedf5df608f8ad.ogg","port.mp3":"r/e5b3b921ede4c089c0c7.mp3","foley.mp3":"r/2f08878540c9ff232812.mp3"},"speech":{"voice_00_bomb.ogg":["r/76160a69cfb4221c839c.bin",0,26221],"voice_00_rocket.ogg":["r/76160a69cfb4221c839c.bin",26221,35322],"voice_01_bomb.ogg":["r/76160a69cfb4221c839c.bin",61543,15315],"voice_01_rocket.ogg":["r/76160a69cfb4221c839c.bin",76858,28047],"voice_02_bomb.ogg":["r/76160a69cfb4221c839c.bin",104905,25707],"voice_02_rocket.ogg":["r/76160a69cfb4221c839c.bin",130612,45169],"voice_03_bomb.ogg":["r/76160a69cfb4221c839c.bin",175781,22616],"voice_03_rocket.ogg":["r/76160a69cfb4221c839c.bin",198397,39539],"voice_04_bomb.ogg":["r/76160a69cfb4221c839c.bin",237936,30839],"voice_04_rocket.ogg":["r/76160a69cfb4221c839c.bin",268775,28349],"voice_05_bomb.ogg":["r/76160a69cfb4221c839c.bin",297124,11920],"voice_05_rocket.ogg":["r/76160a69cfb4221c839c.bin",309044,39543],"voice_06_bomb.ogg":["r/76160a69cfb4221c839c.bin",348587,18013],"voice_06_rocket.ogg":["r/76160a69cfb4221c839c.bin",366600,33186],"voice_07_bomb.ogg":["r/76160a69cfb4221c839c.bin",399786,18180],"voice_07_rocket.ogg":["r/76160a69cfb4221c839c.bin",417966,27065],"voice_08_bomb.ogg":["r/76160a69cfb4221c839c.bin",445031,20175],"voice_08_rocket.ogg":["r/76160a69cfb4221c839c.bin",465206,22273],"voice_09_bomb.ogg":["r/76160a69cfb4221c839c.bin",487479,28771],"voice_09_rocket.ogg":["r/76160a69cfb4221c839c.bin",516250,42634],"voice_10_bomb.ogg":["r/76160a69cfb4221c839c.bin",558884,20699],"voice_10_rocket.ogg":["r/76160a69cfb4221c839c.bin",579583,52921],"voice_11_bomb.ogg":["r/76160a69cfb4221c839c.bin",632504,17998],"voice_11_rocket.ogg":["r/76160a69cfb4221c839c.bin",650502,37330],"voice_12_bomb.ogg":["r/76160a69cfb4221c839c.bin",687832,16989],"voice_12_rocket.ogg":["r/76160a69cfb4221c839c.bin",704821,49048],"voice_13_bomb.ogg":["r/76160a69cfb4221c839c.bin",753869,28066],"voice_13_rocket.ogg":["r/76160a69cfb4221c839c.bin",781935,40364],"voice_14_bomb.ogg":["r/76160a69cfb4221c839c.bin",822299,22810],"voice_14_rocket.ogg":["r/76160a69cfb4221c839c.bin",845109,35230],"voice_15_bomb.ogg":["r/76160a69cfb4221c839c.bin",880339,25509],"voice_15_rocket.ogg":["r/76160a69cfb4221c839c.bin",905848,31891],"voice_16_bomb.ogg":["r/76160a69cfb4221c839c.bin",937739,19281],"voice_16_rocket.ogg":["r/76160a69cfb4221c839c.bin",957020,33723],"voice_17_bomb.ogg":["r/76160a69cfb4221c839c.bin",990743,17258],"voice_17_rocket.ogg":["r/76160a69cfb4221c839c.bin",1008001,28780],"voice_18_bomb.ogg":["r/76160a69cfb4221c839c.bin",1036781,16962],"voice_18_rocket.ogg":["r/76160a69cfb4221c839c.bin",1053743,23679],"voice_19_bomb.ogg":["r/76160a69cfb4221c839c.bin",1077422,26152],"voice_19_rocket.ogg":["r/76160a69cfb4221c839c.bin",1103574,36948],"voice_20_bomb.ogg":["r/76160a69cfb4221c839c.bin",1140522,26294],"voice_20_rocket.ogg":["r/76160a69cfb4221c839c.bin",1166816,43870],"voice_21_bomb.ogg":["r/76160a69cfb4221c839c.bin",1210686,23682],"voice_21_rocket.ogg":["r/76160a69cfb4221c839c.bin",1234368,27772],"voice_22_bomb.ogg":["r/76160a69cfb4221c839c.bin",1262140,31354],"voice_22_rocket.ogg":["r/76160a69cfb4221c839c.bin",1293494,38083],"voice_23_bomb.ogg":["r/76160a69cfb4221c839c.bin",1331577,24249],"voice_23_rocket.ogg":["r/76160a69cfb4221c839c.bin",1355826,29955],"voice_24_bomb.ogg":["r/76160a69cfb4221c839c.bin",1385781,16977],"voice_24_rocket.ogg":["r/76160a69cfb4221c839c.bin",1402758,22606],"voice_25_bomb.ogg":["r/76160a69cfb4221c839c.bin",1425364,34402],"voice_25_rocket.ogg":["r/76160a69cfb4221c839c.bin",1459766,19903],"voice_26_bomb.ogg":["r/76160a69cfb4221c839c.bin",1479669,16139],"voice_26_rocket.ogg":["r/76160a69cfb4221c839c.bin",1495808,20288],"voice_27_bomb.ogg":["r/76160a69cfb4221c839c.bin",1516096,20720],"voice_27_rocket.ogg":["r/76160a69cfb4221c839c.bin",1536816,24053],"voice_28_bomb.ogg":["r/76160a69cfb4221c839c.bin",1560869,32830],"voice_28_rocket.ogg":["r/76160a69cfb4221c839c.bin",1593699,44215],"voice_29_bomb.ogg":["r/76160a69cfb4221c839c.bin",1637914,19668],"voice_29_rocket.ogg":["r/76160a69cfb4221c839c.bin",1657582,26353],"voice_30_bomb.ogg":["r/76160a69cfb4221c839c.bin",1683935,14919],"voice_30_rocket.ogg":["r/76160a69cfb4221c839c.bin",1698854,27188],"voice_31_bomb.ogg":["r/76160a69cfb4221c839c.bin",1726042,24894],"voice_31_rocket.ogg":["r/76160a69cfb4221c839c.bin",1750936,36376],"voice_32_bomb.ogg":["r/76160a69cfb4221c839c.bin",1787312,20117],"voice_32_rocket.ogg":["r/76160a69cfb4221c839c.bin",1807429,29846],"voice_33_bomb.ogg":["r/76160a69cfb4221c839c.bin",1837275,20630],"voice_33_rocket.ogg":["r/76160a69cfb4221c839c.bin",1857905,33403],"voice_34_bomb.ogg":["r/76160a69cfb4221c839c.bin",1891308,15559],"voice_34_rocket.ogg":["r/76160a69cfb4221c839c.bin",1906867,22642],"voice_35_bomb.ogg":["r/76160a69cfb4221c839c.bin",1929509,31052],"voice_35_rocket.ogg":["r/76160a69cfb4221c839c.bin",1960561,41178],"voice_36_bomb.ogg":["r/76160a69cfb4221c839c.bin",2001739,20990],"voice_36_rocket.ogg":["r/76160a69cfb4221c839c.bin",2022729,29587],"voice_00_finish.ogg":["r/d3ceb827550f07da97c1.bin",0,25477],"voice_01_finish.ogg":["r/d3ceb827550f07da97c1.bin",25477,24295],"voice_02_finish.ogg":["r/d3ceb827550f07da97c1.bin",49772,32121],"voice_03_finish.ogg":["r/d3ceb827550f07da97c1.bin",81893,29039],"voice_04_finish.ogg":["r/d3ceb827550f07da97c1.bin",110932,23101],"voice_05_finish.ogg":["r/d3ceb827550f07da97c1.bin",134033,12370],"voice_06_finish.ogg":["r/d3ceb827550f07da97c1.bin",146403,21138],"voice_07_finish.ogg":["r/d3ceb827550f07da97c1.bin",167541,24108],"voice_08_finish.ogg":["r/d3ceb827550f07da97c1.bin",191649,13939],"voice_09_finish.ogg":["r/d3ceb827550f07da97c1.bin",205588,29076],"voice_10_finish.ogg":["r/d3ceb827550f07da97c1.bin",234664,36052],"voice_11_finish.ogg":["r/d3ceb827550f07da97c1.bin",270716,13806],"voice_12_finish.ogg":["r/d3ceb827550f07da97c1.bin",284522,35289],"voice_13_finish.ogg":["r/d3ceb827550f07da97c1.bin",319811,35984],"voice_14_finish.ogg":["r/d3ceb827550f07da97c1.bin",355795,21670],"voice_15_finish.ogg":["r/d3ceb827550f07da97c1.bin",377465,31596],"voice_16_finish.ogg":["r/d3ceb827550f07da97c1.bin",409061,15451],"voice_17_finish.ogg":["r/d3ceb827550f07da97c1.bin",424512,15347],"voice_18_finish.ogg":["r/d3ceb827550f07da97c1.bin",439859,17067],"voice_19_finish.ogg":["r/d3ceb827550f07da97c1.bin",456926,21669],"voice_20_finish.ogg":["r/d3ceb827550f07da97c1.bin",478595,12360],"voice_21_finish.ogg":["r/d3ceb827550f07da97c1.bin",490955,13955],"voice_22_finish.ogg":["r/d3ceb827550f07da97c1.bin",504910,31582],"voice_23_finish.ogg":["r/d3ceb827550f07da97c1.bin",536492,19962],"voice_24_finish.ogg":["r/d3ceb827550f07da97c1.bin",556454,20131],"voice_25_finish.ogg":["r/d3ceb827550f07da97c1.bin",576585,21583],"voice_26_finish.ogg":["r/d3ceb827550f07da97c1.bin",598168,13315],"voice_27_finish.ogg":["r/d3ceb827550f07da97c1.bin",611483,12989],"voice_28_finish.ogg":["r/d3ceb827550f07da97c1.bin",624472,39447],"voice_29_finish.ogg":["r/d3ceb827550f07da97c1.bin",663919,25269],"voice_30_finish.ogg":["r/d3ceb827550f07da97c1.bin",689188,19652],"voice_31_finish.ogg":["r/d3ceb827550f07da97c1.bin",708840,16828],"voice_32_finish.ogg":["r/d3ceb827550f07da97c1.bin",725668,20059],"voice_33_finish.ogg":["r/d3ceb827550f07da97c1.bin",745727,24285],"voice_34_finish.ogg":["r/d3ceb827550f07da97c1.bin",770012,13307],"voice_35_finish.ogg":["r/d3ceb827550f07da97c1.bin",783319,30442],"voice_36_finish.ogg":["r/d3ceb827550f07da97c1.bin",813761,25760],"voice_00_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",0,17517],"voice_00_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",17517,27597],"voice_01_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",45114,10797],"voice_01_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",55911,20541],"voice_02_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",76452,19197],"voice_02_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",95649,37005],"voice_03_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",132654,13485],"voice_03_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",146139,29949],"voice_04_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",176088,22557],"voice_04_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",198645,19869],"voice_05_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",218514,6765],"voice_05_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",225279,28941],"voice_06_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",254220,12141],"voice_06_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",266361,24573],"voice_07_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",290934,14157],"voice_07_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",305091,25581],"voice_08_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",330672,14493],"voice_08_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",345165,14493],"voice_09_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",359658,19533],"voice_09_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",379191,32301],"voice_10_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",411492,13149],"voice_10_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",424641,52797],"voice_11_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",477438,11133],"voice_11_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",488571,29613],"voice_12_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",518184,11805],"voice_12_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",529989,37005],"voice_13_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",566994,20205],"voice_13_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",587199,29277],"voice_14_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",616476,18861],"voice_14_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",635337,28941],"voice_15_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",664278,19533],"voice_15_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",683811,21885],"voice_16_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",705696,15501],"voice_16_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",721197,27933],"voice_17_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",749130,11805],"voice_17_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",760935,21885],"voice_18_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",782820,11469],"voice_18_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",794289,17517],"voice_19_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",811806,19533],"voice_19_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",831339,29277],"voice_20_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",860616,20877],"voice_20_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",881493,34989],"voice_21_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",916482,17181],"voice_21_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",933663,19869],"voice_22_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",953532,33309],"voice_22_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",986841,32637],"voice_23_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1019478,16173],"voice_23_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1035651,19869],"voice_24_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1055520,15501],"voice_24_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1071021,23229],"voice_25_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1094250,27597],"voice_25_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1121847,15837],"voice_26_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1137684,9117],"voice_26_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1146801,13821],"voice_27_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1160622,12813],"voice_27_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1173435,15837],"voice_28_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1189272,23565],"voice_28_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1212837,45405],"voice_29_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1258242,14157],"voice_29_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1272399,17517],"voice_30_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1289916,9117],"voice_30_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1299033,25581],"voice_31_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1324614,18861],"voice_31_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1343475,30285],"voice_32_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1373760,13485],"voice_32_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1387245,20877],"voice_33_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1408122,12813],"voice_33_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1420935,26589],"voice_34_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1447524,10125],"voice_34_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1457649,20541],"voice_35_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1478190,20877],"voice_35_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1499067,30957],"voice_36_bomb.mp3":["r/34b07758f64c8c2eacaf.bin",1530024,15165],"voice_36_rocket.mp3":["r/34b07758f64c8c2eacaf.bin",1545189,26253],"voice_00_finish.mp3":["r/965474212c7f7ed1660e.bin",0,32276],"voice_01_finish.mp3":["r/965474212c7f7ed1660e.bin",32276,28436],"voice_02_finish.mp3":["r/965474212c7f7ed1660e.bin",60712,43796],"voice_03_finish.mp3":["r/965474212c7f7ed1660e.bin",104508,84500],"voice_04_finish.mp3":["r/965474212c7f7ed1660e.bin",189008,25748],"voice_05_finish.mp3":["r/965474212c7f7ed1660e.bin",214756,11924],"voice_06_finish.mp3":["r/965474212c7f7ed1660e.bin",226680,27668],"voice_07_finish.mp3":["r/965474212c7f7ed1660e.bin",254348,32660],"voice_08_finish.mp3":["r/965474212c7f7ed1660e.bin",287008,14228],"voice_09_finish.mp3":["r/965474212c7f7ed1660e.bin",301236,92180],"voice_10_finish.mp3":["r/965474212c7f7ed1660e.bin",393416,157460],"voice_11_finish.mp3":["r/965474212c7f7ed1660e.bin",550876,32660],"voice_12_finish.mp3":["r/965474212c7f7ed1660e.bin",583536,140180],"voice_13_finish.mp3":["r/965474212c7f7ed1660e.bin",723716,116180],"voice_14_finish.mp3":["r/965474212c7f7ed1660e.bin",839896,88340],"voice_15_finish.mp3":["r/965474212c7f7ed1660e.bin",928236,96980],"voice_16_finish.mp3":["r/965474212c7f7ed1660e.bin",1025216,17300],"voice_17_finish.mp3":["r/965474212c7f7ed1660e.bin",1042516,21524],"voice_18_finish.mp3":["r/965474212c7f7ed1660e.bin",1064040,17684],"voice_19_finish.mp3":["r/965474212c7f7ed1660e.bin",1081724,29588],"voice_20_finish.mp3":["r/965474212c7f7ed1660e.bin",1111312,13076],"voice_21_finish.mp3":["r/965474212c7f7ed1660e.bin",1124388,15380],"voice_22_finish.mp3":["r/965474212c7f7ed1660e.bin",1139768,42644],"voice_23_finish.mp3":["r/965474212c7f7ed1660e.bin",1182412,36500],"voice_24_finish.mp3":["r/965474212c7f7ed1660e.bin",1218912,27284],"voice_25_finish.mp3":["r/965474212c7f7ed1660e.bin",1246196,28436],"voice_26_finish.mp3":["r/965474212c7f7ed1660e.bin",1274632,13076],"voice_27_finish.mp3":["r/965474212c7f7ed1660e.bin",1287708,12692],"voice_28_finish.mp3":["r/965474212c7f7ed1660e.bin",1300400,52628],"voice_29_finish.mp3":["r/965474212c7f7ed1660e.bin",1353028,38420],"voice_30_finish.mp3":["r/965474212c7f7ed1660e.bin",1391448,33812],"voice_31_finish.mp3":["r/965474212c7f7ed1660e.bin",1425260,18836],"voice_32_finish.mp3":["r/965474212c7f7ed1660e.bin",1444096,22292],"voice_33_finish.mp3":["r/965474212c7f7ed1660e.bin",1466388,33428],"voice_34_finish.mp3":["r/965474212c7f7ed1660e.bin",1499816,11924],"voice_35_finish.mp3":["r/965474212c7f7ed1660e.bin",1511740,37268],"voice_36_finish.mp3":["r/965474212c7f7ed1660e.bin",1549008,32660]},"points24":{"src":"points-lines.js?v=85ca94b85d3f","integrity":"sha256-hcqUuF0/hz8JmTTWBm5Ul8h+gAAgp0Lpg8gyCsWlLws=","groups":[{"wait":[{"key":"0_52","text":"及时的休整，我们该继续前进了。","start":0,"end":null},{"key":"0_90","text":"屏息，凝神，然后慢慢放松身体。","start":0,"end":4.01},{"key":"0_3","text":"我相信你。","start":0,"end":null}],"right":[{"key":"0_58","text":"精彩。","start":0,"end":null},{"key":"0_87","text":"漂亮。","start":0,"end":null},{"key":"0_66","text":"希望下一次能继续这样的表现。","start":0,"end":null}],"wrong":[{"key":"0_68","text":"只是挫折而已，不值一提。胜败乃兵家常事。","start":0,"end":null}]},{"wait":[{"key":"1_18","text":"还在忙吗？管理员，要注意休息哦。","start":0,"end":null},{"key":"1_87","text":"嘘……管理员好像在休息？","start":0,"end":3.03}],"right":[{"key":"1_58","text":"太精彩了！我们可以再来一次吗？","start":0,"end":null},{"key":"1_82","text":"哇，太棒了！","start":0,"end":null},{"key":"1_84","text":"嗯，真不错！","start":0,"end":null},{"key":"1_60","text":"我们就这样继续吧，一鼓作气！","start":0,"end":null}],"wrong":[{"key":"1_25","text":"猜错了也没关系的，试一下嘛。","start":5.89,"end":null}]},{"wait":[{"key":"2_2","text":"要不要先喝杯茶提提神？","start":1.15,"end":null}],"right":[{"key":"2_57","text":"干净利落，真漂亮。","start":0,"end":null},{"key":"2_58","text":"堪称……天衣无缝。","start":0,"end":null},{"key":"2_87","text":"真是慧眼如炬。","start":0,"end":null}],"wrong":[{"key":"2_89","text":"怎么回事，结果和预期的模型对不上……","start":0,"end":null}]},{"wait":[{"key":"3_10","text":"小刻肚子好饿，等这个结束之后就能吃东西了对吗？","start":0,"end":null}],"right":[{"key":"3_57","text":"哇，这招太帅了吧！","start":0,"end":null},{"key":"3_84","text":"哇，好厉害！","start":0,"end":null},{"key":"3_85","text":"不愧是你！","start":0,"end":null}],"wrong":[{"key":"3_44","text":"感觉还是多做准备再来比较好呢。","start":0,"end":3.41}]},{"wait":[{"key":"4_15","text":"上次我的战绩是多少来着？有人帮我数过吗？","start":0,"end":null}],"right":[{"key":"4_57","text":"漂亮，向你学习！","start":0,"end":null}],"wrong":[{"key":"4_87","text":"哦，连我都没注意到！","start":0,"end":null}]},{"wait":[{"key":"5_13","text":"还在等什么吗？","start":0,"end":null}],"right":[{"key":"5_39","text":"做得不错！","start":0,"end":null},{"key":"5_61","text":"很细致的观察。","start":0,"end":null},{"key":"5_59","text":"很厉害！","start":0,"end":null}],"wrong":[{"key":"5_41","text":"不要心急，调整完毕后再做打算。","start":0,"end":null}]},{"wait":[{"key":"6_13","text":"还在等什么吗？","start":0,"end":null},{"key":"6_47","text":"随时可以行动。","start":0,"end":null},{"key":"6_36","text":"有我在。","start":0,"end":null}],"right":[{"key":"6_39","text":"做得不错！","start":0,"end":null},{"key":"6_60","text":"你做得很好。","start":0,"end":null},{"key":"6_61","text":"很细致的观察。","start":0,"end":null},{"key":"6_59","text":"很厉害！","start":0,"end":null}],"wrong":[{"key":"6_41","text":"不要心急，调整完毕后再做打算。","start":0,"end":null}]},{"wait":[{"key":"7_18","text":"管理员，注意休息，不要勉强自己。","start":0,"end":null},{"key":"7_17","text":"适应得还好吗，管理员？","start":0,"end":null},{"key":"7_15","text":"干员佩丽卡，待命中。","start":0,"end":null}],"right":[{"key":"7_88","text":"漂亮，就是这样！","start":0,"end":null},{"key":"7_60","text":"出色的技巧，令人赞叹。","start":0,"end":null}],"wrong":[{"key":"7_56","text":"调整好状态。","start":0,"end":null},{"key":"7_70","text":"我们不会重蹈覆辙……","start":0,"end":null}]},{"wait":[{"key":"8_89","text":"快快快，等不及啦！","start":0,"end":null},{"key":"8_49","text":"歇歇，磨刀不误砍柴工嘛！","start":0,"end":null},{"key":"8_15","text":"嘿，这儿呢，管理员！","start":0,"end":null}],"right":[{"key":"8_55","text":"你这招很帅嘛！","start":0,"end":null},{"key":"8_83","text":"嘿，还得是你！","start":0,"end":null},{"key":"8_82","text":"哇，这么厉害？","start":0,"end":null}],"wrong":[{"key":"8_87","text":"我究竟漏了什么呢……","start":4.04,"end":null},{"key":"8_8","text":"这样，再这样？好嘞，我已经明白了！","start":0,"end":null}]},{"wait":[{"key":"9_49","text":"灵感是等不来的，要靠自己找。","start":0,"end":null},{"key":"9_91","text":"我们在等什么？","start":0,"end":null},{"key":"9_62","text":"再磨蹭，天就要黑了。","start":0,"end":null},{"key":"9_4","text":"你别不说话，太安静了我反而容易分神！","start":0,"end":null}],"right":[{"key":"9_88","text":"蛮机灵的嘛。","start":0,"end":null},{"key":"9_58","text":"呵，后生可畏啊。","start":0,"end":null}],"wrong":[{"key":"9_43","text":"不要漏看了这里。","start":0,"end":null},{"key":"9_45","text":"不仔细看，还真难发现这里别有洞天。","start":0,"end":null}]},{"wait":[{"key":"10_18","text":"累了吗？一起去偷闲走走吧。","start":0,"end":null},{"key":"10_28","text":"管理员？睡着了？","start":31.07,"end":34.1}],"right":[{"key":"10_58","text":"行云流水，全无破绽，精彩！","start":0,"end":null},{"key":"10_86","text":"令人赞叹的观察力。","start":0,"end":null}],"wrong":[{"key":"10_55","text":"无妨。","start":0,"end":null}]},{"wait":[{"key":"11_89","text":"准备好，我们就开始。","start":0,"end":null}],"right":[{"key":"11_84","text":"我就知道，你很厉害。","start":0,"end":null},{"key":"11_62","text":"你已经进入状态了，很好。","start":0,"end":null},{"key":"11_86","text":"你有猎人的眼睛。","start":0,"end":null}],"wrong":[{"key":"11_66","text":"故事中总有波折，但只要坚持，总能翻过那一页。","start":0,"end":null}]},{"wait":[{"key":"12_14","text":"嗨，管理员，我没有睡着哦！","start":0,"end":null}],"right":[{"key":"12_84","text":"哦！好厉害！","start":0,"end":null}],"wrong":[{"key":"12_8","text":"原来还能这样。","start":4.43,"end":null}]},{"wait":[{"key":"13_51","text":"现在算是幕间休息时间？","start":0,"end":2.55}],"right":[{"key":"13_84","text":"真不愧是你！","start":0,"end":null},{"key":"13_86","text":"好强的洞察力！","start":0,"end":null},{"key":"13_65","text":"不赖嘛，竟然跟上了我的节奏！","start":0,"end":null},{"key":"13_83","text":"好棒！","start":0,"end":null}],"wrong":[{"key":"13_8","text":"呜哇，好遗憾……","start":4.54,"end":null}]},{"wait":[{"key":"14_90","text":"提着点儿神，动手了。","start":0,"end":null},{"key":"14_73","text":"该出手了！","start":0,"end":null}],"right":[{"key":"14_85","text":"唷，不错啊你。","start":0,"end":null},{"key":"14_87","text":"眼睛尖着呢。","start":0,"end":null},{"key":"14_88","text":"老江湖了啊。","start":0,"end":null}],"wrong":[{"key":"14_47","text":"我来，两下的事儿。","start":0,"end":null}]},{"wait":[{"key":"15_1","text":"我不想继续等待了。","start":0,"end":null}],"right":[{"key":"15_85","text":"与有荣焉。","start":0,"end":null}],"wrong":[{"key":"15_67","text":"失败苦涩，但一切尚未终结。","start":0,"end":3.86}]},{"wait":[{"key":"16_2","text":"我无聊得快长蘑菇了！","start":1.73,"end":null},{"key":"16_17","text":"黑面煞，我在这儿呢！","start":0,"end":null}],"right":[{"key":"16_88","text":"你，干得不错！","start":0,"end":null},{"key":"16_85","text":"你还藏着这一手呀？","start":0,"end":null}],"wrong":[{"key":"16_66","text":"大伙儿做得很好了，先歇歇，下回咱们再小心些！","start":0,"end":null}]},{"wait":[{"key":"17_76","text":"别发呆啦！","start":0.52,"end":null},{"key":"17_52","text":"好好吃饭，好好睡觉，好好休整。这是群狼的智慧！","start":0,"end":null}],"right":[{"key":"17_86","text":"干得漂亮！","start":0,"end":null},{"key":"17_61","text":"这就是我们要的成果！","start":0,"end":null}],"wrong":[{"key":"17_15","text":"好像不太对？","start":2.49,"end":3.78},{"key":"17_68","text":"这点失败不算什么。","start":0,"end":1.52}]},{"wait":[{"key":"18_87","text":"你可以再浪费一会儿时间，反正有我在。","start":0,"end":null},{"key":"18_47","text":"太慢了，我不喜欢干等着。","start":0,"end":null},{"key":"18_54","text":"你想发愣到什么时候？","start":0,"end":null},{"key":"18_61","text":"我已经等很久了。","start":0,"end":null}],"right":[{"key":"18_86","text":"不错，我都没注意到。","start":0,"end":null},{"key":"18_83","text":"嗯，不错。","start":0,"end":null},{"key":"18_85","text":"眼力很好。","start":0,"end":null}],"wrong":[{"key":"18_66","text":"已经做得很好了。下一次先把棘手的交给我。","start":0,"end":null}]},{"wait":[{"key":"19_51","text":"终于能歇一歇了，发型都乱了，得赶紧整理下。","start":0,"end":null}],"right":[{"key":"19_83","text":"给你点个赞！","start":0,"end":null}],"wrong":[{"key":"19_66","text":"但下次我们肯定能做得更好！","start":3.47,"end":null}]},{"wait":[{"key":"20_27","text":"前辈还好吗？","start":0,"end":1.27},{"key":"20_14","text":"今天也要保持好心情哦，前辈。","start":0,"end":null}],"right":[{"key":"20_57","text":"真的很棒！","start":0,"end":null},{"key":"20_84","text":"应该向你学习！","start":0,"end":null}],"wrong":[{"key":"20_67","text":"下次一定会做得更好。","start":3.78,"end":null},{"key":"20_63","text":"我们不会被这些困难阻止。","start":0,"end":null}]},{"wait":[{"key":"21_87","text":"抱歉，刚才有点走神，请不要在意。","start":3.65,"end":null},{"key":"21_1","text":"随时可以行动，请下令。","start":0,"end":null}],"right":[{"key":"21_57","text":"你的表现很出色。","start":0,"end":null},{"key":"21_82","text":"干得漂亮。","start":0,"end":null}],"wrong":[{"key":"21_48","text":"希望能派上用场。","start":0,"end":null}]},{"wait":[{"key":"22_63","text":"一、一起加油吧！","start":0,"end":null},{"key":"22_52","text":"需、需要冷饮吗？我可以帮忙冰镇一点……","start":0,"end":null},{"key":"22_18","text":"有需要帮忙的吗，管理员？","start":0,"end":null}],"right":[{"key":"22_83","text":"噢噢，好厉害！","start":0,"end":null},{"key":"22_58","text":"好、好帅气……","start":0,"end":null}],"wrong":[{"key":"22_68","text":"所、所以，再试一次吧？","start":5.16,"end":null}]},{"wait":[{"key":"23_23","text":"唔，我得去琢磨琢磨。","start":12.18,"end":null},{"key":"23_32","text":"我可以玩这个玩一整天！","start":2.32,"end":null}],"right":[{"key":"23_59","text":"怎么做到的？教教我！","start":0,"end":null}],"wrong":[{"key":"23_69","text":"歇口气，再来一次。","start":8.87,"end":null}]},{"wait":[{"key":"24_22","text":"但想必是难不倒你的，管理员。","start":14.75,"end":null},{"key":"24_52","text":"切勿心急。","start":0.96,"end":null}],"right":[{"key":"24_87","text":"精准的判断。","start":0,"end":null},{"key":"24_58","text":"教科书般的示范。","start":0,"end":null}],"wrong":[{"key":"24_67","text":"正视它，然后让它成为你更进一步的垫脚石。","start":2.34,"end":null}]},{"wait":[{"key":"25_86","text":"我在这躺会儿，没事的话不要吵醒我。","start":0,"end":null},{"key":"25_50","text":"休息好了，鼓足干劲上吧。","start":0,"end":null},{"key":"25_14","text":"今天阳光不错，是适合睡觉的好天气。","start":0,"end":null}],"right":[{"key":"25_81","text":"可以啊！","start":0,"end":null}],"wrong":[{"key":"25_66","text":"没必要为失败纠结。","start":1.85,"end":3.53},{"key":"25_65","text":"别计较那么多。","start":1.94,"end":null}]},{"wait":[{"key":"26_29","text":"慢慢来，总能配合上。","start":11.16,"end":null}],"right":[{"key":"26_85","text":"好敏锐的观察力。","start":0,"end":null},{"key":"26_57","text":"好快的反应！","start":0,"end":null}],"wrong":[{"key":"26_67","text":"但至少，我们学到了教训。","start":4.69,"end":null}]},{"wait":[{"key":"27_73","text":"等好久了！","start":0,"end":null},{"key":"27_72","text":"可别忘了我噢。","start":0,"end":null},{"key":"27_60","text":"踏出开始那一步总是最难的。","start":0,"end":null},{"key":"27_23","text":"快想想，我走得很急哦！","start":4.53,"end":null}],"right":[{"key":"27_81","text":"棒极了！","start":0,"end":null},{"key":"27_83","text":"超乎想象呢！","start":0,"end":null},{"key":"27_56","text":"不错，考虑干我这行吗？","start":0,"end":null},{"key":"27_85","text":"你比我还灵敏呢！","start":0,"end":null}],"wrong":[{"key":"27_21","text":"不常见到你这么迷茫的样子呢！","start":6.9,"end":null}]},{"wait":[{"key":"28_74","text":"要搭把手吗？","start":0,"end":null},{"key":"28_63","text":"您放开手干，其他我替您包圆咯！","start":0,"end":null}],"right":[{"key":"28_87","text":"这事儿办得确实地道。","start":0,"end":null}],"wrong":[{"key":"28_68","text":"没啥抹不开面儿的。","start":0,"end":2.59}]},{"wait":[{"key":"29_49","text":"要不要来一片奶酪？有助于体力恢复喔！","start":0,"end":null},{"key":"29_1","text":"听候你的指示，管理员。","start":0,"end":null}],"right":[{"key":"29_56","text":"干得好！","start":0,"end":null},{"key":"29_81","text":"好厉害啊！","start":0,"end":null}],"wrong":[{"key":"29_64","text":"别气馁。","start":0,"end":0.74},{"key":"29_65","text":"不要轻易放弃！等大家重新做好准备，再尝试一次吧！","start":0,"end":null}]},{"wait":[{"key":"30_60","text":"别在意我，按你的步调来。","start":0,"end":null}],"right":[{"key":"30_82","text":"不愧是你。","start":0,"end":null},{"key":"30_83","text":"绝佳的表现。","start":0,"end":null}],"wrong":[{"key":"30_57","text":"还可以更好。","start":0,"end":null},{"key":"30_65","text":"重整旗鼓吧。","start":3.46,"end":null}]},{"wait":[{"key":"31_68","text":"分析，运算……","start":0,"end":null},{"key":"31_72","text":"提供我的算力。","start":0,"end":null}],"right":[{"key":"31_4","text":"符合逻辑的选择。","start":0,"end":null},{"key":"31_83","text":"慧眼如炬。","start":0,"end":null},{"key":"31_82","text":"为您感到高兴。","start":0,"end":null},{"key":"31_55","text":"您的术式令我耳目一新！","start":0,"end":null}],"wrong":[{"key":"31_65","text":"既能算出成功，也能算出失败，这再也正常不过。","start":4.48,"end":null}]},{"wait":[{"key":"32_18","text":"管理员，要我帮您煮一壶热咖啡吗？","start":0,"end":null}],"right":[{"key":"32_56","text":"真是教科书式的示范！","start":0,"end":null},{"key":"32_57","text":"漂亮！大开眼界！","start":0,"end":null}],"wrong":[{"key":"32_66","text":"试错也能带来宝贵的经验，我们对胜利有了更大的把握，不是吗？","start":0,"end":null}]},{"wait":[{"key":"33_14","text":"有什么问题要和我讨论吗？","start":0,"end":null},{"key":"33_15","text":"我在想要跟您讲什么冷笑话。","start":0,"end":null},{"key":"33_28","text":"闲暇之余，我会做一些数学谜题来调节情绪。","start":4.5,"end":7.86}],"right":[{"key":"33_94","text":"又解决一个问题。","start":0,"end":null},{"key":"33_56","text":"精彩的表现。","start":0,"end":null}],"wrong":[{"key":"33_93","text":"下次可以再换一种思路。","start":0,"end":null},{"key":"33_90","text":"是哪里出问题了吗？","start":2.74,"end":null}]},{"wait":[{"key":"34_50","text":"工作手册上写过，适当休息有助于更好地完成任务。","start":0,"end":null}],"right":[{"key":"34_89","text":"正确的判断。","start":0,"end":null}],"wrong":[{"key":"34_66","text":"学会接受每一次失败，然后想办法跨过去。","start":3.69,"end":null}]},{"wait":[{"key":"35_88","text":"有什么发现吗？……慢慢找吧。","start":0,"end":null},{"key":"35_91","text":"我们尽快解决吧……好吗？","start":0,"end":null},{"key":"35_17","text":"管理员……休息得怎么样？","start":0,"end":null},{"key":"35_92","text":"休息结束……该干活了。","start":0,"end":null},{"key":"35_89","text":"趁我还有体力，找找看吧……","start":0,"end":null}],"right":[{"key":"35_87","text":"还算不错……","start":0,"end":null},{"key":"35_86","text":"嗯，好欸……","start":0,"end":null},{"key":"35_85","text":"哇哦……是呢。","start":0,"end":null}],"wrong":[{"key":"35_51","text":"试试这个……或许能帮到你……","start":0,"end":null}]},{"wait":[{"key":"36_18","text":"又有多久没休息了？","start":0,"end":null},{"key":"36_90","text":"哎，给点反应嘛。","start":4.44,"end":null}],"right":[{"key":"36_56","text":"这不是挺能干嘛。","start":0,"end":null},{"key":"36_87","text":"真棒，要我鼓鼓掌吗？","start":0,"end":null}],"wrong":[{"key":"36_65","text":"遗憾，这位还是差了一点点。","start":1.66,"end":null},{"key":"36_42","text":"难道你没看见那边的……啊，我什么都没说。","start":0,"end":null}]}]},"blackjack21":"efc750433d8cfff53eb1fb1f921619aeecb68c50d4808de4f0ad1a1892151620","bluff":"eb6b7023f5bb924ea52918a65a8285b60cedf15067e54d90331aa589d0af9e6c","mb":129};
 'use strict';
 const WebAssets=(()=>{
  const assets=SiteInfo.media;
@@ -99,7 +99,7 @@ const WebMusic=(()=>{
    if(player)player.volume=quiet?.095:.32;
    if(bus)bus.gain.setTargetAtTime(quiet?.095:.32,bus.context.currentTime,quiet?.018:.10);
  }
- function wants(){return permitted&&prefs.music&&active!=='blackjack'&&!unseen&&!broken}
+ function wants(){return permitted&&prefs.music&&active!=='blackjack'&&active!=='bluff'&&!unseen&&!broken}
  function sync(){
    if(WebAssets.legacy){simpleMusic();return}
    if(!wants()){
@@ -3845,7 +3845,8 @@ const lobbyGames=[
   status:()=>mj.table?(mj.table.result?'本局结果':'可继续'):''},
  {id:'24',title:'二十四点',players:'单人解题',
   cover:twentyFourCover,status:()=>Game24.pending()?'可继续':Game24.hand()?'本手结果':''},
- {id:'21',title:'二十一点',players:'单人对弈',cover:()=>blackjackCover(),status:()=>Blackjack.status()}
+ {id:'21',title:'二十一点',players:'单人对弈',cover:()=>blackjackCover(),status:()=>Blackjack.status()},
+ {id:'bluff',title:'吹牛',players:'四人对局',cover:()=>bluffCover(),status:()=>Bluff.status()}
 ];
 let libraryOpen=false;
 function readGameId(data){
@@ -4069,9 +4070,10 @@ function art(id){
 function notice(){return '<div class="topbar"><div class="brand">'+logo()+'<div><b>六七牌社</b><small>SIX SEVEN CLUB</small></div>'+ClubSite.entry()+'</div><div class="topright">'+
  WebSave.home()+BrowserUI.fullButton()+
  iconBtn('music',''+(prefs.music?'sound':'mute'),prefs.music?'关闭音乐':'开启音乐','square musicbtn')+
- iconBtn('help','help',currentGameId==='21'?'二十一点规则':currentGameId==='24'?'二十四点规则':mj.mode?'麻将玩法':'游戏规则','square')+iconBtn('settings','settings','设置','square')+'</div></div>'}
+ iconBtn('help','help',currentGameId==='bluff'?'吹牛规则':currentGameId==='21'?'二十一点规则':currentGameId==='24'?'二十四点规则':mj.mode?'麻将玩法':'游戏规则','square')+iconBtn('settings','settings','设置','square')+'</div></div>'}
 function drawHome(){
  if(libraryOpen)return drawLibrary();
+ if(currentGameId==='bluff')return drawBluffHome();
  if(currentGameId==='21')return drawBlackjackHome();
  if(currentGameId==='24')return drawTwentyFourHome();
  const id=rosterLineup()[0],cont=mj.mode?!!mj.table:!!g&&g.stage!=='end';
@@ -4134,6 +4136,7 @@ function fit(){
  frame.classList.toggle('tablet',H>660);
 }
 function returnHome(showLibrary=false){
+ if(active==='bluff'){Bluff.leave();active='home';fit();AudioFx.sync()}
  if(active==='blackjack'){Blackjack.leave();active='home';fit();AudioFx.sync()}
  if(active==='points24'){Game24.leave();active='home';fit()}
  libraryOpen=showLibrary===true;
@@ -4141,7 +4144,7 @@ function returnHome(showLibrary=false){
  cancelAll();auto=false;motion='';effects.innerHTML='';active='home';clearSelection();dismiss(false);save();render();
 }
 function mainAction(a,arg){
- if(active==='blackjack')return;
+ if(active==='blackjack'||active==='bluff')return;
  if(active==='home'&&a!=='level'&&notify.dataset.kind==='difficulty'){
    notify.hidden=true;delete notify.dataset.kind;clearTimeout(popupTimer);
  }
@@ -4153,6 +4156,10 @@ function mainAction(a,arg){
    if(a==='library'||a==='current')return showLobbyPage(a==='library');
    if(a==='switchgame'&&libraryOpen)return switchGame(arg);
    if(libraryOpen&&a==='start')return;
+   if(currentGameId==='bluff'&&!libraryOpen){
+     if(a==='help')return Bluff.enter('rules');
+     if(bluffHomeAction(a,arg))return;
+   }
    if(currentGameId==='21'&&!libraryOpen){
      if(a==='start')return Blackjack.enter();
      if(a==='b21dealer')return QuickPick.browse(1);
@@ -4220,6 +4227,7 @@ function clickHandler(e){
  mainAction(a,arg);
 }
 window.goBack=function(){
+ if(active==='bluff')return Bluff.back();
  if(active==='blackjack')return Blackjack.back();
  if(MJMotion.showing()){MJMotion.stop();return}
  if(panel)return backPanel();
@@ -4233,6 +4241,7 @@ window.goBack=function(){
 window.gameVisible=function(visible){
  if(visible===!unseen)return;
  unseen=!visible;
+ if(active==='bluff')Bluff.visibility(visible);
  if(active==='blackjack')Blackjack.visibility(visible);
  if(unseen){Advice.cancelPending();ReadEngine.stop()}
  else if(active==='match'&&g)ReaderUI.resume();
@@ -4860,6 +4869,526 @@ function blackjackSettings(){
  const shared='<div class="setcol pointsSettings"><h3>通用设置</h3>'+switcher('sound','游戏音效')+switcher('voice','干员语音')+
    selectLine('voiceLevel','语音音量',['低','中','高'])+'</div>';
  return pane('二十一点设置','SETTINGS','<div class="settingcols">'+local+shared+'</div><div class="panelfoot"><span>进入牌桌时暂停大厅音乐</span>'+button('backpanel','完成','yellow')+'</div>','b21Settings');
+};
+'use strict';
+// Generated from bluff/engine.js and bluff/book.js by bluff_bundle.py.
+const BluffBook=(()=>{
+ const globalThis={};
+ (function () {
+  'use strict';
+
+  const ranks = [...'A23456789TJQK'];
+  const deck = ranks.flatMap(rank => [...'SHDC'].map(suit => rank + suit));
+  const next = seat => (seat + 1) % 4;
+
+  function check(ok, message) {
+    if (!ok) throw new Error(message);
+  }
+
+  function checkSeat(seat) {
+    check(Number.isInteger(seat) && seat >= 0 && seat < 4, '座位应为 0 至 3');
+  }
+
+  function from({ hands, first = 0 }) {
+    checkSeat(first);
+    check(Array.isArray(hands) && hands.length === 4, '需要四家手牌');
+    const unused = new Set(deck);
+    for (const hand of hands) {
+      check(Array.isArray(hand) && hand.length > 0, '开局时每家至少需要一张手牌');
+      for (const card of hand) check(unused.delete(card), '牌面无效或重复');
+    }
+    return {
+      hands: hands.map(hand => hand.slice()), turn: first, phase: 'lead',
+      rank: null, pile: [], discard: [...unused], passes: 0,
+      round: 1, winner: null, last: null
+    };
+  }
+
+  function create(seed = 1, first = 0) {
+    check(Number.isSafeInteger(seed), '发牌种子应为整数');
+    // Mulberry32 与 Fisher–Yates。种子只用于发牌，不进入电脑视图。
+    let state = seed >>> 0;
+    function random() {
+      state = (state + 0x6D2B79F5) >>> 0;
+      let x = Math.imul(state ^ (state >>> 15), state | 1);
+      x ^= x + Math.imul(x ^ (x >>> 7), x | 61);
+      return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+    }
+    const cards = deck.slice();
+    for (let i = cards.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [cards[i], cards[j]] = [cards[j], cards[i]];
+    }
+    const hands = [[], [], [], []];
+    cards.forEach((card, i) => hands[i % 4].push(card));
+    return from({ hands, first });
+  }
+
+  function view(s, seat) {
+    checkSeat(seat);
+    return {
+      seat, hand: s.hands[seat].slice(), counts: s.hands.map(h => h.length),
+      turn: s.turn, phase: s.phase, rank: s.rank,
+      pile: s.pile.map(p => ({ seat: p.seat, rank: p.rank, count: p.cards.length })),
+      passes: s.passes, round: s.round, winner: s.winner
+    };
+  }
+
+  function finishRound(t, leader, won) {
+    t.turn = leader;
+    t.pile = [];
+    t.rank = null;
+    t.passes = 0;
+    t.phase = won ? 'over' : 'lead';
+    if (won) t.winner = leader;
+    else t.round++;
+    return t;
+  }
+
+  function step(s, a) {
+    const seat = s.turn;
+    checkSeat(seat);
+    check(s.phase !== 'over' && s.winner === null, '本局已结束');
+    check(a && (a.seat === undefined || a.seat === seat), '还没轮到这个座位');
+    check(['play', 'pass', 'challenge'].includes(a.type), '无效行动');
+    const top = s.pile[s.pile.length - 1];
+    const final = s.phase === 'final';
+    if (s.phase === 'lead') {
+      check(!top && s.rank === null && s.passes === 0, '领牌状态无效');
+      check(a.type === 'play', '领牌时必须出牌');
+    } else {
+      check((s.phase === 'follow' || final) && top && top.rank === s.rank &&
+        [0, 1, 2].includes(s.passes) && seat === (top.seat + s.passes + 1) % 4 &&
+        final === (s.hands[top.seat].length === 0), '回应顺序或牌堆状态无效');
+      check(!final || a.type !== 'play', '末手只能质疑或放行');
+    }
+
+    // 每一步都独立保存各家手牌和桌面暗牌。预览分支可安全丢弃。
+    const t = {
+      ...s, hands: s.hands.map(h => h.slice()), discard: s.discard.slice(),
+      pile: s.pile.map(p => ({ ...p, cards: p.cards.slice() }))
+    };
+    if (a.type === 'play') {
+      check(Array.isArray(a.cards) && a.cards.length >= 1 && a.cards.length <= 4,
+        '每手请选择 1 至 4 张牌');
+      const rank = a.rank === undefined ? s.rank : a.rank;
+      check(ranks.includes(rank), '请选择 A 至 K 中的一个点数');
+      check(!top || rank === s.rank, '跟牌时不能更改点数');
+      const hand = t.hands[seat];
+      for (const card of a.cards) {
+        const index = hand.indexOf(card);
+        check(index >= 0, '选择了重复的牌或非本人手牌');
+        hand.splice(index, 1);
+      }
+      t.pile.push({ seat, rank, cards: a.cards.slice() });
+      t.phase = hand.length ? 'follow' : 'final';
+      t.rank = rank;
+      t.turn = next(seat);
+      t.passes = 0;
+      t.last = { type: 'play', seat, rank, count: a.cards.length };
+      return t;
+    }
+
+    const { seat: target, rank, cards } = top;
+    if (a.type === 'pass' && s.passes < 2) {
+      t.turn = next(seat);
+      t.passes++;
+      t.last = { type: 'pass', seat, target, rank };
+      return t;
+    }
+
+    const stack = s.pile.flatMap(p => p.cards);
+    const count = stack.length;
+    if (a.type === 'pass') {
+      t.discard.push(...stack);
+      t.last = { type: final ? 'win' : 'clear', seat, target, leader: target, rank, count };
+      return finishRound(t, target, final);
+    }
+
+    // 只验最新一手。先收整堆，再判断是否有人通过末手质疑。
+    const liar = cards.some(card => card[0] !== rank);
+    const loser = liar ? target : seat;
+    const leader = liar ? seat : target;
+    t.hands[loser].push(...stack);
+    t.last = { type: 'challenge', seat, target, rank, cards: cards.slice(),
+      liar, loser, leader, count };
+    return finishRound(t, leader, final && !liar);
+  }
+
+  const api = Object.freeze({ create, from, step, view });
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else globalThis.Bluff = api;
+})();
+
+ const Bluff=globalThis.Bluff;
+ 'use strict';
+// 存档只接受能用发牌种子与每次行动重演出来的牌局。弃牌、手牌、座位和未结算的选择一并核对。
+const BluffBook=(()=>{
+ const B=typeof Bluff!=='undefined'?Bluff:require('./engine.js');
+ const recentLimit=10,maxSteps=65535;
+ const good=ok=>{if(!ok)throw Error('吹牛存档无效')};
+ const int=(x,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(x)&&x>=0&&x<=max;
+ const seat=x=>int(x,3);
+ const flag=x=>typeof x==='boolean';
+ const point=x=>typeof x==='string'&&/^[A23456789TJQK]$/.test(x);
+ const key=x=>typeof x==='string'&&/^[0-9a-f]{16}$/.test(x);
+ const crew=x=>Array.isArray(x)&&x.length===4&&x.every(n=>int(n,36))&&new Set(x.map(n=>n===6?5:n)).size===4;
+ const metrics=['hits','misses','bluffs','stops','maxPile'];
+ const zeros=()=>({hits:0,misses:0,bluffs:0,stops:0,maxPile:0});
+ const empty=()=>({v:1,run:null,stats:{games:0,wins:0,...zeros(),recent:[]}});
+ const status=x=>!x?.run?'':x.run.s.phase==='over'?'已结束':'可继续';
+ function same(actual,expected){
+  if(actual===expected)return true;
+  if(!actual||!expected||typeof actual!=='object'||typeof expected!=='object'||Array.isArray(actual)!==Array.isArray(expected))return false;
+  const keys=Object.keys(expected);
+  return keys.length===Object.keys(actual).length&&keys.every(k=>Object.prototype.hasOwnProperty.call(actual,k)&&same(actual[k],expected[k]));
+ }
+ function encode(a,s){return a.type==='pass'?'-':a.type==='challenge'?'?':(s.rank||a.rank)+a.cards.join('')}
+ function decode(str){
+  if(str==='-')return {type:'pass'};
+  if(str==='?')return {type:'challenge'};
+  good(typeof str==='string'&&/^[A23456789TJQK](?:[A23456789TJQK][SHDC]){1,4}$/.test(str));
+  return {type:'play',rank:str[0],cards:str.slice(1).match(/../g)};
+ }
+ function checkMetric(t,n){
+  good(metrics.every(k=>int(t[k],n))&&t.maxPile<=52&&t.stops<=t.hits);
+ }
+ function checkRow(row){
+  good(row&&key(row.id)&&crew(row.crew)&&seat(row.winner)&&int(row.level,2)&&flag(row.style)&&int(row.turns,maxSteps)&&row.turns>0&&int(row.rounds,row.turns)&&row.rounds>0);
+  checkMetric(row,row.turns>52?row.turns:52);
+  good(row.hits+row.misses+row.bluffs<=row.turns);
+  const h=row.highlight;
+  good(h&&['catch','miss','escape','exposed','defend','finish','pass'].includes(h.type)&&int(h.round,row.rounds)&&h.round>0&&
+    int(h.step,row.turns)&&h.step>0&&seat(h.seat)&&seat(h.target)&&point(h.rank)&&int(h.n,4)&&h.n>0&&
+    int(h.count,52)&&h.count>=h.n&&flag(h.final));
+  return {id:row.id,crew:row.crew.slice(),winner:row.winner,level:row.level,style:row.style,turns:row.turns,rounds:row.rounds,
+    hits:row.hits,misses:row.misses,bluffs:row.bluffs,stops:row.stops,maxPile:row.maxPile,
+    highlight:{type:h.type,round:h.round,step:h.step,seat:h.seat,target:h.target,rank:h.rank,n:h.n,count:h.count,final:h.final}};
+ }
+ function readStats(t){
+  good(t&&int(t.games,100000000)&&int(t.wins,t.games)&&Array.isArray(t.recent)&&t.recent.length===Math.min(t.games,recentLimit));
+  checkMetric(t,t.games*maxSteps);
+  const recent=t.recent.map(checkRow);
+  good(new Set(recent.map(r=>r.id)).size===recent.length);
+  const past=t.games-recent.length;
+  for(const k of ['wins',...metrics]){
+   const n=recent.reduce((v,r)=>k==='maxPile'?Math.max(r[k],v):v+(k==='wins'?Number(r.winner===0):r[k]),0);
+   good(t[k]>=n&&(past?t[k]<=n+past*(k==='wins'?1:maxSteps):t[k]===n));
+  }
+  return {games:t.games,wins:t.wins,hits:t.hits,misses:t.misses,bluffs:t.bluffs,stops:t.stops,maxPile:t.maxPile,recent};
+ }
+ // 一次虚报仅在被覆盖或三家过牌时计一次。只记录本人的关键行动，不泄露对家的暗牌。
+ function replay(r){
+  good(r&&key(r.id)&&crew(r.crew)&&int(r.seed,0xffffffff)&&int(r.botSeed,0xffffffff)&&seat(r.first)&&
+    Array.isArray(r.steps)&&r.steps.length<=maxSteps&&int(r.level,2)&&flag(r.style));
+  let s=B.create(r.seed,r.first),highlight=null,best=-1,step=0;
+  const scores=zeros();
+  for(const raw of r.steps){
+   const a=decode(raw),next=B.step(s,a),l=next.last,q=s.pile[s.pile.length-1],final=s.phase==='final';
+   step++;
+   const offer=(type,score)=>{
+    if(score<best)return;
+    best=score;
+    highlight={type,round:s.round,step,seat:s.turn,target:q.seat,rank:q.rank,n:q.cards.length,
+      count:s.pile.reduce((n,p)=>n+p.cards.length,0),final};
+   };
+   if(q?.seat===0&&(l.type==='play'||l.type==='clear'||l.type==='win')&&q.cards.some(c=>c[0]!==q.rank)){
+    scores.bluffs++;
+    offer('escape',final?230:75+s.pile.length);
+   }
+   if(l.type==='challenge'){
+    if(l.loser===0)scores.maxPile=Math.max(scores.maxPile,l.count);
+    if(l.seat===0){
+     if(l.liar){scores.hits++;if(final)scores.stops++}else scores.misses++;
+     offer(l.liar?'catch':'miss',(final?(l.liar?245:180):100)+l.count);
+    }else if(l.target===0)offer(l.liar?'exposed':'defend',(final?162:95)+l.count);
+    else if(next.winner!==null)offer('finish',1);
+   }else if(l.type==='win')offer(l.leader===0?'finish':'pass',l.leader===0?96:1);
+   s=next;
+  }
+  const row=s.winner===null?null:{id:r.id,crew:r.crew.slice(),winner:s.winner,level:r.level,style:r.style,turns:step,rounds:s.round,...scores,highlight};
+  return {s,row};
+ }
+ function normalize(r,s){
+  good(same(r.s,s)&&flag(r.film)&&flag(r.result)&&flag(r.manual)&&flag(r.queued));
+  good(!r.result||['win','clear','challenge'].includes(s.last?.type));
+  good(!r.film||(!r.result&&['follow','final'].includes(s.phase)));
+  const canSelect=!r.result&&!r.film&&!r.queued&&s.turn===0&&['follow','lead'].includes(s.phase);
+  good(Array.isArray(r.sel)&&r.sel.length<=(canSelect?4:0)&&new Set(r.sel).size===r.sel.length&&r.sel.every(c=>s.hands[0].includes(c)));
+  good(r.rank===null||canSelect&&point(r.rank));
+  if(r.manual)good(canSelect&&s.phase==='lead'&&point(r.rank));
+  else good(r.rank===(r.sel[0]?.[0]||null));
+  const q=s.pile[s.pile.length-1];
+  good(!r.queued||(!r.film&&!r.result&&q&&q.seat!==0&&s.passes<=3-q.seat));
+  return {id:r.id,crew:r.crew.slice(),seed:r.seed,botSeed:r.botSeed,first:r.first,steps:r.steps.slice(),s,
+   result:r.result,film:r.film,sel:r.sel.slice(),rank:r.rank,manual:r.manual,queued:r.queued,level:r.level,style:r.style};
+ }
+ function read(data){
+  good(data?.v===1);
+  const stats=readStats(data.stats);
+  let run=null;
+  if(data.run!==null){
+   const {s,row}=replay(data.run);
+   run=normalize(data.run,s);
+   if(row)good(same(stats.recent[0],row));
+   else good(!stats.recent.some(h=>h.id===run.id));
+  }
+  const result={v:1,run,stats};
+  good(same(data,result));
+  return result;
+ }
+ // 胜负和账本随同一个快照提交。重播或重新打开结算只读该编号的记录。
+ function record(stats,run){
+  if(run.s.winner===null)return stats;
+  const {row}=replay(run);good(row&&same(row.winner,run.s.winner));
+  if(stats.recent.some(h=>h.id===run.id)){
+   good(same(stats.recent[0],row));
+   return stats;
+  }
+  const next={games:stats.games+1,wins:stats.wins+Number(row.winner===0)};
+  for(const k of metrics)next[k]=k==='maxPile'?Math.max(stats[k],row[k]):stats[k]+row[k];
+  next.recent=[row,...stats.recent].slice(0,recentLimit);
+  return next;
+ }
+ return Object.freeze({empty,read,status,record,decode,encode,replay});
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=BluffBook;
+
+ return BluffBook;
+})();;
+'use strict';
+// The run and its settlement ledger are one atomic field in the club save.
+// The editable lineup is separate from the four actual seats in a dealt hand.
+const Bluff=(()=>{
+ let book=null,damaged=false,session=null;
+ const number=(x,n)=>Number.isInteger(x)&&x>=0&&x<=n;
+ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const copy=x=>JSON.parse(JSON.stringify(x));
+ const flags=['style','tags','simple','subtitles','muted','keepOpponents'];
+ function initial(){
+   return {...BluffBook.empty(),lineup:[2,null,null,null],recent:Seats.recent(2,[]),played:[],last:null,
+     level:1,style:true,tags:true,keepOpponents:true,speed:1,simple:matchMedia('(prefers-reduced-motion:reduce)').matches,
+     subtitles:true,muted:false,volume:[45,86,100][prefs.voiceLevel]??86};
+ }
+ function read(x){
+   const valid=ok=>{if(!ok)throw Error('吹牛存档与阵容不匹配')};
+   valid(x&&x.v===1&&number(x.level,2)&&number(x.speed,3)&&number(x.volume,100));
+   valid(flags.every(k=>typeof x[k]==='boolean'));
+   valid(same(x.lineup,Seats.clean(x.lineup,4))&&same(x.recent,Seats.recent(x.lineup[0],x.recent)));
+   valid(Array.isArray(x.played)&&x.played.length<=Seats.PLAYED_MAX&&same(x.played,Seats.played(x.played)));
+   valid(x.last===null||Seats.valid(x.last,4));
+   const data=BluffBook.read({v:x.v,run:x.run,stats:x.stats});
+   valid(!data.run||same(x.last,data.run.crew));
+   const out={...data,lineup:x.lineup.slice(),recent:x.recent.slice(),played:x.played.slice(),last:x.last?.slice()||null,
+     level:x.level,speed:x.speed,volume:x.volume};
+   for(const k of flags)out[k]=x[k];
+   return out;
+ }
+ if(db.bluff!==undefined){
+   try{book=read(db.bluff)}catch{damaged=true}
+ }
+ const current=()=>book||initial();
+ const status=()=>BluffBook.status(book);
+ const pack=()=>book||undefined;
+ function info(x){
+   if(!x)return '吹牛　此文件未包含吹牛，保留本机进度和战绩。';
+   const t=x.stats;
+   return '吹牛　'+t.games+' 局 · '+t.wins+' 胜 · 质疑命中 '+t.hits+' 次 / 误判 '+t.misses+' 次'+
+     (x.run?' · '+(BluffBook.status(x)==='可继续'?'第 '+x.run.s.round+' 轮可继续':'上局已结束'):'')+'。';
+ }
+ function update(patch){
+   const x={...current()};
+   for(const key of flags)if(typeof patch[key]==='boolean')x[key]=patch[key];
+   for(const [key,max] of [['speed',3],['volume',100],['level',2]])if(number(patch[key],max))x[key]=patch[key];
+   for(const key of ['voice','sound'])if(typeof patch[key]==='boolean')prefs[key]=patch[key];
+   if(patch.lineup&&same(patch.lineup,Seats.clean(patch.lineup,4))){
+     x.lineup=patch.lineup.slice();x.recent=Seats.quick(x.lineup[0],x.recent);
+   }
+   book=x;damaged=false;
+   return save();
+ }
+ function configure(patch){
+   if(session||active!=='home'||currentGameId!=='bluff')return;
+   const saved=update(patch);
+   render();
+   return saved;
+ }
+ function choose(seat,id){
+   const lineup=Seats.select(current().lineup,seat,id,4);
+   if(!lineup)return;
+   configure({lineup});
+   if(status()==='可继续')toast('已更新下局阵容，续局仍用原座位');
+ }
+ function connect(win){
+   const t=session;
+   const live=()=>t&&session===t&&t.view.contentWindow===win&&active==='bluff';
+   if(!live()||t.connected)throw Error('请从六七牌社打开吹牛');
+   t.connected=true;
+   const x=current(),options={voice:prefs.voice,sound:prefs.sound};
+   for(const k of ['level','speed','volume',...flags])options[k]=x[k];
+   return Object.freeze({
+     mode:t.mode,crew:t.crew.slice(),options,data:copy({v:1,run:x.run,stats:x.stats}),
+     full:!NATIVE&&!!(document.fullscreenEnabled||document.webkitFullscreenEnabled),
+     toggle(){if(live())BrowserUI.toggle?.()},
+     settings(patch){return !!live()&&update(patch)},
+     commit(input){
+       if(!live()||!['start','resume'].includes(t.mode))return false;
+       const next=copy(input),prev=current(),run=next.run;
+       if(!run||!same(run.crew,t.crew)||next.v!==1)return false;
+       const opening=prev.run?.id!==run.id;
+       // Only the active session can advance the ledger. A replay cannot add a win.
+       if(opening&&prev.run?.s.phase!=='over'&&!(t.mode==='start'&&!t.begun))return false;
+       if(opening&&run.steps.length)return false;
+       const settled=run.s.phase==='over'&&prev.run?.s.phase!=='over';
+       if(opening||settled)BluffBook.read(next);
+       if(!same(next.stats,settled?BluffBook.record(prev.stats,run):prev.stats))return false;
+       t.begun=true;
+       book={...prev,...next};
+       if(opening){
+         book.last=run.crew.slice();book.played=Seats.played([run.crew[0],...prev.played]);
+         book.lineup=Seats.afterDeal(prev.lineup,prev.keepOpponents,4);
+       }
+       damaged=false;
+       return save();
+     },
+     ready(child){
+       if(!live())return;
+       clearTimeout(t.timer);t.child=child;t.shell.classList.add('loaded');t.status.hidden=true;
+       if(unseen||document.hidden)child.visibility(false);
+       t.view.focus({preventScroll:true});
+     },
+     exit(){if(live())exit()}
+   });
+ }
+ function enter(mode='start',player,confirmed=false){
+   if(session||active!=='home'||currentGameId!=='bluff')return;
+   if(mode==='resume'&&!current().run)mode='start';
+   if(mode==='start'&&!confirmed&&status()==='可继续')return open('bluffNew');
+   const data=current(),pending=data.lineup.slice(),from=document.activeElement;
+   if(mode==='sound'&&Seats.exists(player))pending[0]=player;
+   const crew=mode==='resume'?data.run.crew.slice():Seats.resolve(pending,Math.random,4);
+   VoiceFx.stop();MJMotion.stop(true);cancelAll();notify.hidden=true;
+   active='bluff';fit();AudioFx.sync();frame.inert=true;frame.setAttribute('aria-hidden','true');
+   const shell=document.createElement('section'),view=document.createElement('iframe');
+   shell.id='clubBluff';
+   shell.innerHTML='<div class="bluffBoot"><strong>吹牛</strong><span role="status">正在准备牌桌…</span><button type="button">返回大厅</button></div>';
+   const statusBox=shell.firstElementChild;
+   statusBox.querySelector('button').onclick=exit;
+   view.id='bluffTable';view.title='吹牛 · '+({stats:'战绩',rules:'规则',practice:'牌例练习',sound:'原声与演出'}[mode]||'四人对弈');
+   view.setAttribute('allow','autoplay; fullscreen');
+   const target=session={shell,view,status:statusBox,crew,mode,from};
+   const failed=()=>{if(session===target&&!target.child)statusBox.querySelector('span').textContent='牌桌暂时无法加载，请返回大厅重试。'};
+   target.timer=setTimeout(failed,17000);view.onerror=failed;
+   document.body.appendChild(shell);
+   try{
+     const inline=$('clubBluff-document');
+     if(inline)view.srcdoc=JSON.parse(inline.textContent);
+     else view.src='./bluff.html?v=eb6b7023f5bb';
+     shell.appendChild(view);
+   }catch{failed()}
+ }
+ function leave(){
+   const t=session;
+   if(!t)return;
+   try{t.child?.dispose()}finally{
+     session=null;clearTimeout(t.timer);t.shell.remove();
+     frame.inert=false;frame.removeAttribute('aria-hidden');
+   }
+ }
+ function exit(){
+   const t=session;
+   if(!t)return;
+   if(panel&&t.mode==='sound'){
+     leave();active='home';fit();AudioFx.sync();
+     if(panel==='settings')paintPanel();
+     if(t.from?.isConnected)t.from.focus({preventScroll:true});
+   }else returnHome();
+ }
+ function back(){if(!session?.child?.back())exit()}
+ return {current,read,pack,info,status,enter,leave,back,connect,choose,configure,damaged:()=>damaged,
+   restore:x=>{book=read(x);damaged=false},visibility:on=>session?.child?.visibility(on)};
+})();
+window.ClubBluffBridge=Bluff.connect;
+
+function bluffSettings(){
+ const x=Bluff.current();
+ const flag=(key,name)=>'<div class="setting"><b>'+name+'</b>'+button('bluffFlag:'+key,'<i></i>','switch'+(x[key]?' on':''),name,'aria-pressed="'+x[key]+'"')+'</div>';
+ const local='<div class="setcol pointsSettings"><h3>吹牛</h3>'+flag('style','干员牌风')+flag('tags','牌风标签')+flag('subtitles','台词字幕')+flag('simple','精简动效')+'</div>';
+ const shared='<div class="setcol pointsSettings"><h3>声音</h3>'+switcher('sound','游戏音效')+switcher('voice','干员语音')+flag('muted','吹牛静音')+
+   '<div class="setting"><b>语音音量 '+x.volume+'%</b>'+button('bluffSound','试听与调节','plain smallLink')+'</div></div>';
+ return pane('吹牛设置','SETTINGS','<div class="settingcols">'+local+shared+'</div><div class="panelfoot"><span>牌风下局生效。游戏音效和干员语音与其他游戏共用。</span>'+button('backpanel','完成','yellow')+'</div>','b21Settings');
+};
+'use strict';
+// Two cards from the opening practice example. The same emblem reappears on the lobby title.
+function bluffCover(){
+ const bubble='<svg class="bfQuestion" viewBox="0 0 100 100" aria-hidden="true">'+
+  '<defs><linearGradient id="bfMetal" x2=".35" y2="1"><stop stop-color="#fff9b6"/><stop offset=".48" stop-color="#fff144"/><stop offset="1" stop-color="#f9a512"/></linearGradient></defs>'+
+  '<path fill="#70331e" d="M4 22 20 6H83L97 21V67L80 83H57L30 98 31 83H19L4 68Z"/>'+
+  '<path fill="url(#bfMetal)" d="M3 18 19 3H83L97 18V64L80 79H55L29 94 31 79H18L3 65Z"/>'+
+  '<path fill="#182835" d="M8 20 21 8H81L92 20V62L78 74H53L35 85 36 74H20L8 62Z"/>'+
+  '<path fill="url(#bfMetal)" transform="skewX(-7) translate(5 0)" d="M31 32C31 12 70 9 69 31C69 43 54 44 54 51H43C43 38 57 38 57 31C57 24 43 24 43 32ZM43 56H54V66H43Z"/>'+
+  '</svg>';
+ return '<span class="bfFan" aria-hidden="true">'+card(16,92)+card(27,92)+bubble+'</span>';
+}
+const bluffSeats=['我方','下家','对家','上家'];
+const bluffDifficulty=['优先检查手牌与报点的矛盾','记住翻过的牌和过牌顺序','根据已知的牌面和各家习惯权衡风险'];
+function drawBluffHome(){
+ const data=Bluff.current(),id=data.lineup[0],status=Bluff.status(),live=status==='可继续';
+ const group=lvName.map((name,i)=>button('bluffLevel:'+i,name,'levelkey'+(data.level===i?' on':''),name+'，'+bluffDifficulty[i],
+   'title="'+bluffDifficulty[i]+'" aria-pressed="'+(data.level===i)+'"')).join('');
+ const levels='<div class="tinyline" role="group" aria-label="'+(live?'下局':'电脑')+'难度"><span>'+icon('auto')+(live?'下局难度':'电脑难度')+'</span>'+group+'</div>';
+ const title=live?'继续对局':'开始对局';
+ const last=live?button('bluff:start',icon('refresh')+'新局','paper bfOther','新开吹牛对局'):
+   status?button('bluff:resume',icon('history')+'上局','paper bfOther','查看上局结算'):'';
+ const detail=live&&data.run?'<small>'+esc(roleName(data.run.crew[0]))+' · '+lvName[data.run.level]+'</small>':'';
+ const start=button('start','<span>'+title+'</span>'+detail+icon('go'),'yellow start');
+ const voice=svg(pen('M3 9v6m4.5-10v14M12 2v20m4.5-16v12M21 9v6'));
+ scene.className='home dualHome pointsHome bluffHome';
+ scene.innerHTML=art(id)+lobbyHeader()+'<main class="homecopy">'+lobbyTabs()+
+  '<div class="wordmark"><div class="logoink">吹牛</div>'+bluffCover()+'</div>'+
+  '<div class="underlogo"><b>四人对局</b><span>BLUFF</span><em></em></div>'+
+  '<div class="homestart">'+start+levels+'</div>'+
+  '<div class="homelinks'+(last?' resuming':'')+'">'+QuickPick.launcher()+
+   button('bluff:stats',icon('stats')+'战绩','paper','吹牛战绩')+last+'</div>'+
+  '<div class="bfTools">'+button('bluff:practice',icon('cards')+'牌例练习')+button('bluff:sound',voice+'演出试听')+'</div></main>'+
+  '<div class="hero-foot"><div class="playercard">'+QuickPick.current(id,live)+'</div>'+QuickPick.strip(id,data.recent)+'</div>';
+}
+function bluffHomeAction(a,arg){
+ switch(a){
+  case 'start':Bluff.enter(Bluff.status()==='可继续'?'resume':'start');break;
+  case 'bluff':if(['practice','stats','sound','start','resume'].includes(arg))Bluff.enter(arg);break;
+  case 'bluffLevel':{
+   const i=Number(arg);
+   if(Number.isInteger(i)&&i>=0&&i<3&&i!==Bluff.current().level){
+    Bluff.configure({level:i});
+    if(Bluff.status()==='可继续')toast('下局使用'+lvName[i]+'难度');
+   }
+   break;
+  }
+  case 'pick':Bluff.choose(0,+arg);break;
+  case 'quickpick':QuickPick.browse();break;
+  case 'dossier':QuickPick.file(Bluff.current().lineup[0]);break;
+  case 'opponents':QuickPick.setup();break;
+  case 'help':Bluff.enter('rules');break;
+  default:return false;
+ }
+ return true;
+}
+
+
+// These tendencies correspond to the strategy flags in bluff/bot.js. They apply to computer seats only.
+const bluffHabits={
+ '进攻':['争取先手，小牌堆也愿意跟。','同点牌多时，喜欢先打出一组。','没拿到目标点数，也可能跟一手。','愿意主动查牌，争取下轮先出。','末手轮到自己时，往往会早些质疑。'],
+ '豪放':['出手大方，喜欢一次甩掉好几张。','有整组真牌，也可能夹一张散牌。','牌堆小时，可能一口气扣两三张。','多张报牌和报点过多都会引起怀疑。','同点的余牌能打完时，会全部跟出。'],
+ '控场':['留住同点牌，注意快出完的人。','同点牌有三张以上，可能留一张。','对手一次报多张时，可能先过一手。','有人只剩一两张时，查牌更积极。','即使后面还有人，也愿意出手拦截。'],
+ '协作':['关注下家余牌，留意谁还能拦截。','通常先打数量较多的一组。','下家快出完时，常用一张真牌跟住。','后面还有人能查时，常先让一手。','最后一个回应末手时，一定会质疑。'],
+ '均衡':['真报和试探交替，留一组牌收尾。','快出完时，可能先报掉散牌。','查牌不多时，可能先跟一张散牌。','结合张数和公开翻牌决定是否查牌。','桌上查得严时，更常跟一张真牌。'],
+ '战术':['提前安排收尾，尽量清掉散牌。','手里还有对子时，常先处理散牌。','牌堆小、查牌少时，可能先出散牌。','会权衡整堆收回的代价。','尽量把一组同点牌留作最后一手。'],
+ '防守':['看重收牌代价，大牌堆少冒险。','能用同点牌领牌时，较少夹假。','没有合适的真牌时，更愿意过牌。','越是大牌堆，越少主动查牌。','还有其他人能查时，倾向先放行。'],
+ '奇袭':['记住下家的反应，交替使用真假牌。','下家常放行时，可能故意报错点数。','机会合适，会把真牌留到后面。','留意对手被抓情况，寻找查牌时机。','下家常查牌时，可能故意重复真报。']
+};
+function bluffTraits(type){
+ return ['领牌','跟牌','质疑','收尾'].map((label,i)=>[label,bluffHabits[type][i+1]]);
 };
 /* Only local audio supplied by the player. Files stay inside the picker / memory.
  * The same filename rules are shared with the optional desktop packer. */
@@ -6167,22 +6696,25 @@ const QuickPick=(()=>{
  const mark=()=>'<i class="quickMark">'+icon('check')+'</i>';
  const owns=name=>['opponents','quickpick','dossier'].includes(name);
  const bj=()=>currentGameId==='21';
+ const bluff=()=>currentGameId==='bluff';
+ const three=()=>mj.mode||bluff();
+ const seatTitle=n=>bluff()?bluffSeats[n]:rosterSeatName(n);
  const nextLabel=()=>bj()?'下轮':mj.mode?'新桌':'下局';
- const currentGame=()=>bj()?!!Blackjack.current().random&&!BlackjackBook.complete(Blackjack.current()):mj.mode?!!mj.table:!!g&&g.stage!=='end';
- const selected=()=>bj()?Blackjack.current().lineup:rosterLineup();
- const persistent=()=>mj.mode?mj.keepOpponents:keepOpponents;
- const played=()=>mj.mode?mj.last:(g&&g.stage==='end'&&!g.practice?g:stats.history[0])?.seats;
- const groups=()=>[Seats.all,Seats.all.filter(id=>favorites.has(id)),bj()?
+ const currentGame=()=>bluff()?Bluff.status()==='可继续':bj()?!!Blackjack.current().random&&!BlackjackBook.complete(Blackjack.current()):mj.mode?!!mj.table:!!g&&g.stage!=='end';
+ const selected=()=>bluff()?Bluff.current().lineup:bj()?Blackjack.current().lineup:rosterLineup();
+ const persistent=()=>bluff()?Bluff.current().keepOpponents:mj.mode?mj.keepOpponents:keepOpponents;
+ const played=()=>bluff()?Bluff.current().last:mj.mode?mj.last:(g&&g.stage==='end'&&!g.practice?g:stats.history[0])?.seats;
+ const groups=()=>[Seats.all,Seats.all.filter(id=>favorites.has(id)),bluff()?Bluff.current().played:bj()?
    (panelArg?.seat?Blackjack.current().dealers:Blackjack.current().played):mj.mode?mj.playedIds:playedIds];
- const styles=()=>['全部牌风',...MJStyle.families];
+ const styles=()=>['全部牌风',...(bluff()?Object.keys(bluffHabits):MJStyle.families)];
  const sublist=(index,job,family=0)=>groups()[index].filter(id=>(!job||roles[id].job===jobs[job])&&
-   (!mj.mode||!family||MJStyle.get(id).type===MJStyle.families[family-1]));
+   (!three()||!family||(bluff()?PlayStyle:MJStyle).get(id).type===styles()[family]));
  function badgeFor(id,cls='mjFamily'){
    const s=MJStyle.get(id);
    return '<i class="'+cls+'" style="--family:'+s.color+'">'+s.type+'</i>';
  }
  const filePool=d=>d.atTable?mj.last.slice(1):sublist(d.group,d.job,d.family);
- const describe=(p,id)=>rosterSeatName(p)+(id===null?'随机':'，'+roleName(id));
+ const describe=(p,id)=>seatTitle(p)+(id===null?'随机':'，'+roleName(id));
  const photo=(id,size,cx,cy)=>{
    const pic=portraits[id]&&portraits[id].pic;
    return pic?'<img class="chosenPhoto" src="'+esc(pic)+'" alt="">':
@@ -6203,15 +6735,15 @@ const QuickPick=(()=>{
      'picked nameFile','查看'+roleName(id)+'的干员档案','aria-haspopup="dialog"');
  }
  function launcher(){
-   const bots=rosterLineup().slice(1),manual=bots.filter(i=>i!==null).length;
-   const assigned=manual===3?'三家':manual===2?'两家':mj.mode?rosterSeatName(1+bots.findIndex(i=>i!==null)):bots[0]===null?'右侧':'左侧';
-   const status=manual?assigned+(persistent()?'常驻':mj.mode?'仅一桌':'仅下局'):mj.mode?'三家随机':'两家随机';
+   const bots=selected().slice(1),manual=bots.filter(i=>i!==null).length;
+   const assigned=manual===3?'三家':manual===2?'两家':three()?seatTitle(1+bots.findIndex(i=>i!==null)):bots[0]===null?'右侧':'左侧';
+   const status=manual?assigned+(persistent()?'常驻':mj.mode?'仅一桌':'仅下局'):three()?'三家随机':'两家随机';
    const pair=manual?'<span class="miniPair">'+bots.map(i=>i===null?'<i>'+shuffleIcon+'</i>':portrait(i)).join('')+'</span>':icon('people');
    const hint=['对家设置',...bots.map((id,i)=>describe(i+1,id)),persistent()?'持续指定，直到更改':mj.mode?'只指定下一桌':'只指定下一局'].join('，');
    return button('opponents',pair+'<span><b>对家设置</b><small>'+status+'</small></span>'+icon('chev'),
      'paper seatLaunch',hint,'aria-haspopup="dialog" title="'+esc(hint)+'"');
  }
- function setup(){open('opponents',{ids:rosterLineup().slice(),keep:persistent()})}
+ function setup(){open('opponents',{ids:selected().slice(),keep:persistent()})}
  function browse(seat=0){
    const source=seat?(bj()?{ids:selected().slice()}:panelArg):null;
    open('quickpick',{seat,inspect:false,job:0,family:0,menu:false,source});
@@ -6232,8 +6764,8 @@ const QuickPick=(()=>{
    const id=panelArg.ids[p],random=id===null;
    const art=random?'<div class="unknown">'+shuffleIcon+'</div>':
      '<div class="seatPortrait" style="'+tint(id)+'">'+photo(id,218,50,39)+'</div>';
-   const info=random?'<b>随机</b>'+(mj.mode?'':'<small>开局时抽取</small>'):'<b>'+esc(roleName(id))+'</b>'+(mj.mode?badgeFor(id):Personality.family(id));
-   return button('chair:'+p,'<span class="who"><i></i>'+rosterSeatName(p)+'</span>'+art+'<span class="seatNote">'+info+icon('chev')+'</span>',
+   const info=random?'<b>随机</b>'+(three()?'':'<small>开局时抽取</small>'):'<b>'+esc(roleName(id))+'</b>'+(mj.mode?badgeFor(id):Personality.family(id));
+   return button('chair:'+p,'<span class="who"><i></i>'+seatTitle(p)+'</span>'+art+'<span class="seatNote">'+info+icon('chev')+'</span>',
      'opCard'+(random?' random':''),'选择'+describe(p,id));
  }
  function scope(keep){
@@ -6243,76 +6775,76 @@ const QuickPick=(()=>{
  }
  function setupPanel(){
    const [me,...bots]=panelArg.ids,random=bots.every(id=>id===null),unit=mj.mode?'桌':'局';
-   const hint=me!==rosterLineup()[0]?'保存后我方也将换成'+esc(roleName(me)):
+   const hint=me!==selected()[0]?'保存后我方也将换成'+esc(roleName(me)):
      currentGame()?(mj.mode?'新开一桌时生效，本桌阵容不变':'只影响下局，当前牌局不变'):
      random?'未指定的座位每'+unit+'随机':panelArg.keep?'只固定已指定的座位，随机位每'+unit+'重抽':'下一'+unit+'发牌后恢复随机';
-   const detail=mj.mode?lvName[mj.level]+'　·　新桌牌风'+(mj.personal?'开启':'关闭'):modeName(prefs.mode)+'　'+levelText(prefs.level);
-   const swap=mj.mode?button('swap',icon('refresh')+'轮换座位','','轮换三家座位',random?'disabled':''):
+   const detail=bluff()?lvName[Bluff.current().level]+'　·　下局牌风'+(Bluff.current().style?'开启':'关闭'):mj.mode?lvName[mj.level]+'　·　新桌牌风'+(mj.personal?'开启':'关闭'):modeName(prefs.mode)+'　'+levelText(prefs.level);
+   const swap=three()?button('swap',icon('refresh')+'轮换座位','','轮换三家座位',random?'disabled':''):
      button('swap',icon('swap'),'swapSeats','交换左右座位',random?'disabled':'');
-   return box('quickBoard setupPanel'+(mj.mode?' threeOpponents':''),header(currentGame()?nextLabel()+'对家':'对家设置','OPPONENTS')+
+   return box('quickBoard setupPanel'+(three()?' threeOpponents':'')+(bluff()?' bluffSetup':''),header(currentGame()?nextLabel()+'对家':'对家设置','OPPONENTS')+
      '<div class="myrow">'+portrait(me)+'<small>我方</small><b>'+esc(roleName(me))+'</b><span>'+detail+'</span></div>'+
-     '<div class="seatDuo">'+bots.map((_,i)=>opponent(i+1)).join('')+(mj.mode?'':swap)+'</div>'+
-     '<div class="seatActions">'+button('recall',icon('history')+'上'+unit+'阵容','',mj.mode?'恢复上桌四人阵容':'恢复上局三人阵容',Seats.valid(played(),panelArg.ids.length)?'':'disabled')+
-     (mj.mode?swap:'')+button('clearopp',shuffleIcon+(mj.mode?'三家随机':'两家随机'),'',mj.mode?'将三个座位都改为随机':'将两个座位都改为随机')+'</div>'+
+     '<div class="seatDuo">'+bots.map((_,i)=>opponent(i+1)).join('')+(three()?'':swap)+'</div>'+
+     '<div class="seatActions">'+button('recall',icon('history')+'上'+unit+'阵容','',mj.mode?'恢复上桌四人阵容':bluff()?'恢复上局四人阵容':'恢复上局三人阵容',Seats.valid(played(),panelArg.ids.length)?'':'disabled')+
+     (three()?swap:'')+button('clearopp',shuffleIcon+(three()?'三家随机':'两家随机'),'',three()?'将三个座位都改为随机':'将两个座位都改为随机')+'</div>'+
      '<div class="seatScope" role="radiogroup" aria-label="指定对家的生效范围">'+scope(false)+scope(true)+'</div>'+
      '<footer class="setupFoot"><span>'+hint+'</span>'+button('saveopp',icon('check')+'保存','yellow')+'</footer>');
  }
  function tile(id){
    const {seat,source}=panelArg,used=seat?Seats.member(source.ids,id):-1,locked=used>=0&&used!==seat;
    const on=seat?source.ids[seat]===id:selected()[0]===id,star=favorites.has(id),name=roleName(id);
-   const badge=locked?'<i class="taken">'+(mj.mode?rosterSeatName(used):['我方','左侧','右侧'][used])+'</i>':on?mark():star?'<i class="quickStar">'+icon('star')+'</i>':'';
+   const badge=locked?'<i class="taken">'+(three()?seatTitle(used):['我方','左侧','右侧'][used])+'</i>':on?mark():star?'<i class="quickStar">'+icon('star')+'</i>':'';
    return button('quickchoose:'+id,portrait(id)+'<b'+(name.length>4?' class="long"':'')+'>'+esc(name)+'</b>'+badge+(bj()?'':mj.mode?badgeFor(id,'mjStyleTile'):Personality.tile(id)),
      'quickTile'+(on?' chosen':'')+(locked?' reserved':''),name+'，'+(bj()?roles[id].job:(mj.mode?MJStyle:PlayStyle).get(id).type+'型')+
-       (locked?'，'+rosterSeatName(used)+'已选':on?'，已选中':'')+(star?'，已收藏':''),
+       (locked?'，'+seatTitle(used)+'已选':on?'，已选中':'')+(star?'，已收藏':''),
      'title="'+esc(name)+'" aria-pressed="'+on+'"'+(locked&&!panelArg.inspect?' disabled':''));
  }
  function empty(){
    const filtered=!!(panelArg.job||panelArg.family),label=filtered?'当前筛选没有干员':tab===1?'还没有收藏干员':'还没有出战记录';
-   const note=filtered?(mj.mode?'换个职业或牌风试试':'试试其他职业'):tab===1?'在干员档案中点亮星标即可收藏':'正式开局后，这里会显示最近出战的干员';
+   const note=filtered?(three()?'换个职业或牌风试试':'试试其他职业'):tab===1?'在干员档案中点亮星标即可收藏':'正式开局后，这里会显示最近出战的干员';
    return '<div class="quickEmpty">'+icon(filtered?'people':tab===1?'star':'history')+'<b>'+label+'</b><span>'+note+'</span>'+button('quickall','查看全部','dark')+'</div>';
  }
  function drawer(){
    const {seat,inspect,job,family=0,menu}=panelArg,lists=groups();
-   const title=bj()&&seat?'选择庄家':seat?'指定'+rosterSeatName(seat):inspect?'干员名册':'我方干员';
-   const randomLabel=bj()?'随机庄家':mj.mode?'随机':'设为随机';
+   const title=bj()&&seat?'选择庄家':seat?'指定'+seatTitle(seat):inspect?'干员名册':'我方干员';
+   const randomLabel=bj()?'随机庄家':three()?'随机':'设为随机';
    const modes=(seat?button('random',shuffleIcon+randomLabel,'oneRandom',bj()?randomLabel:'设为随机',
      bj()?'aria-pressed="'+(sourceHouse()===null)+'"':''):'')+
-     (seat&&!mj.mode?'':'<div class="viewToggle" role="group" aria-label="点选头像的操作">'+
+     (seat&&!three()?'':'<div class="viewToggle" role="group" aria-label="点选头像的操作">'+
      button('choosemode',seat?'选对家':currentGame()?'选'+nextLabel():'选出战',inspect?'':'active','','aria-pressed="'+!inspect+'"')+
      button('filemode','查档案',inspect?'active':'','','aria-pressed="'+inspect+'"')+'</div>');
    const nav=lists.map((items,i)=>button('quicktab:'+i,['全部',icon('star')+'收藏','最近出战'][i]+'<b>'+items.length+'</b>',
      tab===i?'current':'','','aria-pressed="'+(tab===i)+'" aria-controls="scrollbody"')).join('');
    function sourceHouse(){return panelArg.source.ids[1]}
    const desc=bj()&&seat?(currentGame()?'本轮结束后，下轮生效':sourceHouse()===null?'每轮开局随机，轮内不变':'当前庄家　<strong>'+esc(roleName(sourceHouse()))+'</strong>'):
-     mj.mode&&inspect?'点头像查看麻将档案':seat?'只更换'+rosterSeatName(seat):inspect?'点头像查看档案，不更换出战干员':(currentGame()?nextLabel():'当前')+'出战　<strong>'+esc(roleName(selected()[0]))+'</strong>';
+     bluff()&&inspect?'点头像查看吹牛档案':mj.mode&&inspect?'点头像查看麻将档案':seat?'只更换'+seatTitle(seat):inspect?'点头像查看档案，不更换出战干员':(currentGame()?nextLabel():'当前')+'出战　<strong>'+esc(roleName(selected()[0]))+'</strong>';
    const byStyle=menu==='family',index=byStyle?family:job,items=byStyle?styles():jobs;
    const options=menu?'<div class="jobList'+(byStyle?' familyList':'')+'" role="group" aria-label="'+(byStyle?'牌风':'职业')+'筛选">'+
      items.map((n,i)=>button((byStyle?'family:':'job:')+i,n+(i===index?icon('check'):''),
        index===i?'active':'','','aria-pressed="'+(index===i)+'"')).join('')+'</div>':'';
    const filtered=sublist(tab,job,family);
    const extra=bj()&&!seat?button('b21natural',icon('play')+'特效预览','b21Preview','特效预览'):
-     mj.mode?button('familyfilter',filterIcon()+styles()[family],'filterBtn','筛选牌风，'+styles()[family],'aria-expanded="'+byStyle+'"'):'';
-   return box('quickBoard rolePanel'+(bj()?' b21Roster':mj.mode?' mjRosterPanel':''),header(title,'',!!seat&&!bj(),modes)+'<nav class="quickTabs" aria-label="干员范围">'+nav+'</nav>'+
+     three()?button('familyfilter',filterIcon()+styles()[family],'filterBtn','筛选牌风，'+styles()[family],'aria-expanded="'+byStyle+'"'):'';
+   return box('quickBoard rolePanel'+(bj()?' b21Roster':bluff()?' bluffRoster':mj.mode?' mjRosterPanel':''),header(title,'',!!seat&&!bj(),modes)+'<nav class="quickTabs" aria-label="干员范围">'+nav+'</nav>'+
      '<div class="scrollbody quickGrid" id="scrollbody">'+(filtered.length?filtered.map(tile).join(''):empty())+'</div>'+
      '<footer class="quickFoot"><i></i><span>'+desc+'</span>'+extra+button('jobfilter',filterIcon()+jobs[job],'filterBtn','','aria-expanded="'+(menu==='job')+'"')+'</footer>'+options);
  }
  function dossier(){
    const {id,seat,source,atTable}=panelArg,r=roles[id],s=bj()?null:(mj.mode?MJStyle:PlayStyle).get(id),star=favorites.has(id),pool=filePool(panelArg);
-   const desc=bj()?['天然','加倍','胜利','双天然'].map((k,i)=>[k,BlackjackBook.profile[id][i]]):
+   const desc=bluff()?bluffTraits(s.type):bj()?['天然','加倍','胜利','双天然'].map((k,i)=>[k,BlackjackBook.profile[id][i]]):
      mj.mode?['舍牌','吃碰','开杠','收尾'].map((k,i)=>[k,s.detail[i]]):
      [['夺权',s.bidding],['拆牌',s.split],['用炸',s.bombing],['配合',s.team]];
    const navOff=pool.includes(id)&&pool.length<2?'disabled':'';
-   const heading=bj()?'<b>对弈台词</b>':mj.mode?'<b>麻将牌风</b>'+badgeFor(id)+'<em>'+esc(s.habit)+'</em>':'<b>性格详细</b>'+Personality.family(id);
-   const show=bj()?button('b21natural',icon('play')+'特效预览','b21Preview'):mj.mode?button('mahjongshow',icon('play')+'麻将演出','mjShowBtn'):button('cutpreview:'+id,icon('play')+'特效预览');
+   const heading=bluff()?'<b>吹牛牌风</b>'+Personality.family(id):bj()?'<b>对弈台词</b>':mj.mode?'<b>麻将牌风</b>'+badgeFor(id)+'<em>'+esc(s.habit)+'</em>':'<b>性格详细</b>'+Personality.family(id);
+   const show=bluff()?button('bluffVoice',icon('play')+'演出试听'):bj()?button('b21natural',icon('play')+'特效预览','b21Preview'):mj.mode?button('mahjongshow',icon('play')+'麻将演出','mjShowBtn'):button('cutpreview:'+id,icon('play')+'特效预览');
    const taken=seat?Seats.member(source.ids,id):-1,locked=taken>=0&&taken!==seat;
    const chosen=seat?source.ids[seat]===id:selected()[0]===id;
-   const use=locked?rosterSeatName(taken)+'已选':chosen?'已选中':seat?'设为'+rosterSeatName(seat):currentGame()?'设为'+nextLabel()+'干员':'设为出战';
-   const label=atTable?rosterSeatName(mj.last.indexOf(id))+'档案':'干员档案';
+   const use=locked?seatTitle(taken)+'已选':chosen?'已选中':seat?'设为'+seatTitle(seat):currentGame()?'设为'+nextLabel()+'干员':'设为出战';
+   const label=atTable?seatTitle(mj.last.indexOf(id))+'档案':'干员档案';
    return box('detailPane'+(mj.mode?' mjDossier':''),header(label,'OPERATOR FILE',true)+
      '<div class="detailMid"><div class="fileArt" style="'+tint(id)+'">'+photo(id,250,49,34)+
      '<div class="fileName"><small>'+esc(r.code)+'</small><h2>'+esc(roleName(id))+'</h2><span>'+r.job+'　/　'+r.type+'</span></div>'+
      button('favorite:'+id,icon('star'),star?'fav chosen':'fav',star?'取消收藏':'收藏干员','aria-pressed="'+star+'"')+'</div>'+
-     '<div class="intel"><div class="summaryStyle">'+heading+'</div><p>'+(bj()?'原声选段　·　二十一点':esc(s.trait))+'</p>'+
+     '<div class="intel"><div class="summaryStyle">'+heading+'</div><p>'+(bluff()?esc(bluffHabits[s.type][0]):bj()?'原声选段　·　二十一点':esc(s.trait))+'</p>'+
      '<div class="traits">'+desc.map(([k,v])=>'<div><b>'+k+'</b><span>'+esc(v)+'</span></div>').join('')+'</div>'+
      '<div class="fileTools">'+button('viewart:'+id,icon('picture')+'立绘')+show+
      button('personal:'+id,icon('edit')+'自定义')+'</div></div></div>'+
@@ -6335,7 +6867,8 @@ const QuickPick=(()=>{
  }
  function apply(id){
    dismiss();
-   if(bj())Blackjack.choose(0,id);
+   if(bluff())Bluff.choose(0,id);
+   else if(bj())Blackjack.choose(0,id);
    else if(id!==rosterLineup()[0])changeMe(id);
    focus(scene.querySelector('.quickBrowse'));
  }
@@ -6348,6 +6881,10 @@ const QuickPick=(()=>{
     case 'clearopp':d.ids.fill(null,1);break;
     case 'recall':if(Seats.valid(played(),d.ids.length))d.ids=played().slice();break;
     case 'saveopp':
+      if(bluff()){
+        dismiss();Bluff.configure({lineup:Seats.clean(d.ids,4),keepOpponents:d.keep});
+        focus(scene.querySelector('.seatLaunch'));return;
+      }
       if(mj.mode){
         mj.lineup=Seats.clean(d.ids,4);mj.keepOpponents=d.keep;
         mj.recent=Seats.quick(mj.lineup[0],mj.recent);
@@ -6377,6 +6914,7 @@ const QuickPick=(()=>{
       if(favorites.has(id))favorites.delete(id);else favorites.add(id);
       save();redraw('favorite:'+id);return;
     case 'viewart':case 'personal':open(a,id);return;
+    case 'bluffVoice':if(bluff())Bluff.enter('sound',id);return;
     case 'cutpreview':if(!mj.mode)CutIn.openDemo(id);return;
     case 'mahjongshow':if(mj.mode)open('mjpreview',{id,kind:'win',muted:false});return;
     case 'fileuse':
@@ -6393,17 +6931,17 @@ const QuickPick=(()=>{
    if(panel==='opponents')return setupAction(a,arg);
    if(panel==='dossier')return fileAction(a);
    const d=panelArg,i=Number(arg);
-   if(a==='jobfilter'||(mj.mode&&a==='familyfilter')){
+   if(a==='jobfilter'||(three()&&a==='familyfilter')){
      const key=a==='jobfilter'?'job':'family';
      d.menu=d.menu===key?false:key;redraw(d.menu?key+':'+d[key]:a,true);return;
    }
-   if((a==='job'||(mj.mode&&a==='family'))&&d.menu===a&&(a==='job'?jobs:styles())[i]){
+   if((a==='job'||(three()&&a==='family'))&&d.menu===a&&(a==='job'?jobs:styles())[i]){
      d[a]=i;d.menu=false;redraw(a+'filter');return;
    }
    if(d.menu){closeFilter();return}
    if(a==='quickall'){tab=d.job=d.family=0;paintPanel();return}
    if(a==='quicktab'&&[0,1,2].includes(i)){if(i!==tab){tab=i;paintPanel()}return}
-   if((a==='choosemode'||a==='filemode')&&(!d.seat||mj.mode)){d.inspect=a==='filemode';redraw(a,true);return}
+   if((a==='choosemode'||a==='filemode')&&(!d.seat||three())){d.inspect=a==='filemode';redraw(a,true);return}
    if(bj()&&d.seat&&(a==='random'||a==='quickchoose'&&sublist(tab,d.job).includes(i))){
      if(a!=='random'&&Seats.same(i,selected()[0]))return;
      dismiss();Blackjack.choose(1,a==='random'?null:i);
@@ -6418,7 +6956,7 @@ const QuickPick=(()=>{
    }else apply(i);
  }
  function keys(e){
-   if(!owns(panel)||active==='blackjack')return;
+   if(!owns(panel)||active==='blackjack'||active==='bluff')return;
    if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)backPanel();return}
    if(panel==='opponents'&&e.target.closest('.scopeChoice')&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
      e.preventDefault();setupAction('scope',panelArg.keep?'0':'1');return;
@@ -8530,6 +9068,7 @@ function settingsFooter(info){
  return '<div class="panelfoot"><div class="aidesc">'+info+'</div>'+button('websave',icon('save')+'存档','plain webEntry')+button('voices',icon('sound')+'语音库','plain openVoices')+button('backpanel','完成','yellow')+'</div>';
 }
 function settingsBody(){
+ if(currentGameId==='bluff')return bluffSettings();
  if(currentGameId==='21')return blackjackSettings();
  if(currentGameId==='24')return twentyFourSettings();
  if(mj.mode)return mahjongSettings();
@@ -8714,6 +9253,7 @@ function paintPanel(){
   case 'rights':html=ClubSite.terms();break;
   case 'websave':html=WebSave.body();break;
   case 'webrestore':html=WebSave.preview();break;
+  case 'bluffNew':html=question('吹牛 · 另开新局','这会替换尚未完成的吹牛牌局。未完成的牌局不计入战绩。','bluffConfirm','另开新局');break;
   case 'confirmNew':html=question('开始新局','开始新局将替换当前未完成的对局，原对局不计入战绩。','newnow','确认开局');break;
   case 'confirmPractice':html=question('同牌练习','这会替换尚未结束的对局。沿用原局手牌，使用当前'+lvName[prefs.level]+'难度，结果不计入战绩。','playrecord:'+panelArg,'开始练习');break;
   case 'cutpreview':html=CutIn.demoPage(panelArg);break;
@@ -8736,6 +9276,14 @@ function paintPanel(){
 }
 function panelAction(a,arg){
  if(a==='cacheclub'&&panel==='websave')return ClubSite.offline();
+ if(panel==='bluffNew'&&a==='bluffConfirm'){dismiss(false);return Bluff.enter('start',undefined,true)}
+ if(panel==='settings'&&currentGameId==='bluff'){
+   if(a==='bluffFlag'&&['style','tags','subtitles','simple','muted'].includes(arg)){
+     Bluff.configure({[arg]:!Bluff.current()[arg]});paintPanel();
+     panels.querySelector('[data-do="bluffFlag:'+arg+'"]')?.focus({preventScroll:true});return;
+   }
+   if(a==='bluffSound')return Bluff.enter('sound');
+ }
  if(a==='coachplan'||a==='coachprefs')return Advice.action(a,arg);
  if(a.startsWith('read')||['readprefs','readpickopts','coachprefs'].includes(panel)&&(a==='toggle'||a==='set'))return ReaderUI.action(a,arg);
  if(panel==='settings'&&currentGameId==='21'){
@@ -8780,7 +9328,7 @@ function panelAction(a,arg){
     panelArg=Personality.step(panelArg,a==='styleprev'?-1:1);paintPanel();return;
   case 'artprev':case 'artnext':
     panelArg=(panelArg+(a==='artprev'?-1:1)+roles.length)%roles.length;paintPanel();return;
-  case 'web21':case 'web24':case 'webmj':case 'webddz':case 'webboth':case 'webread':case 'webwrite':case 'webconfirm':return WebSave.action(a);
+  case 'webbluff':case 'web21':case 'web24':case 'webmj':case 'webddz':case 'webboth':case 'webread':case 'webwrite':case 'webconfirm':return WebSave.action(a);
   case 'say':say(+arg);return;
   case 'oldgame':open('oldgame',+arg);return;
   case 'fromrecord':
@@ -9701,7 +10249,7 @@ const WebSave=(()=>{
  }
  let writable=probe();
  const state=()=>({game:g,prefs,lineup,stats,aiRules,rosterVersion:Seats.VERSION,keepOpponents,recentIds,playedIds,favorites:Array.from(favorites),
-   currentGameId,dealer24,style24,points24:Game24.pack(),blackjack21:Blackjack.pack(),mahjong:{...mj,record:MJRecord.pack(mj.record),table:MJGame.pack(mj.table)}});
+   currentGameId,dealer24,style24,points24:Game24.pack(),blackjack21:Blackjack.pack(),bluff:Bluff.pack(),mahjong:{...mj,record:MJRecord.pack(mj.record),table:MJGame.pack(mj.table)}});
  const stamp=data=>VoicePack.crc(new TextEncoder().encode(JSON.stringify(data)));
  function store(force=false){
    try{
@@ -9820,9 +10368,11 @@ const WebSave=(()=>{
    check(!points24||mahjong);
    const blackjack21=x.blackjack21===undefined?undefined:BlackjackBook.read(x.blackjack21);
    check(!blackjack21||mahjong);
+   const bluff=x.bluff===undefined?undefined:Bluff.read(x.bluff);
+   check(!bluff||mahjong);
    return {created:doc.created,stats:profile,prefs:opts,game,playedIds:Seats.loadPlayed(x.playedIds,game,profile.history),
      lineup:x.lineup,keepOpponents:x.keepOpponents===true,recentIds:Seats.recent(x.lineup[0],x.recentIds),favorites:x.favorites,
-     currentGameId:selected,dealer24:dealer,style24:x.style24,points24,blackjack21,
+     currentGameId:selected,dealer24:dealer,style24:x.style24,points24,blackjack21,bluff,
      mahjong,legacyMedals:MJAchievements.legacy(x.mahjong),scope:mahjong?'webboth':'webddz'};
  }
  picker.addEventListener('change',async()=>{
@@ -9864,7 +10414,8 @@ const WebSave=(()=>{
      if(data.points24)Game24.restore(data.points24);
    }
    if((data.scope==='webboth'||data.scope==='web21')&&data.blackjack21)Blackjack.restore(data.blackjack21);
-   setCurrentGame(data.scope==='webboth'?data.currentGameId:data.scope==='web21'?'21':data.scope==='web24'?'24':data.scope==='webmj'?'mj':'ddz');
+   if((data.scope==='webboth'||data.scope==='webbluff')&&data.bluff)Bluff.restore(data.bluff);
+   setCurrentGame(data.scope==='webboth'?data.currentGameId:data.scope==='webbluff'?'bluff':data.scope==='web21'?'21':data.scope==='web24'?'24':data.scope==='webmj'?'mj':'ddz');
    castGridCache=null;store(true);AudioFx.sync();returnHome();
    toast(writable?(recovered?'已导入存档，补记 '+recovered+' 项麻将成就':'已导入存档，可从大厅继续'):'已载入临时进度，离开前请再次导出',3000);
  }
@@ -9889,32 +10440,34 @@ const WebSave=(()=>{
  function body(){
    const b=button('webread',icon('inbox')+'导入存档','plain')+button('webwrite',icon('backup')+'导出存档','yellow');
    return pane('本地存档','OFFLINE  /  '+CLUB_VERSION,'<div class="webSaveMain"><div class="webStatus'+(writable&&!external?'':' warn')+'"><i></i>'+label()+'</div>'+
-     info(stats,g)+'<p>'+mjInfo(mj)+'</p><p>'+pointsInfo(Game24.pack(),style24)+'</p><p>'+(Blackjack.pack()?Blackjack.info(Blackjack.pack()):'二十一点　尚未开桌。')+'</p><p>'+caution()+'导出包含各款游戏的进度、记录和设置。自选图片和录音留在原浏览器。</p>'+ClubSite.cacheRow()+'</div>'+
+     info(stats,g)+'<p>'+mjInfo(mj)+'</p><p>'+pointsInfo(Game24.pack(),style24)+'</p><p>'+(Blackjack.pack()?Blackjack.info(Blackjack.pack()):'二十一点　尚未开桌。')+'</p><p>'+(Bluff.pack()?Bluff.info(Bluff.pack()):'吹牛　尚未开桌。')+'</p><p>'+caution()+'导出包含各款游戏的进度、记录和设置。自选图片和录音留在原浏览器。</p>'+ClubSite.cacheRow()+'</div>'+
      '<div class="panelfoot"><small>仅在本机读写 · 可用 JSON 文件转移进度</small><div>'+b+'</div></div>','webSaveBox');
  }
  function preview(){
    if(!incoming)return body();
-   const {mahjong,scope,points24,blackjack21}=incoming;
+   const {mahjong,scope,points24,blackjack21,bluff}=incoming;
    const options=[['webboth','全部'],['webddz','仅斗地主'],['webmj','仅麻将']];
    if(points24)options.push(['web24','仅二十四点']);
    if(blackjack21)options.push(['web21','仅二十一点']);
+   if(bluff)options.push(['webbluff','仅吹牛']);
    const modes=mahjong?'<div class="setting"><b>导入范围</b><div class="choicegroup">'+
      options.map(([k,title])=>
        button(k,title,scope===k?'on':'',title,'aria-pressed="'+(scope===k)+'"')).join('')+'</div></div>':'';
    const note=!mahjong?'将替换斗地主进度、收藏和设置。':scope==='webboth'?
-     (blackjack21?'将替换文件中所含游戏的进度、记录、收藏和设置。':points24?'将替换三款游戏的进度、记录、收藏和设置。保留本机二十一点。':'将替换斗地主和麻将进度、收藏及设置。'+(incoming.dealer24===undefined?'':'同时恢复二十四点发牌干员偏好。')):scope==='web21'?
+     (bluff||blackjack21?'只替换文件中包含的进度、记录、收藏和设置。':points24?'将替换三款游戏的进度、记录、收藏和设置。保留本机二十一点。':'将替换斗地主和麻将进度、收藏及设置。'+(incoming.dealer24===undefined?'':'同时恢复二十四点发牌干员偏好。')):scope==='webbluff'?
+     '仅替换吹牛牌局、战绩、预选阵容和专属偏好。保留其他游戏、收藏和共用声音设置。':scope==='web21'?
      '仅替换二十一点牌局、座位、战绩、字幕和演出偏好，保留其他游戏、收藏和共用声音设置。':scope==='web24'?
      '仅替换二十四点本手、答题记录、发牌干员和专属设置，保留其他游戏、收藏和共用设置。':
      '仅替换'+(scope==='webddz'?'斗地主':'麻将')+'进度和专属设置，保留其他游戏、收藏和共用设置。';
    return pane('确认导入','RESTORE','<div class="webSaveMain"><div class="webStatus">存档时间　'+dateString(new Date(incoming.created))+'</div>'+
-     info(incoming.stats,incoming.game)+'<p>'+mjInfo(mahjong)+'</p><p>'+pointsInfo(points24,incoming.style24)+'</p><p>'+Blackjack.info(blackjack21)+'</p>'+modes+'<p>'+note+'</p></div>'+
+     info(incoming.stats,incoming.game)+'<p>'+mjInfo(mahjong)+'</p><p>'+pointsInfo(points24,incoming.style24)+'</p><p>'+Blackjack.info(blackjack21)+'</p><p>'+Bluff.info(bluff)+'</p>'+modes+'<p>'+note+'</p></div>'+
      '<div class="panelfoot">'+button('backpanel','取消','plain')+button('webwrite',icon('backup')+'先备份当前进度','dark')+button('webconfirm','确认导入','yellow')+'</div>','webSaveBox');
  }
  function action(a){
    if(a==='webwrite')download();
    else if(a==='webread'){picker.value='';picker.click()}
    else if(a==='webconfirm')restore();
-   else if(incoming?.mahjong&&panel==='webrestore'&&(['webboth','webddz','webmj'].includes(a)||a==='web24'&&incoming.points24||a==='web21'&&incoming.blackjack21)){
+   else if(incoming?.mahjong&&panel==='webrestore'&&(['webboth','webddz','webmj'].includes(a)||a==='web24'&&incoming.points24||a==='web21'&&incoming.blackjack21||a==='webbluff'&&incoming.bluff)){
      incoming.scope=a;paintPanel();
    }
  }
@@ -9923,6 +10476,7 @@ const WebSave=(()=>{
    return button('websave',icon('save')+'<span>存档</span>',cl,'本地存档，'+label());
  }
  function ready(){
+   if(Bluff.damaged())toast('吹牛存档未通过校验，其他游戏已正常读取',4000);
    if(Blackjack.damaged())toast('二十一点进度异常，其他游戏已正常读取',4000);
    if(typeof Game24!=='undefined'&&Game24.damaged())toast('二十四点部分存档异常，仅恢复已核对的记录',4000);
    if(!writable&&!seen){seen=true;toast('当前浏览器仅能临时游玩，离开前请导出存档',4100)}
@@ -9963,7 +10517,7 @@ const BrowserUI=(()=>{
  function measure(){
    bounds=$('webBounds').getBoundingClientRect();
    const sw=Math.max(1,bounds.width),sh=Math.max(1,bounds.height);
-   rotated=sh>sw&&active!=='points24'&&active!=='blackjack';
+   rotated=sh>sw&&active!=='points24'&&active!=='blackjack'&&active!=='bluff';
    doc.classList.toggle('sideways',rotated);
    frame.style.left=bounds.left+sw/2+'px';frame.style.top=bounds.top+sh/2+'px';
    return {w:rotated?sh:sw,h:rotated?sw:sh};
@@ -9995,7 +10549,7 @@ const BrowserUI=(()=>{
  }
  function action(e){
    if(e.defaultPrevented||e.isComposing||e.altKey||e.ctrlKey||e.metaKey)return;
-   if(active==='blackjack'){if(e.key==='Escape')goBack();return}
+   if(active==='blackjack'||active==='bluff'){if(e.key==='Escape')goBack();return}
    if(e.key==='Tab')usingKeys=true;
    if(e.repeat)return;
    if(e.target.matches('input,textarea,select,[contenteditable]')){
@@ -11471,7 +12025,7 @@ const ClubSite=(()=>{
    const digest=await crypto.subtle.digest('SHA-256',await res.clone().arrayBuffer());
    if(file!=='points-lines.js'){
      const hex=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
-     return file==='blackjack.html'?hex===SiteInfo.blackjack21:file.startsWith('r/'+hex.slice(0,20)+'.');
+     return file==='blackjack.html'?hex===SiteInfo.blackjack21:file==='bluff.html'?hex===SiteInfo.bluff:file.startsWith('r/'+hex.slice(0,20)+'.');
    }
    return 'sha256-'+btoa(String.fromCharCode(...new Uint8Array(digest)))===SiteInfo.points24.integrity;
  }
@@ -11485,7 +12039,7 @@ const ClubSite=(()=>{
      let n=0,done=0;
      const saveFile=async file=>{
        const url=assetLink(file),lines=file==='points-lines.js';
-       const check=lines||file==='blackjack.html'||file.startsWith('r/');
+       const check=lines||file==='blackjack.html'||file==='bluff.html'||file.startsWith('r/');
        let res=await bucket.match(url);
        if(check&&res&&!await validBank(res,file)){
          await bucket.delete(url);

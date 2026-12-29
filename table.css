@@ -1405,6 +1405,19 @@ img{pointer-events:none;-webkit-user-drag:none}
 #panels .rolePanel .quickFoot{padding-right:17px}
 #panels .quickBoard .quickTabs button:focus:not(:focus-visible){outline:0}
 @media(prefers-reduced-motion:no-preference){.quickBoard.entering,.detailPane.entering{animation:quickReveal .16s ease-out}}
+
+/* Bluff seats follow clockwise play order. Keep the identity badge separate from the style tab. */
+.bluffSetup .seatNote .styleFamily{position:absolute;bottom:42px;left:10px}
+.bluffSetup .seatNote{padding-top:56px}
+.bluffSetup .seatNote>b{letter-spacing:0}
+.bluffRoster .quickFoot .filterBtn{min-width:108px}
+.bluffRoster .filterBtn+.filterBtn{margin-left:8px}
+.bluffRoster .familyList{right:133px}
+.bluffRoster .viewToggle button{min-height:40px}
+.bluffRoster .oneRandom{padding:0 10px;gap:4px;min-height:40px}
+.bluffRoster .oneRandom+.viewToggle{margin-left:12px}
+.bluffRoster .quickTile:enabled.reserved{cursor:pointer}
+.bluffRoster .quickFoot span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;padding-right:5px}
 /* Keep phones clear of the cutout and gesture strip in both orientations. */
 #webBounds{position:fixed;top:env(safe-area-inset-top,0px);right:env(safe-area-inset-right,0px);bottom:env(safe-area-inset-bottom,0px);left:env(safe-area-inset-left,0px);pointer-events:none;visibility:hidden}
 html,body{position:fixed;inset:0}
@@ -1423,21 +1436,24 @@ body:not(.playable) #frame{visibility:hidden}
 .tight .gamehead [data-do="rules"]{padding:0 10px}
 .tight .gamehead [data-do="rules"] .ico{display:none}
 .webSaveBox{width:822px}
-.webSaveMain{padding:18px 30px;overflow-y:auto;touch-action:pan-y}
+.webSaveMain{padding:13px 26px;overflow-y:auto;touch-action:pan-y}
 .webSaveMain>p{touch-action:pan-y}
 .webSaveBox .setting{margin:5px 0 9px}
-.webSaveBox .choicegroup button{height:44px;min-width:118px}
+.webSaveBox .choicegroup{gap:4px}.webSaveBox .choicegroup button{height:42px;min-width:83px;padding-inline:10px;font-size:17px}
+.webSaveBox .choicegroup{flex-wrap:wrap;justify-content:flex-end}
+.webSaveBox .webSaveMain .setting{min-height:49px}
+.webSaveBox .webSaveMain p{line-height:1.38}
 .webStatus{font-size:18px;font-weight:740;display:flex;align-items:center;gap:12px;letter-spacing:1px}
 .webStatus i{width:11px;height:11px;background:#15916e;display:inline-block;transform:skew(-15deg)}
 .webStatus.warn i{background:#ee682f}
-.webStats{background:#1e2832;color:#fff;display:grid;grid-template-columns:1fr 1.3fr 1fr 1.06fr;gap:10px;margin:17px 0 20px;padding:19px 16px;border-left:6px solid var(--yellow)}
+.webStats{background:#1e2832;color:#fff;display:grid;grid-template-columns:1fr 1.3fr 1fr 1.06fr;gap:10px;margin:10px 0 11px;padding:10px 16px;border-left:6px solid var(--yellow)}
 .webStats>div{padding-left:12px}
 .webStats>div+div{border-left:1px solid #46515b;padding-left:24px}
 .webStats small{color:#ced7de;display:block;font-size:16px;font-weight:560}
 .webStats b{display:block;margin-top:5px;font-size:24px;letter-spacing:.02em}
 .webStats>div:first-child b{color:var(--yellow)}
 .webSaveMain p{font-size:17px;font-weight:600;line-height:1.55;color:#374653}
-.webSaveMain p+p{margin-top:8px;font-size:17px;color:#53616c}
+.webSaveMain p+p{margin-top:4px;font-size:17px;color:#53616c}
 .webSaveBox .panelfoot>div{display:flex;gap:12px}
 .webSaveBox .panelfoot .ico{margin:0 9px 0 0}
 .prefsbox .panelfoot .webEntry{min-width:98px;font-size:18px;padding:0 12px}
@@ -2643,6 +2659,65 @@ body:not(.playable) #frame{visibility:hidden}
 .b21boot strong{font-size:clamp(27px,4vw,46px)}
 .b21boot span{font-size:16px;margin:14px auto 22px}
 .b21boot button{min-height:45px;padding:0 20px;color:#162426;background:#ffeb31;margin:auto;font-size:17px;font-weight:750}
+/* The library has five equal columns down to the host's compact 1010px layout. */
+.libraryHome .lobbyGrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.35%}
+.libraryHome .lobbyGrid .gameCover{height:calc(199px + var(--tableY)*.45)}
+.libraryHome .lobbyGrid .coverddz .coverArt,.libraryHome .lobbyGrid .covermj .coverArt{transform:scale(.76)}
+.tight .libraryHome .lobbyGrid .coverddz .coverArt,.tight .libraryHome .lobbyGrid .covermj .coverArt{transform:scale(.64)}
+.libraryHome .lobbyGrid .gameCaption{padding:0 12px;height:99px}
+.libraryHome .lobbyGrid .gameCaption b{font-size:23px;letter-spacing:0}
+.libraryHome .lobbyGrid .lobbyCurrent,.libraryHome .lobbyGrid .lobbyChoose{right:11px;top:20px;font-size:14px}
+.libraryHome .lobbyGrid .lobbyCurrent{padding:1px 6px}
+.tight .libraryHome .lobbyGrid .gameCaption{padding:0 9px}
+.tight .libraryHome .lobbyGrid .gameCaption b{font-size:20px}
+.tight .libraryHome .lobbyGrid .lobbyCurrent,.tight .libraryHome .lobbyGrid .lobbyChoose{right:8px;top:21px;font-size:13px}
+.tight .libraryHome .lobbyGrid .lobbyCurrent{padding:0 5px}
+.tight .libraryHome .lobbyGrid .gameCaption small,.tight .libraryHome .lobbyStatus{font-size:14px;letter-spacing:0}
+.tight .libraryHome .lobbyStatus:before{margin-left:8px;margin-right:4px}
+.coverbluff .gameCover{background:radial-gradient(ellipse at 34% 2%,#ec5772,#b5234b 57%,#761634)}
+.coverbluff .coverArt{width:100%;aspect-ratio:320/220;filter:drop-shadow(1px 6px 5px #42092768)}
+.coverbluff .coverArt>.bfFan{position:absolute;inset:0;display:block;transform:none}
+.bfFan .pc{position:absolute;left:18%;top:10%;width:34%;height:70.7%;transform:rotate(-16deg);box-shadow:0 2px 3px #2d122b75,inset 0 0 0 1px #969fa3,inset 0 -3px #acb6bb}
+.bfFan .pc+.pc{left:44%;top:13%;transform:rotate(13deg)}
+.bfFan .face>g>g:last-of-type{transform:translate(39px,73px) scale(.54)}
+.bfQuestion{position:absolute;width:31%;height:auto;left:52%;top:49%;transform:rotate(5deg);filter:drop-shadow(0 3px 2px #36092177)}
+/* Reuse club tabs, art, difficulty row, controls and favorites. */
+#scene.bluffHome .logoink{font-size:102px;line-height:1.24;letter-spacing:0}
+#scene.bluffHome .logoink:before{top:21%;height:72%;width:51%;left:54%}
+.bluffHome .wordmark>.bfFan{position:absolute;width:122px;height:84px;left:calc(100% + 21px);top:25%;transform:skewX(10deg) rotate(4deg);filter:drop-shadow(1px 4px 4px #10283b41)}
+.bluffHome .underlogo{margin-top:4px}
+.bluffHome .underlogo span{letter-spacing:6px}
+.bluffHome .underlogo em{width:106px}
+.bluffHome .homestart{margin-top:13px}
+#scene.bluffHome .start{height:64px}
+.bluffHome .homelinks{margin-top:10px}
+.bluffHome .tinyline{width:368px;height:46px}
+.bluffHome .tinyline>span{width:118px}
+.bluffHome .start small{flex:1;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-inline:12px 2px;text-align:left;font-size:15px;padding-left:11px;min-width:0}
+.bluffHome .start>span{flex-shrink:0}
+#scene.bluffHome .homelinks .paper{padding-inline:10px}
+#scene.bluffHome .homelinks .seatLaunch{flex:1.25}
+#scene.bluffHome .homelinks.resuming .paper{flex:1;font-size:18px;padding:0 6px;margin:0;min-width:0}
+#scene.bluffHome .homelinks.resuming{gap:9px}
+#scene.bluffHome .homelinks.resuming .seatLaunch{flex:1.75}
+#scene.bluffHome .seatLaunch .miniPair>*{width:25px}
+#scene.bluffHome .seatLaunch .miniPair>*+*{margin-left:-8px}
+#scene.bluffHome .resuming .seatLaunch .miniPair>*{width:22px}
+#scene.bluffHome .resuming .seatLaunch .miniPair>*+*{margin-left:-9px}
+.bfTools{margin-top:6px;display:flex;align-items:center;justify-content:space-evenly;width:368px;background:#f2f7fac9;border-top:1px solid #a7b9c7ac}
+.bfTools button{width:50%;gap:9px;font-size:17px;height:37px;color:#233744}
+.bfTools button+button:before{position:absolute;left:0;top:25%;bottom:25%;width:1px;content:"";background:#9fb2c0}
+.bfTools button:hover{background:#fff}
+.bfTools .ico{font-size:20px}
+/* Full-viewport child. On Android the controller is also the system Back target. */
+#clubBluff{position:fixed;inset:0;z-index:240;display:flex;align-items:center;justify-content:center;background:#0b252b;color:#f4f8fb;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#clubBluff iframe{display:block;width:100%;height:100%;border:0;opacity:0;pointer-events:none}
+#clubBluff.loaded iframe{opacity:1;pointer-events:auto}
+#clubBluff .bluffBoot{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
+.bluffBoot strong,.bluffBoot span{display:block}
+.bluffBoot strong{font-size:clamp(27px,4vw,46px)}
+.bluffBoot span{font-size:16px;margin:14px auto 22px}
+.bluffBoot button{min-height:45px;padding:0 20px;color:#162426;background:#ffeb31;margin:auto;font-size:17px;font-weight:750}
 #panels .quickBoard.dealerPicker{
   top:0;right:0;bottom:0;left:0;margin:auto;width:944px;max-width:96%;height:92%;max-height:566px;
 }
