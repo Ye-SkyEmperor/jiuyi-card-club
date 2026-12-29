@@ -2595,20 +2595,14 @@ body:not(.playable) #frame{visibility:hidden}
 .b21Pair .pc+.pc{left:45%;top:11%;transform:rotate(15deg)}
 .b21Pair .pc .face>g>g[transform="translate(44 70) scale(.65)"]{transform:translate(39px,73px) scale(.54)}
 .cover21 .coverArt>.b21Chip{width:30%;height:auto;left:45%;top:48%;filter:drop-shadow(0px 2px 2px #29143288)}
-#scene.b21Home .hero-foot{padding:0;right:4%;bottom:35px;border:none;background:none}
-.b21Seats{display:flex;gap:15px;align-items:center;background:linear-gradient(115deg,#1d2541f5,#101927f2);padding:12px 16px 12px 12px;color:#fff;border-bottom:3px solid var(--yellow);box-shadow:0 8px 20px #10233141}
-.b21Seats:hover{background:#252c40}
-.b21Seat{display:flex;align-items:center;gap:12px;text-align:left}
-.b21Seat .photo.avatar{width:68px;height:68px;border:1px solid #8397a7}
-.b21Seat small{display:block;font-size:15px;letter-spacing:2px;font-weight:700;color:#d2e3f1;margin-bottom:2px}
-.b21Seat:first-child small{color:var(--yellow)}
-.b21Seat b{display:block;font-size:21px;font-weight:800;white-space:nowrap;min-width:72px;line-height:1.3}
-.b21Seats i{font:bold italic 21px Arial;color:#ffea69;padding:0 5px}
-.b21Seats>.ico{font-size:19px;color:#ffec72}
-.tight .b21Seats{gap:10px;padding-right:11px}
-.tight .b21Seat{gap:8px}
-.tight .b21Seat b{font-size:19px;min-width:60px}
-.tight .b21Seat .photo.avatar{width:60px;height:60px}
+#scene.b21Home .seatLaunch .miniPair>*{width:35px;height:37px;overflow:hidden}
+#scene.b21Home .seatLaunch small{max-width:81px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b21Roster .oneRandom[aria-pressed=true]{background:#ffe636;color:#172536;border-color:#e6c92a}
+.b21Roster .quickFoot .b21Preview{margin-left:auto;display:flex;align-items:center;gap:6px;padding:0 12px;height:34px;background:#203546;color:white;font-size:15px;font-weight:700;white-space:nowrap}
+.b21Roster .b21Preview .ico{color:var(--yellow);font-size:16px}
+.b21Roster .quickFoot .b21Preview:hover{background:#345069}
+.b21Roster .quickFoot .b21Preview+.filterBtn{margin-left:9px}
+.b21Roster .quickFoot>span{flex-shrink:1;min-width:0;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;padding-right:6px}
 .b21Home .pointsGoal{font-size:18px}
 .b21Home .homelinks .paper{white-space:nowrap}
 .b21Help .pointsRules>div{min-height:73px}
@@ -2617,15 +2611,30 @@ body:not(.playable) #frame{visibility:hidden}
 .b21Settings .setting .smallLink{padding:0 12px;font-size:17px}
 .b21Settings .choicegroup button{min-width:54px}
 .b21Settings .panelfoot span{color:#506171;font-size:17px}
-.b21Record{width:644px}
-.b21Summary{padding:16px 28px}
-.b21Score{display:flex;padding:14px 0;gap:10px}
-.b21Score+.b21Score{border-top:1px solid #cbd5dc}
-.b21Score>div{flex:1}
-.b21Score b,.b21Score small{display:block;line-height:1.4}
-.b21Score small{font-size:16px;color:#516576;font-weight:600}
-.b21Score b{color:#162b3c;font-size:27px}
-.b21Saved b{font-size:19px;margin-top:4px}
+.b21Record{width:780px}
+.b21Summary{padding:17px 24px 0;display:flex;min-height:0;flex-direction:column;line-height:1.25;font-variant-numeric:tabular-nums}
+.b21Metrics{display:grid;grid-template-columns:1.16fr 1fr 1fr;gap:10px}
+.b21Metrics>div{display:flex;align-items:center;justify-content:space-between;min-width:0;padding:15px 14px;background:#e3ebef;border-left:4px solid #b5c6d1}
+.b21Metrics small{font-size:16px;font-weight:690;color:#3c4c5c;white-space:nowrap}
+.b21Metrics strong{font-size:27px;letter-spacing:-.02em}
+.b21Summary .won{color:#007754}.b21Summary .lost{color:#bf4337}.b21Summary .even{color:#4e6370}
+.b21Metrics>div:first-child{background:linear-gradient(110deg,#233746,#12232f);border-color:var(--yellow)}
+.b21Metrics>div:first-child small{color:#f3f7f9}.b21Metrics>div:first-child strong{color:var(--yellow)}
+.b21Small{display:flex;align-items:center;gap:26px;padding:12px 5px;font-size:16px;font-weight:620;color:#425563}
+.b21Small b{color:#1a2a36}.b21Small>span:last-child{margin-left:auto}
+.b21Row{display:grid;grid-template-columns:1.05fr 1.55fr 1.55fr .55fr .8fr;gap:10px;align-items:center;height:55px;padding:0 16px;font-weight:660;background:white;font-size:17px}
+.b21Legend{height:36px;background:#dce5eb;color:#415667;font-size:15px;flex-shrink:0}
+.b21Row>span:nth-child(4){text-align:center}
+.b21Row>:last-child{text-align:right}
+.b21List{flex:auto;overflow-y:auto;max-height:277px;padding:0;margin-bottom:12px;scrollbar-gutter:stable}
+.b21List .b21Row+.b21Row{border-top:1px solid #dce5eb}
+.b21Row>span:first-child small{display:block;font-weight:560;color:#586c7a;font-size:13px;margin-top:2px}
+.b21Row strong{font-size:22px}
+.b21Person{display:flex;align-items:center;gap:9px;min-width:0}
+.b21Person .photo.avatar{flex:0 0 36px;width:36px;height:36px}
+.b21Person b{font-size:16px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.b21Empty{height:110px;display:grid;place-items:center;color:#586c7a;background:#f8fafb;font-size:17px}
+.b21Record .panelfoot small{display:block;margin-top:4px;font-size:13px;letter-spacing:0;line-height:1.35}
 #blackjack21{position:fixed;inset:0;z-index:240;display:flex;align-items:center;justify-content:center;background:#0c1d23;color:#f4f8fb;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #blackjack21 iframe{border:0;display:block;width:100%;height:100%;opacity:0;pointer-events:none}
 #blackjack21.loaded iframe{opacity:1;pointer-events:auto}
