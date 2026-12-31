@@ -628,6 +628,243 @@ function select(v,can,pick,observe){
 }
 return Object.freeze({get,signals,shift,select});
 });;
+/* Decision making accepts a single private hand + public information. */
+(function(root,make){
+ if(typeof module!=='undefined'&&module.exports)module.exports=make(require('./rules.js'),require('./styles.js'));
+ else root.Brain=make(root.DDZ,root.PlayStyle);
+})(this,function(D,Style){
+'use strict';
+const {rank,counts,enumerate,fits,adjust,heavy,materialize,list}=D;
+function view(g,p){
+ const hand=g.hands[p].slice(), exposed=[].concat(...g.history.map(x=>x.cards),hand);
+ const outside=[4,4,4,4,4,4,4,4,4,4,4,4,4,1,1];
+ for(const id of exposed)outside[rank(id)]--;
+ const v={p,hand,level:g.level,sizes:g.hands.map(h=>h.length),boss:g.boss,top:g.top,leader:g.leader,
+  mode:g.mode,passCount:g.passes,highBid:g.highBid,rob:g.rob,caller:g.caller,bidRound:D.bidRound(g),outside,plays:g.plays.slice()};
+ if((p===1||p===2)&&g.personal===true&&g.seats){
+   v.operator=g.seats[p];
+   if(g.boss>=0)v.signals=Style.signals(g.history,p,g.boss);
+ }
+ return v;
+}
+function call(v,random=Math.random){
+ const c=counts(v.hand);
+ if(v.level===0){
+   // Read only the big cards and obvious bombs. No run or shape evaluation.
+   const big=c[14]*2.1+c[13]*1.5+c[12]+c[11]*.55+c[10]*.2;
+   const feel=big+c.filter(n=>n===4).length*2.7+(random()-.5)*4.2+Style.shift(v,c);
+   if(v.mode==='score'){
+     const n=feel>=5.8?3:feel>=4.2?2:feel>=2.85?1:0;
+     return n>v.highBid?n:0;
+   }
+   return Number(feel>=(v.caller<0?2.85:v.bidRound===2?4.7:3.65+v.rob*.35));
+ }
+ let score=c[14]*2.25+c[13]*1.45+c[12]*1.05+c[11]*.48+c[10]*.2;
+ for(let i=0;i<=12;i++){
+  if(c[i]===4)score+=3.3;
+  if(c[i]===3)score+=.5;
+ }
+ if(c[14]&&c[13])score+=.85;
+ const groups=enumerate(c);
+ if(groups.some(m=>m.type==='line'&&m.n>=6))score+=.55;
+ if(groups.some(m=>m.type==='plane'||m.type==='pairs'))score+=.65;
+ score+=(random()-.5)*(v.level===1?1.6:.8);
+ score+=Style.shift(v,c,groups);
+ if(v.mode==='score'){
+   const n=score>=6.2?3:score>=4.45?2:score>=3.15?1:0;
+   return n>v.highBid?n:0;
+ }
+ return Number(score>=(v.caller<0?3.2:v.bidRound===2?5.45:4.25+v.rob*.45));
+}
+const key=c=>{let n=0;for(let i=14;i>=0;i--)n=5*n+c[i];return n};
+function cost(m){
+ if(m.type==='rocket')return 4.3;
+ if(m.type==='bomb')return 4.8;
+ const strength=m.high>=12?3+(m.high-12)*.7:m.high===11?2:m.high*.09;
+ return 10-strength-(m.n>5?.8:0);
+}
+// Every decomposition has one move consuming the lowest nonempty rank.
+// Search that subset only, reusing the remaining multiset's best cost.
+function planner(c,moves,limit){
+ const byRank=list(15,()=>[]),cache=new Map([[0,0]]);
+ for(const m of moves)for(let i=0;i<m.use.length;i+=2)byRank[m.use[i]].push(m);
+ byRank.forEach(a=>a.sort((a,b)=>b.n-a.n||a.high-b.high));
+ let steps=0;
+ function best(){
+  const id=key(c);
+  if(cache.has(id))return cache.get(id);
+  let r=0;while(!c[r])r++;
+  let val=Infinity;
+  if(steps>limit){
+   let val=0;
+   for(let i=r;i<15;i++)if(c[i])val+=c[i]===4?5:10-(i>=12?3:0);
+   return val;
+  }
+  steps++;
+  for(const m of byRank[r]){
+   if(!fits(c,m))continue;
+   adjust(c,m,-1);
+   const k=best()+cost(m);
+   adjust(c,m,1);
+   if(k<val)val=k;
+   if(val<6||steps>limit)break;
+  }
+  cache.set(id,val);return val;
+ }
+ return best;
+}
+function splitPenalty(m,c){
+ let val=0;
+ for(let i=0;i<m.use.length;i+=2){
+  const j=m.use[i],n=m.use[i+1];
+  if(c[j]===4&&(n!==4||m.type!=='bomb'))val+=16;
+  else if(c[j]===3&&n!==3)val+=2;
+  else if(c[j]===2&&n===1)val+=1.3;
+  if(j>12&&c[14]&&c[13]&&m.type!=='rocket')val+=11;
+  if(j>=11&&j!==m.high&&['q1','q2','t1','t2','p1','p2'].indexOf(m.type)>=0)val+=j-9;
+ }
+ return val;
+}
+// Easy plays natural groups from the low end, without planning a route through
+// the hand. Normal compares combinations for the current trick only.
+function localMoves(v,level,random){
+ const {p,boss,hand,top,sizes,leader}=v;
+ const c=counts(hand),can=enumerate(c,top);
+ const enemy=p===boss?Math.min(sizes[(p+1)%3],sizes[(p+2)%3]):sizes[boss];
+ for(const m of can){
+   if(m.n===hand.length){m.rating=-1000;continue}
+   const split=splitPenalty(m,c);
+   const run=m.type==='line'||m.type==='pairs'||m.type==='plane'||m.type==='p1'||m.type==='p2';
+   const first=m.type==='p1'?m.high-m.n/4+1:m.type==='p2'?m.high-m.n/5+1:run?m.use[0]:m.high;
+   const power=heavy(m)?18:m.high>=12?(m.high-11)*2.1:0;
+   let score;
+   if(!level){
+     // A beginner often saves intact pairs, high cards and bombs for too long.
+     score=power+split*1.85+(top?m.high*1.15:first*1.3);
+     if(!top)score-=Math.min(5,m.n-1)*.68;
+     if(m.type==='t1'||m.type==='t2')score-=1.5;
+     if(run&&!top)score+=1.1;
+     score+=random()*(top?3.4:5.7);
+   }else{
+     score=power+split*1.07+m.high*(top?.84:.50);
+     if(!top){
+       score-=Math.min(m.n,10)*1.58;
+       if(run)score-=1.2;
+       if(enemy===1&&m.type==='single')score+=5-m.high*.55;
+     }else if(enemy===1&&leader===boss&&m.type==='single')score-=m.high*.72;
+     score+=random()*(top?2.35:4.65);
+   }
+   m.rating=score;
+ }
+ return can.sort((a,b)=>a.rating-b.rating||b.n-a.n||a.high-b.high);
+}
+function analyze(v,level=v.level,random=Math.random){
+ return level===2?plannedMoves(v,level,random):localMoves(v,level,random);
+}
+function plannedMoves(v,level,random){
+ const {p,boss,hand,top,sizes,leader,outside}=v;
+ const c=counts(hand),can=enumerate(c,top);
+ if(!can.length)return [];
+ if(can.length===1){can[0].rating=0;return can}
+ const mate=p===boss?-1:3-p-boss;
+ const next=(p+1)%3,after=(p+2)%3;
+ const enemyMin=p===boss?Math.min(sizes[next],sizes[after]):sizes[boss];
+ const danger=enemyMin<=2;
+ const moves=top?enumerate(c):can;
+ const optimum=planner(c,moves,level===2?6000:1500);
+ for(const m of can){
+  if(m.n===hand.length){m.rating=-999-(heavy(m)?5:0);continue}
+  const penalty=splitPenalty(m,c);
+  const remaining=hand.length-m.n;
+  adjust(c,m,-1);
+  let val=optimum();
+  val+=penalty*.48;
+  val+=m.high*(top?.63:.48);
+  if(m.high>=12)val+=(m.high-11)*1.4;
+  if(heavy(m))val+=danger?3:remaining<=3?5:14;
+  if(!top){
+    if(m.n>=5)val-=1.55;
+    if(m.type==='q1'||m.type==='q2')val+=3.2;
+    if(enemyMin<=2){
+      if(m.n===enemyMin&&!heavy(m))val+=10+(12-m.high)*1.4;
+      if(m.type==='single'&&enemyMin===1)val-=m.high*1.1;
+    }
+    if(mate===next&&sizes[mate]<=2&&sizes[mate]===m.n&&!heavy(m))val-=22-m.high*.55;
+    if(mate===after&&sizes[mate]===m.n&&sizes[boss]>2&&m.high<7)val-=5;
+  }else if(danger&&leader!==mate){
+    if(m.high<=12&&!heavy(m))val-=m.high*.78;
+    if(sizes[next]===m.n&&next!==mate)val-=m.high*.48;
+  }
+  // With one move left, take control when no unseen higher response can exist.
+  if(level===2&&val<45){
+    const close=remaining<=5||val<=15;
+    if(close){
+      const left=enumerate(c).some(x=>x.n===remaining);
+      if(left){
+        val-=7;
+        if(heavy(m)||m.high>=12)val-=7;
+        const need={single:1,pair:2,triple:3,t1:3,t2:3,bomb:4}[m.type];
+        if(need&&!outside.some((n,r)=>r>m.high&&n>=need))val-=7;
+      }
+    }
+  }
+  val+=random()*(level===2?.02:.4);
+  adjust(c,m,1);m.rating=val;
+ }
+ return can.sort((a,b)=>a.rating-b.rating||b.n-a.n||a.high-b.high);
+}
+function evaluate(v,random=Math.random,assisted=false){
+ const {p,boss,hand,top,sizes,leader,level}=v;
+ const mate=p===boss?-1:3-p-boss;
+ if(top&&mate===leader&&v.passCount===1){
+   const win=D.classify(hand);if(!D.beats(win,top))return {can:[],base:null};
+ }
+ const can=assisted?plannedMoves(v,1,random):analyze(v,level,random);
+ return {can,base:can.length?baseChoice(v,can,random,assisted,mate):null};
+}
+function choose(v,random=Math.random,assisted=false,observe){
+ const {can,base}=evaluate(v,random,assisted);
+ const choice=assisted||v.operator===undefined?base:Style.select(v,can,base,observe);
+ return choice?materialize(v.hand,choice):[];
+}
+function baseChoice(v,can,random,assisted,mate){
+ const {p,boss,hand,top,sizes,leader,level}=v;
+ const pick=can[0];
+ if(!top||pick.n===hand.length)return pick;
+ const next=(p+1)%3,enemyMin=p===boss?Math.min(sizes[next],sizes[(p+2)%3]):sizes[boss];
+ if(level===0&&!assisted){
+   if(leader===mate)return null;
+   const remain=hand.length-pick.n;
+   if(heavy(pick)&&remain>2&&enemyMin>1)return null;
+   if(hand.length>5&&enemyMin>1){
+     if(splitPenalty(pick,counts(hand))>=10)return null;
+     if(pick.high>=11&&random()<.53)return null;
+     if(pick.high>top.high+4&&random()<.4)return null;
+   }
+   return pick;
+ }
+ if(leader===mate){
+  if(heavy(pick)||sizes[mate]<=3||top.high>=8||pick.high>=11||pick.n>=4)return null;
+  if(!(enemyMin<=2||hand.length<=5||pick.high<=6&&hand.length<sizes[mate]))return null;
+ }
+ if(heavy(pick)&&enemyMin>2&&hand.length-pick.n>2){
+  const left=hand.filter(id=>materialize(hand,pick).indexOf(id)<0);
+  if(!D.classify(left)&&(enemyMin>4||hand.length>=10||leader===mate))return null;
+ }
+ if(enemyMin>4&&hand.length>6&&splitPenalty(pick,counts(hand))>=10)return null;
+ if(!assisted&&level===1&&enemyMin>3&&hand.length>=7&&!heavy(pick)){
+   // Prefer saving a high single or pair until the later tricks.
+   if(pick.high>=12&&pick.n<=2&&random()<.31)return null;
+   if(pick.high>=10&&pick.high-top.high>5&&random()<.32)return null;
+ }
+ return pick;
+}
+function hints(g,who=0){
+ const v=view(g,who);
+ return plannedMoves(v,1,()=>0).map(m=>materialize(v.hand,m));
+}
+return {view,call,analyze,evaluate,choose,hints};
+});;
 /* Six Seven Club · evaluate the two replies to a hypothetical lead together.
    Pure rank operations on the reader's public posterior. No live game state. */
 (function(root,make){
@@ -721,20 +958,45 @@ function output(a,p,as){
 }
 // The same sample fixes BOTH opponents. Sum the union before averaging.
 // A pass by the first opponent is never assumed, nor are any moves applied.
-function* analyze(pool,m){
+// Only hint batches opt into the scratch index. The same sample may be
+// queried for several heights of one shape. Precompute its complete reply
+// mask once, then discard lower ordinary bits. Bomb bits stay unchanged.
+function replyIndex(moves){
+ const groups=new Map();
+ for(const m of moves){
+   if(!m||D.heavy(m))continue;
+   const id=m.type+'/'+m.n,group=groups.get(id);
+   if(group){group.low=Math.min(group.low,m.high);group.high=Math.max(group.high,m.high)}
+   else groups.set(id,{low:m.high,high:m.high});
+ }
+ for(const [k,x] of groups)if(x.low===x.high)groups.delete(k);
+ return groups;
+}
+function* analyze(pool,m,index=null){
  const {rows,t,sizes,total,exact,boss}=pool,p=plan(m);
  const a=init(t,1,sizes[1],p),b=init(t,2,sizes[2],p);
+ const group=index?.get(m.type+'/'+m.n);
+ const build=!!group&&!group.bits,trim=~((1<<(p.high+1))-1);
+ const raw=build?{...p,high:group.low}:p;
+ const store=build?new Uint32Array(rows.length*2):group?.bits;
  const either=tally(),both=tally(),finish=tally(),free=tally(),right=D.empty();
  for(let i=0;i<rows.length;i++){
    const {left,w}=rows[i];
-   for(let r=0;r<15;r++)right[r]=t.outside[r]-left[r];
-   const x=mask(left,a.n,p),y=mask(right,b.n,p);
+   let x,y;
+   if(store&&!build){
+     x=store[i*2]&trim;y=store[i*2+1]&trim;
+   }else{
+     for(let r=0;r<15;r++)right[r]=t.outside[r]-left[r];
+     x=mask(left,a.n,raw);y=mask(right,b.n,raw);
+     if(build){store[i*2]=x;store[i*2+1]=y;x&=trim;y&=trim}
+   }
    accumulate(a,x,w,p);accumulate(b,y,w,p);
    add(either,x||y,w);add(both,x&&y,w);
    add(finish,goesOut(x,a.n,p)||goesOut(y,b.n,p),w);
    add(free,!x&&goesOut(y,b.n,p),w);
    if((i&63)===63)yield;
  }
+ if(build)group.bits=store;
  const as=(x,min,max)=>value(x,exact,min,max,total);
  const seats=[null,output(a,p,as),output(b,p,as)];
  const union=as(either,a.low||b.low,a.high||b.high);
@@ -743,13 +1005,13 @@ function* analyze(pool,m){
    rightFree:as(free,!a.high&&goesOut(b.low,b.n,p),!a.low&&goesOut(b.high,b.n,p)),
    enemy:boss?seats[boss].can:union,enemyFinish:boss?seats[boss].finish:out};
 }
-return Object.freeze({plan,mask,goesOut,analyze});
+return Object.freeze({plan,mask,goesOut,analyze,replyIndex});
 });;
 /* 六七牌社 · 公开信息下的牌权和残局。这个模块不接受牌局对象，也不使用游戏随机数。 */
 (function(root,make){
- if(typeof module==='object'&&module.exports)module.exports=make(require('./rules.js'),require('./reader-reply.js'),require('./styles.js'));
- else root.CoachSearch=make(root.DDZ,root.ReplyOdds,root.PlayStyle);
-})(this,function(D,R,Styles){
+ if(typeof module==='object'&&module.exports)module.exports=make(require('./rules.js'),require('./reader-reply.js'),require('./styles.js'),require('./brain.js'));
+ else root.CoachSearch=make(root.DDZ,root.ReplyOdds,root.PlayStyle,root.Brain);
+})(this,function(D,R,Styles,Brain){
 'use strict';
 const {empty,counts,enumerate,adjust,heavy,beats}=D;
 const bound=x=>Math.max(0,Math.min(1,x));
@@ -796,14 +1058,61 @@ function inventory(v,pool){
    if(hard.has(key))return hard.get(key);
    const safe=sealed(m);
    let higher=0;
-   if(light(m))for(let r=m.high+1;r<15;r++)if(out[r]>=m.n)higher++;
-   const grade=safe?1:heavy(m)?.85:light(m)?Math.max(0,1-higher*.23)*.84:0;
+   const graded=light(m)||['triple','t1','t2'].includes(m.type);
+   if(graded)for(let r=m.high+1;r<15;r++)if(out[r]>=Math.min(m.n,3))higher++;
+   const grade=safe?1:heavy(m)?.85:graded?Math.max(0,1-higher*.23)*.84:0;
    const item={safe,grade,high:m.high,type:m.type,n:m.n};
    hard.set(key,item);return item;
  }
+ const groupCache=new Map();
+ // Count one use of each three-of-a-kind. A chain consumes every rank in
+ // its body. A kicker or a card spent in a run cannot be banked a second time.
+ function tripleUses(hand,r){
+   const id=encode(hand)*16+r;
+   if(groupCache.has(id))return groupCache.get(id);
+   const uses=[];
+   function test(m,form,score){
+     const q=quality(m);
+     const ordinary=[1,2].some(p=>(!v.boss||p===v.boss)&&
+       (R.mask(max[p-1],v.sizes[p],R.plan(m))&32767));
+     const urgent=[1,2].some(p=>(!v.boss||p===v.boss)&&v.sizes[p]===m.n);
+     const rating=score+(q.safe?.26:!ordinary?.2:0)+(urgent&&!ordinary?.16:0);
+     uses.push({form,m,rating,q});
+   }
+   // Estimate usable replies with public ceiling counts, not identities.
+   const trip=quality({type:'triple',high:r,n:3});
+   const group=.82*trip.grade+(r>=11?.17:0);
+   const unit=(type,n,side)=>({type,high:r,n,use:side?[r,3,side[0],side[1]]:[r,3]});
+   test(unit('triple',3),'triple',group);
+   for(const width of [1,2]){
+     const wing=hand.findIndex((k,j)=>j!==r&&k>=width&&k<4);
+     if(wing>=0)test(unit(width===1?'t1':'t2',3+width,[wing,width]),width===1?'t1':'t2',
+       group+(wing<9?.15:.02)-(hand[wing]>width?.09:0));
+   }
+   const pair=quality({type:'pair',high:r,n:2}),one=quality({type:'single',high:r,n:1});
+   const turns=Math.max(0,hand.filter(k=>k).length-1);
+   const need=turns>=2?.87:.36;
+   test({type:'pair',high:r,n:2,use:[r,3]},'pair+single',
+       pair.grade*.85+one.grade*need+(r>=11?.19:0));
+   for(const k of [3,2,1]){
+     if(r>11)continue;
+     let lo=r,hi=r;
+     while(lo&&hand[lo-1]>=k)lo--;
+     while(hi<11&&hand[hi+1]>=k)hi++;
+     const len=hi-lo+1;
+     if(len<[0,5,3,2][k])continue;
+     const use=[];
+     for(let j=lo;j<=hi;j++)use.push(j,k);
+     const m={type:['','line','pairs','plane'][k],high:hi,n:k*len,use};
+     test(m,m.type,.19+.12*k+.07*(len-2)+(k===1?pair.grade*.68:k===2?one.grade*.43:0));
+   }
+   uses.sort((a,b)=>b.rating-a.rating);
+   groupCache.set(id,uses);
+   return uses;
+ }
  function value(hand){
    let total=0,weak=0,loose=0;
-   const keep=[];
+   const keep=[],trips=[];
    function add(type,r,n){
      const q=quality({type,high:r,n});
      if(q.grade>.44||r>=11||type==='bomb'){
@@ -814,14 +1123,36 @@ function inventory(v,pool){
    }
    const rocket=hand[13]&&hand[14];
    if(rocket){total+=1.9;keep.push(quality({type:'rocket',high:14,n:2}))}
-   for(let r=14;r>=0;r--){
-     if(!hand[r]||rocket&&r>=13)continue;
-     if(hand[r]===4){add('bomb',r,4);continue}
-     if(hand[r]===3)continue;
-     const q=add(hand[r]===2?'pair':'single',r,hand[r]);
-     if(hand[r]===1&&q.grade<.45&&r<11){loose++;weak+=1-r/17}
+   const free=hand.includes(3)?hand.slice():hand;
+   if(free!==hand){
+     if(rocket)free[13]=free[14]=0;
+     for(let r=12;r>=0;r--){
+       if(free[r]!==3)continue;
+       const choices=tripleUses(free,r);
+       // Do not spend a bomb or a higher control as a wing. When two
+       // groups compete for the same cards, only the first can claim them.
+       const best=choices.find(x=>{
+         for(let j=0;j<x.m.use.length;j+=2){
+           const w=x.m.use[j],k=x.m.use[j+1];
+           if(w!==r&&(free[w]===4||w>=11||free[w]===3&&k<3))return false;
+         }
+         return true;
+       });
+       trips.push({rank:r,form:best.form,value:best.rating,options:choices.map(x=>x.form)});
+       total+=best.rating;
+       if(best.q.safe||best.q.grade>.44)keep.push(best.q);
+       adjust(free,best.m,-1);
+       // The pair/single split or leftover from a line is already priced.
+       free[r]=0;
+     }
    }
-   return {total,weak,loose,keep};
+   for(let r=14;r>=0;r--){
+     if(!free[r]||rocket&&r>=13)continue;
+     if(free[r]===4){add('bomb',r,4);continue}
+     const q=add(free[r]===2?'pair':'single',r,free[r]);
+     if(free[r]===1&&q.grade<.45&&r<11){loose++;weak+=1-r/17}
+   }
+   return {total,weak,loose,keep,trips};
  }
  // A whole reply which beats every possible overcall, followed by at
  // most one hand, works for BOTH branches (two passes or an overcall).
@@ -839,7 +1170,36 @@ function inventory(v,pool){
    }
    return null;
  }
- return {initial:value(c),value,quality,recapture,sealed};
+ // Sufficient certificate over the union of all feasible same-shape replies.
+ // If either seat can finish on the way to our control, the route is invalid.
+ // Upper bounds overestimate the possible replies. No sampled deal is a proof.
+ function conditional(a,routes){
+   if(a.last||a.pass||a.verdict||a.part.steps>2||heavy(a.m))return null;
+   const check=R.plan(a.m),ordinary=[],bombs=[];
+   let replies=0;
+   for(let i=0;i<2;i++){
+     const n=v.sizes[i+1],bits=R.mask(max[i],n,check),same=bits&check.higher;
+     if(same&&n===a.m.n&&(!v.boss||i+1===v.boss))return null;
+     if(same)ordinary.push(i+1);
+     if(bits&~check.higher)bombs.push(i+1);
+     replies|=same;
+   }
+   if(!bombs.length)return null;
+   const secure=(m,strict)=>{
+     if(heavy(m))return true;
+     const test=R.plan(strict?{...m,high:m.high-1}:m);
+     return max.every((hand,i)=>!(R.mask(hand,v.sizes[i+1],test)&test.higher));
+   };
+   for(const route of routes){
+     if(route.length>2)continue;
+     const ctl=route.find(m=>replies?beats(m,a.m)&&secure(m,true):route.length===1||secure(m,false));
+     if(!ctl)continue;
+     const k=route.indexOf(ctl),tail=route.length===2?route[1-k]:null;
+     return {control:ctl,last:tail,ordinary,bombs,replies};
+   }
+   return null;
+ }
+ return {initial:value(c),value,quality,recapture,sealed,conditional};
 }
 
 // The public state carries my counts, the combined outside ranks, seat
@@ -1050,53 +1410,103 @@ function simulator(v,pool,plan){
    return Math.max(.18,groups+spares*.22+(n-groups)*.05-Math.min(links,groups*.55)
       -Math.min(locks,groups*.6)-Math.min(pairs,2)*.09-(hasLead?.83:0));
  }
- function play(a,left){
+ function rankHand(c){
+   const ids=[];
+   for(let r=14;r>=0;r--)for(let i=0;i<c[r];i++)ids.push(r>=13?r+39:r*4+i);
+   return ids;
+ }
+ // Match the seat's real evaluate -> style choice on a hypothetical hand.
+ // The aggregate outside pool is reconstructed from public discards. Neither
+ // a third hand nor its allocation is passed to the player making a choice.
+ function real(p,c,sizes,top,leader,passes,open,plays,history,sample,turn){
+   if(top&&!moves(c,top).length)return null;
+   const view={p,hand:rankHand(c),level:p?level:2,sizes:sizes.slice(),boss,top,leader,
+     passCount:passes,plays:plays.slice(),mode:v.mode,outside:open.map((n,r)=>n-c[r])};
+   if(p&&per){view.operator=per[p];view.signals=Styles.signals(history,p,boss)}
+   // Common random numbers, indexed by actor and that actor's own decision
+   // count. A long branch cannot advance the stream of another candidate.
+   let state=(Math.imul(sample+1,0x846ca68b)^Math.imul(turn+1,0x1b873593)^p*8191)>>>0;
+   const random=p?()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296):()=>.5;
+   const {can,base}=Brain.evaluate(view,random);
+   return view.operator===undefined?base:Styles.select(view,can,base);
+ }
+ function play(a,left,sample,deep){
    const hands=[zero.slice(),left.slice(),pool.t.outside.map((k,r)=>k-left[r])],sizes=v.sizes.slice();
+   const open=deep?zero.map((n,r)=>n+pool.t.outside[r]):null;
+   const plays=pool.plays?.slice()||[0,0,0],turns=[0,0,0],history=deep&&per?(pool.recent||[]).slice():[];
+   let trick=(history[history.length-1]?.trick||1)+Number(!v.top);
    let p=0,top=v.top,leader=v.leader,passes=v.passes,rounds=0,recaptured=0,retained=0;
-   let took=0,spent=0,opposed=false,decided=0,winner=-1,returned=0;
+   let took=0,spent=0,opposed=0,decided=0,winner=-1,returned=0;
    let first=null,second=null,example=null;
-   // Each turn either consumes cards or contributes to two consecutive
-   // passes. Stop on an actual change of lead, never after a fixed seat count.
+   let normal=0,bomb=0,declined=0,able=0,held=0,ally=0,immediate=0,partnerLead=0,enemyLead=0;
+   const enemy=p=>(p===boss)!==(boss===0);
+   // Check the first two responses with real actors. In short endings
+   // continue with the real policy. In broad openings use the rank policy
+   // beyond their immediate exchange to keep the worker budget predictable.
    for(let step=0;step<3*(plan.total+1)&&rounds<plan.depth;step++){
-     const m=step?policy(p,hands[p],sizes,top,leader,passes):a.pass?null:a.m;
+     const modeled=deep&&(step<=2||plan.total<=17||sizes[p]<=6||rounds===0&&sizes[p]<=10);
+     const m=!step?(a.pass?null:a.m):modeled?
+       real(p,hands[p],sizes,top,leader,passes,open,plays,history,sample,turns[p]++):
+       policy(p,hands[p],sizes,top,leader,passes);
      if(!a.pass&&rounds===0){
        if(step===1)first=m;
        if(step===2)second=m;
        if(step===3&&top)example={first,second,answer:m};
      }
+     if(step>0&&step<=2&&rounds===0&&p){
+       if(enemy(p)){
+         const can=moves(hands[p],top);
+         if(can.length)able=1;
+         if(!m&&can.length)declined=1;
+         if(m&&heavy(m))bomb=1;
+         else if(can.some(heavy))held=1;
+         if(m&&!heavy(m))normal=1;
+         if(m&&m.n===sizes[p])immediate=1;
+       }else if(m)ally=1;
+     }
+     if(deep&&per)history.push({who:p,cards:m?m.use:[],trick,type:m?.type,high:m?.high});
      if(m){
-       if(step&&rounds===0&&p!==0&&(p===boss)!==(boss===0))opposed=true;
+       if(step&&rounds===0&&p&&enemy(p))opposed=1;
        if(heavy(m))spent++;
-       adjust(hands[p],m,-1);sizes[p]-=m.n;
+       if(deep)adjust(open,m,-1);
+       adjust(hands[p],m,-1);sizes[p]-=m.n;plays[p]++;
        if(!sizes[p]){winner=p;decided=1;break}
        top=m;leader=p;passes=0;
      }else if(++passes===2){
-       p=leader;top=null;passes=0;leader=-1;rounds++;
+       p=leader;top=null;passes=0;leader=-1;rounds++;trick++;
        if(p===0){
          if(!took)retained=1;
          if(took||opposed)recaptured=1;
          if(rounds===1)returned=1;
-       }else if((p===boss)!==(boss===0))took=1;
+       }else if(enemy(p)){took=1;if(rounds===1)enemyLead=1}
+       else if(rounds===1)partnerLead=1;
        continue;
      }
      p=(p+1)%3;
    }
-   let utility;
-   if(winner>=0)utility=Number((winner===boss)===(boss===0));
-   else{
+   let utility,net=0,won=0;
+   if(decided){
+     utility=won=Number(!enemy(winner));
+     const spring=winner===boss?plays.every((k,i)=>i===boss||!k):plays[boss]===1;
+     net=(2*utility-1)*Math.min(16,(pool.mult||1)*2**(spent+Number(spring)));
+   }else{
      const b=hands.map((c,i)=>burden(c,sizes[i],i===(top?leader:p)));
      const gap=Math.min(b[(boss+1)%3],b[(boss+2)%3])-b[boss];
      utility=bound(.5+(boss===0?gap:-gap)*.12);
    }
-   const net=(2*utility-1)*Math.min(16,(pool.mult||1)*2**spent);
-   return {utility,net,decided,retained,recaptured,returned,opposed:Number(opposed),rounds,example};
+   return {utility,net,decided,won,estimate:decided?0:utility,retained,recaptured,returned,opposed,
+     rounds,example,normal,bomb,declined,able,held,ally,immediate,partnerLead,enemyLead};
  }
- function* run(set){
+ function* run(set,deep=false){
    if(!set.length)return {trials:0,depth:0};
-   const totals=set.map(()=>({utility:0,net:0,decided:0,retained:0,recaptured:0,returned:0,opposed:0,rounds:0}));
+   const totals=set.map(()=>({utility:0,net:0,decided:0,won:0,estimate:0,retained:0,recaptured:0,returned:0,opposed:0,
+     rounds:0,normal:0,bomb:0,declined:0,able:0,held:0,ally:0,immediate:0,partnerLead:0,enemyLead:0}));
+   const paired=set.map(()=>[]);
    const responses=set.map(()=>new Map());
-   const rows=pool.rows,exact=pool.exact&&rows.length<=plan.trials;
-   const samples=exact?rows.length:plan.trials;
+   const broad=plan.total>32&&level===2&&!plan.alert;
+   const maximum=!deep?plan.trials:broad?[2,4,6][plan.tier]:[4,8,12][plan.tier];
+   const rows=pool.rows,exact=pool.exact&&rows.length<=maximum;
+   const samples=exact?rows.length:maximum;
    const picks=[];
    let index=0,acc=rows[0].w,n=0,weight=0;
    for(let i=0;i<samples;i++){
@@ -1105,21 +1515,23 @@ function simulator(v,pool,plan){
      else while(acc<point&&index+1<rows.length)acc+=rows[++index].w;
      picks.push(index);
    }
-   // Spread even a partial run across the posterior. Each stride is
-   // coprime to the tier's sample count (5, 10 or 18) so no stratum is lost.
-   const stride=[2,3,7][plan.tier];
+   // Visit every stratum once, including on small evidence batches.
+   let stride=Math.max(1,Math.floor(samples*.4));
+   const gcd=(a,b)=>b?gcd(b,a%b):a;
+   while(gcd(stride,samples)>1)stride++;
    for(let i=0;i<samples;i++){
      if(clock()>=plan.stop)break;
      const j=picks[exact?i:((samples>>1)+i*stride)%samples];
      const results=[];
      for(let k=0;k<set.length;k++){
-       if((k&3)===0){yield;if(clock()>=plan.stop)break}
-       results.push(play(set[k],rows[j].left));
+       if(deep||(k&3)===0){yield;if(clock()>=plan.stop)break}
+       results.push(play(set[k],rows[j].left,i,deep));
      }
      // Never rank different moves using different samples after a timeout.
      if(results.length!==set.length)break;
      const w=exact?rows[j].w:1;
      for(let k=0;k<set.length;k++){
+       paired[k].push({id:j,weight:w,won:results[k].won,decided:results[k].decided});
        const example=results[k].example;
        if(example){
          const id=[example.first,example.second,example.answer].map(x=>x?x.use.join('.'):'-').join('/');
@@ -1133,8 +1545,13 @@ function simulator(v,pool,plan){
    if(weight>0&&(n===samples||!exact&&n>=3)){
      for(let k=0;k<set.length;k++){
        for(const name in totals[k])totals[k][name]/=weight;
-       set[k].sim=totals[k];
+       if(deep){
+         set[k].audit=totals[k];
+         set[k].paired=paired[k];
+         set[k].auditComplete=n===samples;
+       }else set[k].sim=totals[k];
        const response=[...responses[k].values()].sort((x,y)=>y.weight-x.weight)[0];
+       if(deep)set[k].example=null;
        if(response&&response.weight>=.14*weight)set[k].example=response.example;
      }
      return {trials:n,depth:plan.depth,shortened:n<samples};
@@ -1218,7 +1635,106 @@ function partitioner(all,limit=950000){
    memo.set(id,best);
    return best;
  }
- return {solve,visited:()=>visits};
+ // Generate alternatives by fixing one complete combination and solving
+ // the disjoint remainder. The bank is populated by the same legal move
+ // enumerator as play(). Rank subtraction never shares a card across groups.
+ const focus=all.filter(m=>m.n>=3||heavy(m)).sort((x,y)=>
+   Number(chain(y))-Number(chain(x))||y.n-x.n||x.high-y.high||x.id-y.id);
+ function lowWings(seq){
+   const groups=seq.slice();
+   for(let i=0;i<groups.length;i++){
+     const m=groups[i];
+     if(m.type!=='t1'&&m.type!=='t2')continue;
+     const w=m.use[m.use[0]===m.high?2:0],n=m.n-3;
+     let k=-1;
+     for(let j=0;j<groups.length;j++){
+       const q=groups[j];
+       if(q.n===n&&q.high!==m.high&&q.high<w&&!heavy(q)&&(k<0||q.high<groups[k].high))k=j;
+     }
+     if(k<0)continue;
+     const alt=bank.get(m.id+groups[k].id-powers[w]*n),spare=bank.get(powers[w]*n);
+     if(alt&&spare){groups[i]=alt;groups[k]=spare}
+   }
+   return groups;
+ }
+ function* routes(c,part,width,s,inv){
+   const choices=[],known=new Set(),id=code(c);
+   let cost=0;
+   function consider(seq){
+     if(seq.length>part.steps+1)return;
+     const key=seq.map(m=>m.id).sort((a,b)=>a-b).join('/');
+     if(known.has(key))return;
+     known.add(key);
+     const extra=seq.length>part.steps;
+     const mark=routeQuality(seq,s);
+     // A longer route must buy an additional safe control, a block or a
+     // viable hand-off. Never report the longer route as the minimum.
+     if(extra){
+       const previous=choices[0].route,added=seq.filter(m=>!previous.includes(m));
+       const saved=seq.filter(m=>inv.quality(m).safe).length-previous.filter(m=>inv.quality(m).safe).length;
+       const block=s.danger&&previous.every(m=>m.n===s.low)&&added.some(m=>m.n!==s.low);
+       const handoff=s.mate===1&&s.mateSize<=2&&added.some(m=>m.n===s.mateSize&&m.high<=6&&!heavy(m));
+       if(saved<=0&&!block&&!handoff)return;
+       mark.reason=saved>0?'control':block?'block':'feed';
+     }
+     choices.push({route:seq,mark});
+     choices.sort((a,b)=>a.route.length-b.route.length||b.mark.value-a.mark.value);
+     if(choices.length>width)choices.pop();
+   }
+   consider(lowWings(part.route));
+   if(!part.steps||part.steps===1||!part.exact)return choices;
+   // Once an all-in-one move has been found the remaining depth is one.
+   // Use a budget for alternate *structures*, separate from proof search.
+   const maxProbes=width*3+3;
+   for(const m of focus){
+     if(cost>=maxProbes||visits>=limit)break;
+     if(part.route.includes(m)||!fits(c,m))continue;
+     cost++;
+     const sub=id-m.id,whole=bank.get(sub);
+     let rest=whole?{steps:1,route:[whole]}:memo.get(sub);
+     if(!rest){
+       if(cost>width+1&&!chain(m))continue;
+       adjust(c,m,-1);rest=yield* solve(c,sub);adjust(c,m,1);
+     }
+     if(rest.steps<=part.steps)consider(lowWings([m,...rest.route]));
+   }
+   // Splitting a high group deliberately may give a second hold. This
+   // branch is also useful for handing a partner their last single/pair.
+   if(choices.length<width){
+     for(const m of part.route){
+       if(choices.length===width)break;
+       if(m.n<2||heavy(m))continue;
+       for(let i=0;i<m.use.length;i+=2){
+         const r=m.use[i],cut=bank.get(powers[r]),rest=bank.get(m.id-powers[r]);
+         if(cut&&rest){const seq=part.route.slice();seq.splice(seq.indexOf(m),1,rest,cut);consider(seq)}
+       }
+     }
+   }
+   return choices;
+ }
+ return {solve,routes,visited:()=>visits};
+}
+function chain(m){return m.type==='line'||m.type==='pairs'||m.type==='plane'||m.type==='p1'||m.type==='p2'}
+function routeQuality(route,s){
+ const pairs=[],runs=[];
+ let loose=0,high=0,points=0;
+ for(const m of route){
+   if(m.type==='single'){
+     if(m.high<9){loose++;points-=1.1-.07*m.high}
+     else if(m.high>=11){high++;points+=.42*(m.high-10)}
+   }else if(m.type==='pair'){
+     pairs.push(m.high);points+=(m.high-5)*.27;
+   }else if(chain(m)){
+     runs.push(m);
+     points+=.6+.17*m.n+(m.type==='pairs'?.85:m.type==='line'?0:1.05);
+   }else if(heavy(m))points+=2.3;
+   else if(m.type==='t1'||m.type==='t2'){
+     const wing=m.use[m.use[0]===m.high?2:0];
+     points+=.2-.09*wing-Math.max(0,wing-9)*.73;
+   }
+   if(s.danger&&s.low===m.n&&!heavy(m))points-=(14-m.high)*.05;
+ }
+ return {loose,high,pairs:pairs.sort((a,b)=>b-a),runs,value:points};
 }
 function reserve(c){
  let bombs=0;for(let r=0;r<13;r++)bombs+=+(c[r]===4);
@@ -1230,12 +1746,13 @@ function longest(c,mult){
  for(let i=0;i<12;i++){x=c[i]>=mult?x+1:0;long=Math.max(long,x)}
  return long;
 }
-function damage(c,rem,m,chains){
+function damage(c,rem,m,chains,reused=[]){
  let penalty=0,split='',rank=-1;
  const add=(cost,name,r)=>{if(cost>penalty){split=name;rank=r;penalty=cost}};
  if(c[13]&&c[14]&&m.type!=='rocket'&&(!rem[13]||!rem[14]))add(1,'王炸',-1);
  for(let i=0;i<m.use.length;i+=2){
    const r=m.use[i],n=m.use[i+1];
+   if(reused.some(x=>x.rank===r))continue;
    if(c[r]===4&&m.type!=='bomb')add(n===4?.73:1,'炸弹',r);
    else if(c[r]===3&&n<3)add(.56,'三张',r);
    else if(c[r]===2&&n===1)add(.27,'对子',r);
@@ -1249,9 +1766,49 @@ function damage(c,rem,m,chains){
  }
  return {penalty,split,rank};
 }
+function reassess(a,choices,c,rem,best,s){
+ const m=a.m,first=choices[0],min=choices.filter(x=>x.route.length===a.part.steps);
+ a.options=choices;
+ a.part={...a.part,route:first.route};
+ const retained=min.flatMap(x=>x.mark.runs),reused=[];
+ const {pairs,loose,value}=first.mark;
+ let wingCost=0;
+ if(m){
+   const target=R.plan(m);
+   for(let i=0;i<m.use.length;i+=2){
+     const r=m.use[i],k=m.use[i+1];
+     if(target.side&&(r>m.high||r<=m.high-target.width)){
+       wingCost+=k*(.38*r+.7*Math.max(0,r-9));
+       if(r>=13)wingCost+=4;
+     }
+     if(c[r]<=k||c[r]===4)continue;
+     const run=retained.find(q=>q.type==='line'&&r<=q.high&&r>q.high-q.n||
+       q.type==='pairs'&&r<=q.high&&r>q.high-q.n/2);
+     if(run&&a.part.steps===best)reused.push({rank:r,spent:k,left:rem[r],run});
+   }
+   if(a.penalty&&a.penalty<.7&&a.part.steps===best){
+     const splitRun=['飞机','连对','顺子'].includes(a.split);
+     const clean=reused.length&&!splitRun&&reused.some(x=>x.rank===a.rank);
+     if(clean){
+       // With the surplus now in a real run, only charge any *other*
+       // structure that was lost. A standalone triple loss is not a cost.
+       const other=damage(c,rem,m,[0,1,2,3].map(x=>x?longest(c,x):0),reused);
+       Object.assign(a,other);
+     }else if(splitRun&&!loose)a.penalty*=.65;
+   }
+ }
+ const seq=retained.filter(q=>q.type==='pairs').sort(moveSort)[0];
+ const alt=choices.find(x=>x.mark.reason);
+ const long=retained.filter(q=>q.type==='line').sort(moveSort)[0];
+ a.structure={pairs,reused,loose,run:seq||long||retained[0]||null,extra:alt?.mark.reason||''};
+ // Compare the usefulness of the actual remainder even on minimum-turn
+ // ties. Reusing a trip's surplus and keeping high pairs are distinct gains.
+ const flex=(seq?.n||0)*.54+Math.min(2,min.length-1)*.34+(alt?.mark.reason ? .45:0);
+ a.shapeScore=Math.min(7,Math.max(-5,.8*value))+flex+reused.length*.75-wingCost;
+}
 function sides(v){
  const mate=v.boss?3-v.boss:0,enemy=v.boss?[v.boss]:[1,2],low=Math.min(...enemy.map(p=>v.sizes[p]));
- return {mate,enemy,low,teammateLead:!!(mate&&v.top&&v.leader===mate),danger:low<=2};
+ return {mate,enemy,low,mateSize:mate?v.sizes[mate]:0,teammateLead:!!(mate&&v.top&&v.leader===mate),danger:low<=2};
 }
 function upper(pool,p,m){
  const shape=R.plan(m),bits=R.mask(pool.t.limits[p].map(b=>b[1]),pool.sizes[p],shape);
@@ -1331,7 +1888,9 @@ function evaluate(v,s,a,best,inv,pool,phase){
  for(let i=0;i<7;i++)score+=w[i]*marks[i];
  if(!s.mate)score+=w[4]*(.45*control+.35*marks[0]+.2*danger-team);
  // Scoring is a tie-breaker, never a reason to throw a winning deal.
- if(sim)score+=Math.max(-.75,Math.min(.75,sim.net/16*.75));
+ if(sim)score+=Math.max(-.75,Math.min(.75,(a.audit||sim).net/16*.75));
+ score+=auditScore(a);
+ if(!playable&&!s.danger)score+=(a.shapeScore||0)-Math.min(4,part.steps-best)*4.8;
  if(playable)score+=7+12*(1-enemy);
  if(!v.top)score+=Math.min(9,m.n)*.68;
  if(heavy(m))score-=s.danger?2:playable?3:16;
@@ -1348,6 +1907,14 @@ function evaluate(v,s,a,best,inv,pool,phase){
  // A direct threat takes precedence over average shape. With the ally
  // sitting first we still allow a public, certain hand-off.
  if(o.enemyFinish.hard===1&&!a.give)score-=350;
+ // A short exit can safely concede the first trick to an ordinary reply.
+ // Prefer keeping the stronger single when the same control covers both paths.
+ if(a.condition&&!s.teammateLead&&!a.give&&a.verdict!==-1){
+   const x=a.condition,threat=s.enemy.reduce((p,i)=>Math.max(p,
+     o.seats[i].ways.reduce((n,w)=>n+(w.bit>=32768?w.p:0),0)),0);
+   const bonus=(part.steps===1?86:61)*Math.max(.14,1-.84*cap(threat));
+   score+=bonus*(s.danger?.48:1);
+ }
  if(a.give)score+=1700;
  if(a.verdict===-1)score=-2400+score*.5-(heavy(m)&&pool.mult<16?35:0);
  else if(a.win||a.verdict===1){
@@ -1360,31 +1927,93 @@ function evaluate(v,s,a,best,inv,pool,phase){
 function evaluatePass(a,s){
  let value=a.base;
  if(a.sure||a.receiver)value=8390;
- else if(a.sim)value+=26*(a.sim.utility-.5);
+ else if(a.sim)value+=26*(a.sim.utility-.5)+auditScore(a);
  if(a.verdict===1)value=a.sure?8440:8420;
  if(a.verdict===-1)value=-2400+Math.min(90,value)*.5;
  if(a.forced)value=8000;
  a.score=value;
 }
-function classifyPlan(a,top){
+function dominates(a,b){
+ if(!a.auditComplete||!b.auditComplete||a.paired.length<10||a.paired.length!==b.paired.length)return false;
+ const buckets=[0,0],distinct=new Set();
+ let mass=0,unresolved=0,net=0;
+ for(let i=0;i<a.paired.length;i++){
+   const x=a.paired[i],y=b.paired[i];
+   if(x.id!==y.id||x.weight!==y.weight)return false;
+   mass+=x.weight;distinct.add(x.id);
+   if(!x.decided||!y.decided){unresolved+=x.weight;continue}
+   const d=x.weight*(x.won-y.won);
+   buckets[i%2]+=d;net+=d;
+ }
+ // Both halves must favor the same move, even discounting every
+ // unsettled pair as a potential reversal in the combined comparison.
+ return distinct.size>=8&&mass>0&&buckets.every(n=>n>0)&&net>unresolved+.08*mass;
+}
+function classifyPlan(a,top,s,partial){
  if(a.verdict===1||a.win)return 'win';
  if(a.verdict===-1)return 'loss';
  if(a.sure||a.receiver||a.give)return 'assist';
- if(a.forced)return 'steady';
+ if(a.condition)return 'conditional';
+ if(a.forced)return 'neutral';
  if(a.odds?.enemyFinish.hard===1||a.pass&&!a.friend&&a.leadOut>.9&&a.returns)return 'lossRisk';
- if(a.odds?.enemyFinish.p>.12||a.sim?.utility<.28||a.danger1>.2)return 'risk';
- if(a.sim&&a.sim.utility>=.68&&a.sim.decided>=.25&&top)return 'edge';
- if(a.penalty>.54||a.m&&heavy(a.m)&&a.part.steps>1)return 'risk';
- return 'steady';
+ if(!a.pass&&s.danger&&!s.teammateLead&&a.odds?.enemyFinish.hard===0&&a.blocks&&a.intercepts)return 'intercept';
+ if(top&&a.advantage&&!partial)return 'edge';
+ if(top&&a.close&&!partial)return 'close';
+ return 'neutral';
+}
+function auditScore(a){
+ const t=a.audit;
+ if(!t)return 0;
+ const coverage=t.decided;
+ const volume=Math.min(1,a.paired.length/7);
+ // Only settled games earn point credit. The horizon estimate stays
+ // separate and carries less influence than a paired terminal result.
+ return volume*(16*(t.won-.5*coverage)+4*(t.estimate-.5*(1-coverage))
+   +1.6*(t.returned+t.partnerLead-t.enemyLead)-8*t.immediate);
 }
 // Respect a cheap substitute with the same number of residual hands.
 // Do not protect a king at the expense of an immediate finish or block.
 function preferSmall(set,s){
  if(s.danger||s.teammateLead)return;
+ // Dominance applies only when the lead, response ceiling and pay-off
+ // agree. A smaller opener can keep the larger exit card in reserve.
+ for(const a of set){
+   const x=a.condition;
+   if(!x?.last||a.verdict||a.give||a.m.type!=='single'||x.last.type!=='single')continue;
+   for(const b of set){
+     const y=b.condition;
+     if(!y?.last||b.verdict||b.give||b.m.type!==a.m.type||b.m.high>=a.m.high)continue;
+     if(x.control.id!==y.control.id||x.last.id!==b.m.id||y.last.id!==a.m.id)continue;
+     if(x.replies===y.replies&&x.bombs.join()==y.bombs.join())a.score=Math.min(a.score,b.score-.5);
+   }
+ }
+ // Keep stoppers when an equally short route sheds a loose card.
+ // A cheap reply that destroys a straight or misses a last-card block
+ // is not interchangeable. If every cheap reply breaks the hand, compare
+ // declining the trick before spending the only reliable way back in.
+ const singles=set.filter(a=>!a.pass&&!a.last&&a.m.type==='single'&&a.verdict!==-1);
+ const pass=set.find(a=>a.pass&&!a.forced&&a.verdict!==-1);
+ for(const a of singles){
+   if(a.m.high<11||a.verdict||a.condition||a.give||a.feed||a.part.steps<=1)continue;
+   const low=singles.filter(b=>b!==a&&b.m.high<10&&!b.penalty&&b.part.steps<=a.part.steps&&
+     b.odds.enemyFinish.hard===0&&!b.give&&!b.feed).sort((x,y)=>y.score-x.score)[0];
+   if(low&&!dominates(a,low)){
+     a.score=Math.min(a.score,low.score-.65);
+   }else if(!low&&pass&&s.low>5&&a.part.steps>=3&&!pass.receiver&&pass.leadOut<.08){
+     const expensive=a.m.high>=12&&a.control.total<1.1||a.penalty>0;
+     const few=a.control.loose+(a.structure?.loose||0);
+     if(!a.control.keep.some(q=>q.safe)&&expensive&&!dominates(a,pass)){
+       a.score-=Math.min(9,4+few);
+       if(a.part.steps>=4&&pass.part.steps<=a.part.steps+1&&pass.sim?.utility>=a.sim?.utility-.035){
+         pass.score=Math.max(pass.score,a.score+.45);
+       }
+     }
+   }
+ }
  const small=set.filter(a=>!a.pass&&!a.last&&!a.penalty&&a.m.type==='single'&&a.verdict!==-1);
  if(!small.length)return;
  for(const a of small){
-   if(a.verdict===1||a.give||a.part.steps<2||a.feed||a.odds.enemyFinish.p>0)continue;
+   if(a.verdict===1||a.condition||a.give||a.part.steps<2||a.feed||a.odds.enemyFinish.p>0)continue;
    const cheap=small.filter(b=>b.m.high<a.m.high&&b.part.steps<=a.part.steps&&b.odds.enemyFinish.hard===0&&!b.give)
      .sort((b,c)=>b.m.high-c.m.high)[0];
    if(!cheap)continue;
@@ -1496,7 +2125,8 @@ function* recommend(v,pool,limit=8,cached={},settings={}){
  const budget=Search.effort(v,limit,settings);
  const c=counts(v.hand),all=enumerate(c),legalMoves=all.filter(m=>D.beats(m,v.top)),s=sides(v),initial=reserve(c);
  const plan=partitioner(all),pack=yield* plan.solve(c),candidates=[],chains=[0,1,2,3].map(k=>k?longest(c,k):0);
- const limits=new Map(),results={},rankId=code(c);
+ if(pack.steps<=3&&pack.exact&&!budget.alert){budget.alert=true;budget.depth=Math.max(budget.depth,2+budget.tier)}
+ const limits=new Map(),results={},rankId=code(c),width=[2,4,6][budget.tier];
  const opts=limit===4?2:3;
  let i=0;
  for(const m of legalMoves){
@@ -1538,10 +2168,14 @@ function* recommend(v,pool,limit=8,cached={},settings={}){
  const picked=shortlist(candidates,limit,s);
  const rankable=candidates.filter(a=>a.last||picked.has(key(a.m)));
  const best=rankable.reduce((n,x)=>Math.min(n,x.part.steps),100);
+ const replyIndex=R.replyIndex(rankable.filter(x=>!x.last&&!cached[key(x.m)]).map(x=>x.m));
  for(const a of rankable){
+   const rem=c.slice();adjust(rem,a.m,-1);
    if(!a.last){
+     const routes=yield* plan.routes(rem,a.part,width,s,inv);
+     reassess(a,routes,c,rem,best,s);
      const k=key(a.m);
-     if(!results[k])results[k]=cached[k]||(yield* R.analyze(pool,a.m));
+     if(!results[k])results[k]=cached[k]||(yield* R.analyze(pool,a.m,replyIndex));
      a.odds=results[k];
      // An incomplete tree must never promote a move that certainly lets
      // an enemy empty their hand immediately. An intervening ally might
@@ -1551,23 +2185,49 @@ function* recommend(v,pool,limit=8,cached={},settings={}){
      if(direct){a.win=true;a.verdict=1;a.route=direct}
      a.retake=inv.recapture(a);
      if(a.retake)a.verdict=1;
+     if(v.hand.length<=4||pack.steps<=3)a.condition=inv.conditional(a,routes.map(x=>x.route));
    }
-   const rem=c.slice();adjust(rem,a.m,-1);
    a.control=inv.value(rem);
+   if(a.options){
+     // A low card is not stranded if it can be carried in a minimum
+     // decomposition. Count only the loose singles of ONE complete route.
+     let best=a.control.weak;
+     for(const x of a.options){
+       if(x.route.length!==a.part.steps)continue;
+       let weak=0,loose=0;
+       for(const q of x.route)if(q.type==='single'&&q.high<11&&inv.quality(q).grade<.45){weak+=1-q.high/17;loose++}
+       if(weak<best){a.control.weak=best=weak;a.control.loose=loose}
+     }
+   }
    evaluate(v,s,a,best,inv,pool,budget.phase);
  }
- if(pass){evaluatePass(pass,s);rankable.push(pass)}
+ if(pass){
+   const choices=yield* plan.routes(c,pass.part,width,s,inv);
+   reassess(pass,choices,c,c,best,s);
+   evaluatePass(pass,s);rankable.push(pass)
+ }
  const compare=(a,b)=>b.score-a.score||Number(!!a.pass)-Number(!!b.pass)||moveSort(a.m,b.m);
  preferSmall(rankable,s);rankable.sort(compare);
  const clip=m=>m?compact(m):null;
  function packet(sim,partial=false){
    const top=[],rest=[],shapes=new Set();
+   const first=rankable[0];
    for(const a of rankable){
      const k=a.pass?'pass':key(a.m);
-     if(top.length<opts&&!shapes.has(k)){top.push(a);shapes.add(k)}
+     const wing=first.m&&a.m&&k===key(first.m)&&a.m.type==='t2';
+     if(top.length<opts&&(!shapes.has(k)||wing)){
+       // Compare a different body with the SAME kicker whenever possible.
+       const parallel=first.m?.type==='t1'&&a.m?.type==='t1'&&first.m.high!==a.m.high?
+         rankable.find(b=>b.m?.type==='t1'&&b.m.high===a.m.high&&b.m.id-3*powers[b.m.high]===first.m.id-3*powers[first.m.high]&&b.verdict===a.verdict&&b.part.steps===a.part.steps&&b.score>=a.score-3):null;
+       if(parallel&&parallel!==a){rest.push(a);continue}
+       top.push(a);shapes.add(k)
+     }
      else rest.push(a);
    }
    while(top.length<opts&&rest.length)top.push(rest.shift());
+   if(s.danger)for(const a of top)if(!a.pass&&a.blocks){
+     a.intercepts=rankable.some(b=>b.odds?.enemyFinish.p>.01||b.pass&&!b.friend&&b.leadOut>.5);
+   }
    const others=candidates.filter(a=>!a.last&&!picked.has(key(a.m))).sort((a,b)=>b.base-a.base||moveSort(a.m,b.m));
    const unique=v.boss?(v.mode==='rob'?'军阀':'地主'):'敌方';
    const output=(a,i)=>{
@@ -1575,9 +2235,16 @@ function* recommend(v,pool,limit=8,cached={},settings={}){
      if(!a.control)return {...item,verdict:a.verdict??null,quality:a.verdict===1?'win':a.verdict===-1?'loss':'other'};
      const safe=a.control.keep.find(m=>m.safe);
      const again=a.again||null;
-     return {...item,verdict:a.verdict??null,quality:classifyPlan(a,i===0),give:!!a.give,
-       keep:a.control.keep.slice(0,4),anchor:safe||null,loose:a.control.loose,
+     return {...item,verdict:a.verdict??null,quality:classifyPlan(a,i===0,s,partial||sim.shortened),give:!!a.give,
+       behavior:a.audit?{samples:a.paired.length,coverage:a.audit.decided,normal:a.audit.normal,bomb:a.audit.bomb,
+         held:a.audit.held,declined:a.audit.declined,able:a.audit.able,ally:a.audit.ally,immediate:a.audit.immediate,
+         regained:a.audit.recaptured,returned:a.audit.returned,partnerLead:a.audit.partnerLead,enemyLead:a.audit.enemyLead,
+         wins:a.audit.won,estimate:a.audit.estimate,complete:!!a.auditComplete}:null,
+       structure:a.structure?{...a.structure,run:clip(a.structure.run),reused:a.structure.reused.map(x=>({...x,run:clip(x.run)}))}:null,
+       variants:!partial&&a.options?.map(x=>({route:x.route.map(compact),reason:x.mark.reason||''})),
+       triples:a.control.trips,keep:a.control.keep.slice(0,4),anchor:safe||null,loose:a.control.loose,
        again:clip(again),example:a.example?{first:clip(a.example.first),second:clip(a.example.second),answer:clip(a.example.answer)}:null,
+       condition:a.condition&&!a.verdict?{...a.condition,control:clip(a.condition.control),last:clip(a.condition.last)}:null,
        retake:a.retake?{control:clip(a.retake.control),last:clip(a.retake.last),low:a.retake.low}:null,
        projection:a.sim?{regain:a.sim.recaptured>.48,returns:a.sim.returned>.6,
          outlook:a.sim.utility>.63?'better':a.sim.utility<.35?'worse':'balanced'}:null};
@@ -1609,12 +2276,49 @@ function* recommend(v,pool,limit=8,cached={},settings={}){
    if(set.length>=limit)break;
    if(!a.last&&!a.verdict&&!a.forced&&!set.includes(a))set.push(a);
  }
- const sim=yield* Search.simulator(v,pool,budget).run(set);
- for(const a of rankable){
-   if(a.pass)evaluatePass(a,s);
-   else evaluate(v,s,a,best,inv,pool,budget.phase);
+ const bot=Search.simulator(v,pool,budget);
+ const sim=yield* bot.run(set);
+ function rerank(){
+   for(const a of rankable){
+     if(a.pass)evaluatePass(a,s);
+     else evaluate(v,s,a,best,inv,pool,budget.phase);
+   }
+   preferSmall(rankable,s);rankable.sort(compare);
  }
- preferSmall(rankable,s);rankable.sort(compare);
+ rerank();
+ // Recheck competing lines on the same allocations, reserving space for
+ // a pass and same-body kickers. No action inherits another one's forecast.
+ const lead=rankable[0],audit=[];
+ if(!lead.last&&!lead.verdict&&!lead.receiver&&!lead.sure&&!lead.forced&&!lead.give){
+   const capacity=budget.total>32&&!budget.alert?[3,4,5][budget.tier]:[3,4,6][budget.tier];
+   function take(a){
+     if(a&&audit.length<capacity&&!a.last&&!a.forced&&!a.verdict&&!audit.includes(a))audit.push(a);
+   }
+   take(lead);
+   if(lead.m&&R.plan(lead.m).side){
+     const like=rankable.filter(a=>a.m&&key(a.m)===key(lead.m));
+     if(lead.m.type==='t2')like.slice(0,3).forEach(take);
+     else take(rankable.find(a=>a.m&&a.m.type===lead.m.type&&a.m.high!==lead.m.high));
+   }
+   if(pass)take(pass);
+   for(const a of rankable)take(a);
+ }
+ if(audit.length>1&&!sim.shortened){
+   const checked=yield* bot.run(audit,true);
+   sim.reviews=checked.trials;sim.reviewed=audit.length;
+   sim.shortened=!!(sim.shortened||checked.shortened);
+   rerank();
+ }
+ if(!sim.shortened){
+   const top=rankable[0],second=rankable[1];
+   if(top&&second&&top.score<1000&&top.verdict!==-1){
+      top.close=top.score-second.score<2.6;
+      if(!top.close&&dominates(top,second)){
+        // A third equally viable but unreviewed route defeats the label.
+        top.advantage=rankable.slice(2).every(a=>a.verdict===-1||top.score-a.score>=9||dominates(top,a));
+      }
+   }
+ }
  const tested=new Set();
  for(const a of rankable){
    if(tested.size>=opts)break;
@@ -1623,6 +2327,7 @@ function* recommend(v,pool,limit=8,cached={},settings={}){
    tested.add(k);
    if(!a.pass&&!a.last)a.evidence=yield* evidence(pool,a,s);
  }
+ if(settings.inspect)settings.inspect(rankable);
  return packet(sim);
 }
 function instant(v){
@@ -2067,6 +2772,9 @@ function* compute(v,budget,cache=session(),hold=null){
  // Retain only the current set of weighted allocations inside the worker.
  // Nothing in it crosses the bridge, enters storage or affects the game RNG.
  if(hold)Object.assign(hold,{rows,t,sizes:v.sizes,total,exact,boss:v.boss,level:v.level,style:v.style,
+   // Public-only inputs to the simulated actors. They never change the posterior.
+   plays:[0,1,2].map(p=>v.history.filter(h=>h.who===p&&h.cards.length).length),
+   recent:v.style?v.history.slice(-13).map(h=>({...h,...(h.cards.length?D.classify(h.cards):null)})):[],
    mult:Math.min(16,(v.mode==="rob"?2**Math.max(0,v.bidders.filter(b=>b.value).length-1):Math.max(1,...v.bidders.map(b=>b.value)))*
     2**v.history.filter(h=>(h.cards.length===4||h.cards.length===2)&&D.heavy(D.classify(h.cards)||{})).length),
    evidence:nPass?{events:passes,power,factors,ess}:null});
